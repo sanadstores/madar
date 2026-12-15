@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>مَدار — MADAR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f8; --panel:#ffffff; --panel2:#f4f6fc; --ink:#131a2e; --muted:#5b657f;
+  --line:#d9dfee; --brand:#4f46e5; --brand2:#0ea5a4; --amber:#f59e0b; --rose:#e11d63;
+  --ok:#0d9488; --warn:#b45309; --shadow:0 10px 30px rgba(19,26,46,.10);
+  --grid:rgba(79,70,229,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0a0e1d; --panel:#121830; --panel2:#171f3d; --ink:#eef1ff; --muted:#9aa5c7;
+    --line:#27315c; --brand:#818cf8; --brand2:#2dd4bf; --amber:#fbbf24; --rose:#fb7185;
+    --ok:#2dd4bf; --warn:#fbbf24; --shadow:0 10px 30px rgba(0,0,0,.45); --grid:rgba(129,140,248,.16); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,system-ui,sans-serif;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px)}
+h1,h2,h3,.disp{font-family:Cairo,Rubik,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:38px;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 14px}
+/* header */
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#141b3d,#2b2370 55%,#0b5563);color:#fff}
+.orbits{position:absolute;inset-inline-end:-70px;top:-90px;width:340px;height:340px;opacity:.55;pointer-events:none}
+.orbits circle{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1.4}
+.orbits .dot{fill:#fbbf24;stroke:none}
+.orbits .dot2{fill:#2dd4bf;stroke:none}
+.hbar{display:flex;align-items:center;gap:12px;padding:18px 0 6px;position:relative}
+.logo{width:52px;height:52px;flex:0 0 auto}
+.logo circle{fill:none;stroke:#fff;stroke-width:2}
+.logo .core{fill:#fbbf24;stroke:none}
+.logo .sat{fill:#2dd4bf;stroke:none}
+.brand h1{margin:0;font-size:30px;font-weight:900;letter-spacing:.5px;line-height:1.1}
+.brand p{margin:2px 0 0;color:#c7cdf5;font-size:13.5px}
+.hacts{margin-inline-start:auto;display:flex;gap:8px;position:relative}
+.hbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 16px;font-weight:600}
+.hbtn:hover{background:rgba(255,255,255,.26)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 18px;position:relative}
+.stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 14px;font-size:13px}
+.stat b{font-family:Cairo;font-size:17px;display:block;line-height:1.2}
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.navin{display:flex;gap:6px;flex-wrap:wrap;padding:8px 0;scrollbar-width:none}
+.navin::-webkit-scrollbar{display:none}
+.nbtn{flex:0 0 auto;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 16px;font-weight:600;font-size:14px}
+.nbtn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+section{padding:22px 0 6px}
+section h2{margin:0 0 4px;font-size:23px;font-weight:800}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14.5px;line-height:1.7}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:9px 18px;font-weight:700}
+.btn:hover{filter:brightness(1.1)}
+.btn.alt{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.btn.teal{background:var(--brand2);color:#04211f}
+.btn.sm{padding:5px 12px;min-height:36px;font-size:13.5px;border-radius:10px}
+.btn.danger{background:transparent;color:var(--rose);border:1px solid var(--rose)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+label.fl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+input[type=text],input[type=datetime-local],select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 12px;min-height:40px}
+textarea{min-height:76px;resize:vertical;line-height:1.65}
+.chip{display:inline-block;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600}
+.chip.ok{color:var(--ok);border-color:var(--ok)}
+.chip.warn{color:var(--warn);border-color:var(--warn)}
+.note{background:color-mix(in srgb,var(--amber) 14%,var(--panel));border:1px solid var(--amber);border-radius:14px;padding:12px 15px;font-size:14px;line-height:1.75}
+.out{background:var(--panel2);border:1px dashed var(--line);border-radius:13px;padding:12px 14px;white-space:pre-wrap;line-height:1.8;font-size:14.5px;word-break:break-word}
+.mut{color:var(--muted);font-size:13px;line-height:1.7}
+/* canvas */
+.cvtools{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.cvwrap{position:relative;height:520px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);
+  background-image:radial-gradient(var(--grid) 1.4px,transparent 1.4px);background-size:26px 26px;touch-action:none}
+@media(max-width:640px){.cvwrap{height:460px}}
+#world{position:absolute;inset:0;transform-origin:0 0}
+#edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#edges path{fill:none;stroke:var(--brand);stroke-width:2.4;opacity:.75}
+#edges path.sel{stroke:var(--rose);opacity:1}
+.node{position:absolute;width:208px;background:var(--panel);border:1.6px solid var(--line);border-radius:15px;box-shadow:var(--shadow);user-select:none}
+.node.sel{border-color:var(--brand)}
+.node header{background:none;color:var(--ink);padding:9px 12px 4px;display:flex;gap:7px;align-items:center;cursor:grab;border-radius:15px 15px 0 0}
+.node .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:14px;flex:0 0 auto}
+.node .tt{font-weight:700;font-size:14px;font-family:Cairo;line-height:1.25}
+.node .bd{padding:2px 12px 10px;font-size:12.5px;color:var(--muted);line-height:1.6;max-height:92px;overflow:hidden}
+.node .bd .res{color:var(--ink);background:var(--panel2);border-radius:9px;padding:6px 8px;margin-top:5px;white-space:pre-wrap;word-break:break-word}
+.port{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;background:var(--panel);border:2.6px solid var(--brand);transform:translateY(-50%);cursor:pointer;padding:0;min-height:20px;z-index:3}
+.port.in{inset-inline-start:-11px}
+.port.out{inset-inline-end:-11px;border-color:var(--brand2)}
+.port.arm{background:var(--amber);border-color:var(--amber)}
+[dir=rtl] .port.in{left:auto;right:-11px}
+[dir=rtl] .port.out{right:auto;left:-11px}
+.inspector{margin-top:12px}
+/* platform cards */
+.pf{border-top:5px solid var(--pc,#888)}
+.pf h3{margin:0 0 2px;font-size:18px}
+.pf ul{margin:8px 0;padding-inline-start:18px;line-height:1.85;font-size:13.8px;color:var(--muted)}
+.pf details{margin-top:8px;font-size:13.8px;line-height:1.8}
+.pf summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.tpl{text-align:start;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.tpl:hover{border-color:var(--brand)}
+.tpl h3{margin:6px 0 3px;font-size:16.5px}
+.tpl p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+.agent h3{margin:0 0 3px;font-size:18px}
+.bar{height:9px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:3px 0 9px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px}
+.qitem{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--panel)}
+.qitem .grow{flex:1;min-width:0}
+.qitem .cap{white-space:pre-wrap;line-height:1.7;font-size:14px;word-break:break-word}
+.switch{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.switch:last-child{border-bottom:0}
+.switch input{width:22px;height:22px;accent-color:var(--brand);flex:0 0 auto}
+.switch label{flex:1;cursor:pointer;padding:6px 0}
+footer{padding:28px 0 18px;color:var(--muted);font-size:13px;text-align:center;line-height:1.8}
+#toast{position:fixed;inset-inline:0;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);
+  display:flex;justify-content:center;pointer-events:none;z-index:80}
+#toast span{background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:opacity .25s;max-width:92vw;text-align:center}
+#toast.show span{opacity:1}
+canvas.poster{width:100%;max-width:340px;border-radius:14px;border:1px solid var(--line);display:block}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="orbits" viewBox="0 0 340 340" aria-hidden="true">
+    <circle cx="170" cy="170" r="60"/><circle cx="170" cy="170" r="105"/><circle cx="170" cy="170" r="150"/>
+    <circle class="dot" cx="230" cy="170" r="7"/><circle class="dot2" cx="96" cy="96" r="6"/><circle class="dot" cx="286" cy="262" r="5"/>
+  </svg>
+  <div class="wrap">
+    <div class="hbar">
+      <svg class="logo" viewBox="0 0 52 52" aria-hidden="true">
+        <circle cx="26" cy="26" r="17"/><circle cx="26" cy="26" r="8.5" opacity=".55"/>
+        <circle class="core" cx="26" cy="26" r="4.6"/><circle class="sat" cx="43" cy="26" r="3.6"/><circle class="core" cx="14" cy="14" r="2.8"/>
+      </svg>
+      <div class="brand">
+        <h1>مَدار — MADAR</h1>
+        <p data-ar="كانفس ورك فلو + سوشيال هب + إيجنتس محتوى وتصميم ونشر وتحليل" data-en="Workflow canvas + Social Hub + content, design, publishing & analytics agents">كانفس ورك فلو + سوشيال هب + إيجنتس محتوى وتصميم ونشر وتحليل</p>
+      </div>
+      <div class="hacts"><button class="hbtn" id="langBtn" type="button">English</button></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<nav><div class="wrap"><div class="navin" id="nav"></div></div></nav>
+<main class="wrap">
+  <section id="sec-canvas">
+    <h2 data-ar="كانفس الورك فلو" data-en="Workflow canvas">كانفس الورك فلو</h2>
+    <p class="sub" data-ar="اسحب العقد، وصّل من نقطة الخروج لنقطة الدخول، وشغّل الورك فلو: الفكرة تتحول لكابشن وهاشتاجات وبوستر وحزمة نشر تدخل طابور الجدولة. اسحب الخلفية للتحريك." data-en="Drag nodes, connect output to input ports, then run: an idea becomes caption, hashtags, poster and a publish pack that lands in the queue. Drag the background to pan.">اسحب العقد، وصّل من نقطة الخروج لنقطة الدخول، وشغّل الورك فلو: الفكرة تتحول لكابشن وهاشتاجات وبوستر وحزمة نشر تدخل طابور الجدولة. اسحب الخلفية للتحريك.</p>
+    <div class="cvtools" id="cvtools"></div>
+    <div class="cvwrap" id="cvwrap">
+      <div id="world">
+        <svg id="edges" aria-hidden="true"></svg>
+        <div id="nodes"></div>
+      </div>
+    </div>
+    <div class="card inspector" id="inspector"></div>
+  </section>
+
+  <section id="sec-templates">
+    <h2 data-ar="قوالب النشر" data-en="Publishing templates">قوالب النشر</h2>
+    <p class="sub" data-ar="قالب جاهز لكل منصة وصيغة — دوس على أي قالب يتحمّل على الكانفس فوق، عدّل الفكرة وشغّل." data-en="A ready template per platform and format — tap one to load it on the canvas above, edit the idea, and run.">قالب جاهز لكل منصة وصيغة — دوس على أي قالب يتحمّل على الكانفس فوق، عدّل الفكرة وشغّل.</p>
+    <div class="grid g3" id="tplGrid"></div>
+  </section>
+
+  <section id="sec-hub">
+    <h2 data-ar="السوشيال هب — كل المنصات" data-en="Social Hub — all platforms">السوشيال هب — كل المنصات</h2>
+    <p class="sub" data-ar="مقاسات وقواعد كل منصة، وحالة الربط بصدق، ودليل الربط الرسمي خطوة بخطوة." data-en="Each platform's specs and rules, honest connection status, and the official linking guide step by step.">مقاسات وقواعد كل منصة، وحالة الربط بصدق، ودليل الربط الرسمي خطوة بخطوة.</p>
+    <div class="note" id="hubNote"></div>
+    <div class="grid g2" id="pfGrid" style="margin-top:14px"></div>
+  </section>
+
+  <section id="sec-accounts">
+    <h2 data-ar="مدير الحسابات المتعددة" data-en="Multi-account manager">مدير الحسابات المتعددة</h2>
+    <p class="sub" data-ar="حساباتك وحسابات رائد والعملاء في مكان واحد، كل حساب بمنصته ومالكه وحالة ربطه. الحسابات بتتخزن في الجلسة دي بس — صدّرها ملف عشان تحتفظ بيها وتستوردها أي وقت." data-en="Your accounts, Raed's and clients' in one place — platform, owner and link status each. Accounts live in this session only — export the file to keep and re-import them anytime.">حساباتك وحسابات رائد والعملاء في مكان واحد، كل حساب بمنصته ومالكه وحالة ربطه. الحسابات بتتخزن في الجلسة دي بس — صدّرها ملف عشان تحتفظ بيها وتستوردها أي وقت.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3 class="disp" style="margin-top:0" data-ar="إضافة حساب" data-en="Add account">إضافة حساب</h3>
+        <label class="fl" data-ar="المنصة" data-en="Platform">المنصة</label><select id="acPf"></select>
+        <label class="fl" data-ar="اسم الحساب / الهاندل" data-en="Account name / handle">اسم الحساب / الهاندل</label>
+        <input type="text" id="acHandle" placeholder="@username">
+        <label class="fl" data-ar="المالك" data-en="Owner">المالك</label>
+        <select id="acOwner"></select>
+        <label class="fl" data-ar="الغرض" data-en="Purpose">الغرض</label>
+        <input type="text" id="acPurpose">
+        <label class="fl" data-ar="حالة الربط" data-en="Link status">حالة الربط</label>
+        <select id="acStatus"></select>
+        <div class="row" style="margin-top:14px">
+          <button class="btn" id="acAdd" type="button" data-ar="أضف الحساب" data-en="Add account">أضف الحساب</button>
+          <button class="btn alt" id="acExport" type="button" data-ar="تصدير JSON" data-en="Export JSON">تصدير JSON</button>
+          <button class="btn alt" id="acImportBtn" type="button" data-ar="استيراد" data-en="Import">استيراد</button>
+          <input type="file" id="acImport" accept="application/json" hidden>
+        </div>
+      </div>
+      <div class="card"><h3 class="disp" style="margin-top:0" data-ar="الحسابات" data-en="Accounts">الحسابات</h3><div id="acList" class="grid" style="gap:10px"></div></div>
+    </div>
+  </section>
+
+  <section id="sec-agents">
+    <h2 data-ar="الإيجنتس" data-en="Agents">الإيجنتس</h2>
+    <p class="sub" data-ar="أربعة إيجنتس شغالين هنا فعليًا: محتوى يكتب، تصميم يرسم بوستر قابل للتنزيل، نشر يجهز الحزمة، وتحليل يقيّم الكابشن. أو شغّل خط الإنتاج الكامل من فكرة واحدة لطابور النشر." data-en="Four agents working right here: content writes, design renders a downloadable poster, publishing prepares the pack, analytics scores the caption. Or run the full pipeline from one idea to the queue.">أربعة إيجنتس شغالين هنا فعليًا: محتوى يكتب، تصميم يرسم بوستر قابل للتنزيل، نشر يجهز الحزمة، وتحليل يقيّم الكابشن. أو شغّل خط الإنتاج الكامل من فكرة واحدة لطابور النشر.</p>
+    <div class="card" style="margin-bottom:14px">
+      <h3 class="disp" style="margin-top:0" data-ar="خط الإنتاج الكامل — فكرة ← نشر مجدول" data-en="Full pipeline — idea → scheduled post">خط الإنتاج الكامل — فكرة ← نشر مجدول</h3>
+      <div class="grid g3">
+        <div><label class="fl" data-ar="الفكرة / المنتج" data-en="Idea / product">الفكرة / المنتج</label><input type="text" id="pipeTopic"></div>
+        <div><label class="fl" data-ar="المنصة" data-en="Platform">المنصة</label><select id="pipePf"></select></div>
+        <div><label class="fl" data-ar="الأسلوب" data-en="Tone">الأسلوب</label><select id="pipeTone"></select></div>
+      </div>
+      <div class="row" style="margin-top:14px"><button class="btn teal" id="pipeRun" type="button" data-ar="شغّل الإيجنتس الأربعة" data-en="Run all four agents">شغّل الإيجنتس الأربعة</button></div>
+      <div id="pipeOut" style="margin-top:12px"></div>
+    </div>
+    <div class="grid g2">
+      <div class="card agent">
+        <h3 data-ar="إيجنت المحتوى" data-en="Content agent">إيجنت المحتوى</h3>
+        <p class="mut" data-ar="هوك + كابشن + هاشتاجات بصيغة المنصة المختارة." data-en="Hook + caption + hashtags shaped for the chosen platform.">هوك + كابشن + هاشتاجات بصيغة المنصة المختارة.</p>
+        <label class="fl" data-ar="الموضوع" data-en="Topic">الموضوع</label><input type="text" id="ctTopic">
+        <div class="grid g2">
+          <div><label class="fl" data-ar="المنصة" data-en="Platform">المنصة</label><select id="ctPf"></select></div>
+          <div><label class="fl" data-ar="الأسلوب" data-en="Tone">الأسلوب</label><select id="ctTone"></select></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn sm" id="ctRun" type="button" data-ar="اكتب" data-en="Write">اكتب</button>
+          <button class="btn alt sm" id="ctCopy" type="button" data-ar="انسخ" data-en="Copy">انسخ</button>
+          <button class="btn alt sm" id="ctQueue" type="button" data-ar="أضف للطابور" data-en="Add to queue">أضف للطابور</button>
+        </div>
+        <div class="out" id="ctOut" style="margin-top:12px"></div>
+      </div>
+      <div class="card agent">
+        <h3 data-ar="إيجنت التصميم" data-en="Design agent">إيجنت التصميم</h3>
+        <p class="mut" data-ar="بوستر بمقاس المنصة — نزّله PNG جاهز للنشر." data-en="A poster at platform size — download it as a publish-ready PNG.">بوستر بمقاس المنصة — نزّله PNG جاهز للنشر.</p>
+        <label class="fl" data-ar="العنوان الرئيسي" data-en="Headline">العنوان الرئيسي</label><input type="text" id="dsHead">
+        <label class="fl" data-ar="سطر فرعي" data-en="Subline">سطر فرعي</label><input type="text" id="dsSub">
+        <div class="grid g3">
+          <div><label class="fl" data-ar="المقاس" data-en="Size">المقاس</label><select id="dsSize">
+            <option value="1080x1350">1080×1350</option><option value="1080x1080">1080×1080</option>
+            <option value="1080x1920">1080×1920</option><option value="1000x1500">1000×1500 Pin</option>
+          </select></div>
+          <div><label class="fl" data-ar="لون الخلفية" data-en="Background">لون الخلفية</label><input type="color" id="dsBg" value="#1e1b4b" style="width:100%;height:42px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)"></div>
+          <div><label class="fl" data-ar="لون التمييز" data-en="Accent">لون التمييز</label><input type="color" id="dsAc" value="#f59e0b" style="width:100%;height:42px;border:1px solid var(--line);border-radius:11px;background:var(--panel2)"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn sm" id="dsRun" type="button" data-ar="ارسم البوستر" data-en="Render poster">ارسم البوستر</button>
+          <button class="btn alt sm" id="dsDl" type="button" data-ar="نزّل PNG" data-en="Download PNG">نزّل PNG</button>
+        </div>
+        <div style="margin-top:12px"><canvas class="poster" id="dsCanvas" width="540" height="675"></canvas></div>
+      </div>
+      <div class="card agent">
+        <h3 data-ar="إيجنت النشر" data-en="Publishing agent">إيجنت النشر</h3>
+        <p class="mut" data-ar="يحوّل أي عنصر في الطابور لحزمة نشر كاملة جاهزة للنسخ، وبيقترح أفضل وقت لكل منصة." data-en="Turns any queue item into a complete copy-ready publish pack, and suggests each platform's best time.">يحوّل أي عنصر في الطابور لحزمة نشر كاملة جاهزة للنسخ، وبيقترح أفضل وقت لكل منصة.</p>
+        <label class="fl" data-ar="عنصر من الطابور" data-en="Queue item">عنصر من الطابور</label><select id="pbItem"></select>
+        <div class="row" style="margin-top:12px">
+          <button class="btn sm" id="pbRun" type="button" data-ar="جهّز الحزمة" data-en="Prepare pack">جهّز الحزمة</button>
+          <button class="btn alt sm" id="pbCopy" type="button" data-ar="انسخ الحزمة" data-en="Copy pack">انسخ الحزمة</button>
+        </div>
+        <div class="out" id="pbOut" style="margin-top:12px"></div>
+      </div>
+      <div class="card agent">
+        <h3 data-ar="إيجنت التحليل" data-en="Analytics agent">إيجنت التحليل</h3>
+        <p class="mut" data-ar="الصق أي كابشن وخد تقييم فوري: الهوك، الطول، الهاشتاجات، الدعوة للتفاعل." data-en="Paste any caption for an instant score: hook, length, hashtags, call to action.">الصق أي كابشن وخد تقييم فوري: الهوك، الطول، الهاشتاجات، الدعوة للتفاعل.</p>
+        <label class="fl" data-ar="الكابشن" data-en="Caption">الكابشن</label><textarea id="anText"></textarea>
+        <label class="fl" data-ar="المنصة" data-en="Platform">المنصة</label><select id="anPf"></select>
+        <div class="row" style="margin-top:12px"><button class="btn sm" id="anRun" type="button" data-ar="حلّل" data-en="Analyze">حلّل</button></div>
+        <div id="anOut" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-queue">
+    <h2 data-ar="الأوتوماتيك والجدولة وطابور النشر" data-en="Automation, scheduling & publish queue">الأوتوماتيك والجدولة وطابور النشر</h2>
+    <p class="sub" data-ar="جدوِل منشوراتك، فعّل قواعد الأوتوماتيك، وولّد خطة أسبوع كاملة من قائمة أفكار. الطابور بيجهز حزم نشر جاهزة — النشر الفعلي من حساب خارجي بيتم بعد موافقة المنصة على الربط الرسمي." data-en="Schedule posts, switch on automation rules, and generate a full week plan from a list of ideas. The queue prepares ready publish packs — actual posting from an external account happens after the platform approves the official link.">جدوِل منشوراتك، فعّل قواعد الأوتوماتيك، وولّد خطة أسبوع كاملة من قائمة أفكار. الطابور بيجهز حزم نشر جاهزة — النشر الفعلي من حساب خارجي بيتم بعد موافقة المنصة على الربط الرسمي.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3 class="disp" style="margin-top:0" data-ar="منشور جديد في الطابور" data-en="New queue post">منشور جديد في الطابور</h3>
+        <div class="grid g2">
+          <div><label class="fl" data-ar="المنصة" data-en="Platform">المنصة</label><select id="qPf"></select></div>
+          <div><label class="fl" data-ar="الحساب" data-en="Account">الحساب</label><select id="qAccount"></select></div>
+        </div>
+        <label class="fl" data-ar="الكابشن" data-en="Caption">الكابشن</label><textarea id="qCap"></textarea>
+        <label class="fl" data-ar="وقت النشر" data-en="Publish time">وقت النشر</label>
+        <input type="datetime-local" id="qWhen">
+        <div class="row" style="margin-top:12px">
+          <button class="btn" id="qAdd" type="button" data-ar="جدوِل" data-en="Schedule">جدوِل</button>
+          <button class="btn alt" id="qBest" type="button" data-ar="أفضل وقت للمنصة" data-en="Platform best time">أفضل وقت للمنصة</button>
+          <button class="btn alt" id="qExport" type="button" data-ar="تصدير الطابور JSON" data-en="Export queue JSON">تصدير الطابور JSON</button>
+        </div>
+        <h3 class="disp" data-ar="قواعد الأوتوماتيك" data-en="Automation rules">قواعد الأوتوماتيك</h3>
+        <div id="rules"></div>
+        <h3 class="disp" data-ar="خطة أسبوع تلقائية" data-en="Automatic week plan">خطة أسبوع تلقائية</h3>
+        <label class="fl" data-ar="أفكار الأسبوع — فكرة في كل سطر" data-en="Week ideas — one per line">أفكار الأسبوع — فكرة في كل سطر</label>
+        <textarea id="weekIdeas"></textarea>
+        <div class="row" style="margin-top:10px"><button class="btn teal" id="weekGen" type="button" data-ar="ولّد خطة 7 أيام" data-en="Generate 7-day plan">ولّد خطة 7 أيام</button></div>
+      </div>
+      <div class="card">
+        <h3 class="disp" style="margin-top:0" data-ar="طابور النشر" data-en="Publish queue">طابور النشر</h3>
+        <div id="qList" class="grid" style="gap:10px"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap" id="foot"></footer>
+<div id="toast" role="status"><span></span></div>
+<script>
+"use strict";
+var lang="ar";
+function L(ar,en){return lang==="ar"?ar:en;}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var toastT=null;
+function toast(msg){var t=$("toast");t.querySelector("span").textContent=msg;t.classList.add("show");
+  clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show");},2600);}
+function copyText(txt,msg){
+  function done(){toast(msg||L("اتنسخ ✓","Copied ✓"));}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done();}catch(e){toast(L("النسخ مش متاح هنا","Copy unavailable here"));}
+    document.body.removeChild(ta);}
+}
+function download(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+
+/* ---------- platforms ---------- */
+var PLATFORMS=[
+ {id:"instagram",name:"Instagram",color:"#e1306c",best:"19:00",cap:2200,tags:12,
+  size:{ar:"1080×1350 بوست — 1080×1920 ريل/ستوري",en:"1080×1350 post — 1080×1920 reel/story"},
+  rules:{ar:["هوك قوي في أول سطرين وأول ثانيتين في الريل","كابشن بسؤال في الآخر لرفع التعليقات","8–12 هاشتاج: خليط واسع ونيتش","الكاروسيل التعليمي بيتحفظ ويتشارك أكتر"],
+         en:["Strong hook in the first two lines and first 2 seconds of a reel","End the caption with a question to lift comments","8–12 hashtags: broad + niche mix","Educational carousels get saved and shared most"]},
+  link:{ar:["حوّل الحساب لحساب احترافي (Business/Creator) واربطه بصفحة فيسبوك","أنشئ تطبيقًا في Meta for Developers وفعّل Instagram Graph API","اطلب مراجعة التطبيق (App Review) لصلاحية نشر المحتوى","بعد الموافقة: اربط الحساب هنا بتوكن رسمي وينشر مَدار مباشرة"],
+        en:["Switch to a Professional (Business/Creator) account linked to a Facebook Page","Create an app in Meta for Developers and enable the Instagram Graph API","Request App Review for the content-publishing permission","After approval: connect here with an official token and MADAR posts directly"]}},
+ {id:"threads",name:"Threads",color:"#111111",best:"12:30",cap:500,tags:1,
+  size:{ar:"منشور نصي ≤500 حرف — صورة داعمة 4:5",en:"Text post ≤500 chars — supporting image 4:5"},
+  rules:{ar:["فكرة واحدة واضحة وسؤال حقيقي في الآخر","وسم موضوع واحد بالكتير — بلاش سبام هاشتاجات","الردود الجوهرية على حسابات أكبر بترفع الوصول","خطط لـ3 ردود مفيدة بعد كل منشور"],
+         en:["One clear idea, ending with a genuine question","At most one topic tag — no hashtag spam","Substantive replies on larger accounts lift reach","Plan 3 useful replies after every post"]},
+  link:{ar:["أنشئ تطبيقًا في Meta for Developers وفعّل Threads API","اطلب صلاحية threads_content_publish عبر مراجعة التطبيق","بعد الموافقة: اربط الحساب هنا بتوكن رسمي"],
+        en:["Create an app in Meta for Developers and enable the Threads API","Request the threads_content_publish permission via App Review","After approval: connect here with an official token"]}},
+ {id:"pinterest",name:"Pinterest",color:"#c8232c",best:"21:00",cap:500,tags:6,
+  size:{ar:"1000×1500 بن — عنوان بحثي + وصف بكلمات مفتاحية",en:"1000×1500 pin — search title + keyword description"},
+  rules:{ar:["بينترست محرك بحث: العنوان بكلمة البحث اللي الناس بتكتبها","بن جديد كل يوم بكلمات مفتاحية جديدة","رابط مباشر لصفحة المنتج في كل بن","نص واضح على الصورة نفسها"],
+         en:["Pinterest is search: title it with the words people type","A fresh pin daily with fresh keywords","Direct product-page link on every pin","Clear text on the image itself"]},
+  link:{ar:["أنشئ تطبيقًا في Pinterest Developers","اطلب الوصول القياسي (Standard Access) لصلاحية إنشاء البنات","بعد الموافقة: اربط الحساب هنا بتوكن رسمي"],
+        en:["Create an app at Pinterest Developers","Request Standard Access for pin-creation scope","After approval: connect here with an official token"]}},
+ {id:"kofi",name:"Ko-fi",color:"#13c3ff",best:"18:00",cap:1000,tags:5,
+  size:{ar:"منشور متابعين + غلاف منتج 1600×900",en:"Follower post + product cover 1600×900"},
+  rules:{ar:["مفيش خوارزمية اكتشاف — الترافيك بييجي من بره (بينترست/إنستجرام)","منشور إطلاق لكل منتج جديد مع رابط المتجر","غلاف بيوري اللي جوه المنتج فعلًا"],
+         en:["No discovery algorithm — traffic comes from outside (Pinterest/Instagram)","A launch post per new product with the shop link","Covers that show what's actually inside the product"]},
+  link:{ar:["Ko-fi ما عندوش API نشر رسمي للمنشورات","الحل الحالي: مَدار يجهز الحزمة كاملة وتلصقها في Ko-fi بضغطة","أي ربط مستقبلي هيكون عبر API رسمي لو Ko-fi فتحه"],
+        en:["Ko-fi has no official posting API","Current route: MADAR prepares the full pack, you paste it into Ko-fi","Any future link will use an official API if Ko-fi opens one"]}},
+ {id:"facebook",name:"Facebook",color:"#1877f2",best:"20:00",cap:2000,tags:5,
+  size:{ar:"ريل أصلي 9:16 — بوست صورة 4:5 أو 1:1",en:"Native reel 9:16 — image post 4:5 or 1:1"},
+  rules:{ar:["ريلز أصلية مرفوعة مباشرة، مش روابط من منصات تانية","انشر في الجروبات ذات الصلة بقيمة حقيقية مش إعلان","رد على التعليقات في أول ساعة"],
+         en:["Native reels uploaded directly, not links from other platforms","Post in relevant groups with real value, not ads","Reply to comments within the first hour"]},
+  link:{ar:["أنشئ تطبيقًا في Meta for Developers وفعّل Pages API","اطلب مراجعة التطبيق لصلاحية pages_manage_posts","بعد الموافقة: اربط الصفحة هنا بتوكن رسمي"],
+        en:["Create an app in Meta for Developers and enable the Pages API","Request App Review for pages_manage_posts","After approval: connect the Page here with an official token"]}},
+ {id:"tiktok",name:"TikTok",color:"#fe2c55",best:"21:30",cap:2200,tags:6,
+  size:{ar:"1080×1920 فيديو — هوك في أول ثانيتين",en:"1080×1920 video — hook in the first 2 seconds"},
+  rules:{ar:["إكمال المشاهدة هو الملك: هوك فوري ونهاية ترجع للبداية","نص على الشاشة من أول فريم","3–6 هاشتاجات نيتش + صوت رائج مناسب"],
+         en:["Watch completion is king: instant hook, ending loops to the start","On-screen text from the first frame","3–6 niche hashtags + a fitting trending sound"]},
+  link:{ar:["سجّل في TikTok for Developers وأنشئ تطبيقًا","اطلب صلاحية Content Posting API ومراجعة التطبيق","بعد الموافقة: اربط الحساب هنا بتوكن رسمي"],
+        en:["Register at TikTok for Developers and create an app","Request the Content Posting API scope and app review","After approval: connect here with an official token"]}}
+];
+function pf(id){for(var i=0;i<PLATFORMS.length;i++)if(PLATFORMS[i].id===id)return PLATFORMS[i];return PLATFORMS[0];}
+var OWNERS=[{id:"khaled",ar:"خالد",en:"Khaled"},{id:"raed",ar:"رائد عرفة",en:"Raed Arafa"},{id:"client",ar:"عميل",en:"Client"}];
+var AC_STATUS=[{id:"none",ar:"مش مربوط — تجهيز حزم بس",en:"Not linked — packs only"},
+ {id:"pending",ar:"طلب موافقة المنصة قيد المراجعة",en:"Platform approval pending"},
+ {id:"linked",ar:"مربوط رسميًا (توكن معتمد)",en:"Officially linked (approved token)"}];
+var TONES=[{id:"sell",ar:"بيعي",en:"Sales"},{id:"teach",ar:"تعليمي",en:"Educational"},
+ {id:"story",ar:"قصصي",en:"Story"},{id:"fun",ar:"خفيف",en:"Playful"}];
+function optList(list){return list.map(function(o){return '<option value="'+o.id+'">'+esc(L(o.ar,o.en))+"</option>";}).join("");}
+function pfOptions(){return PLATFORMS.map(function(p){return '<option value="'+p.id+'">'+p.name+"</option>";}).join("");}
+
+/* ---------- state (session only) ---------- */
+var accounts=[];
+var queue=[];
+var rules={autoTags:true,bestTime:true,cta:true,question:true};
+var uidC=100;function uid(p){return p+(++uidC);}
+
+/* ---------- content generation (local, honest) ---------- */
+function keywords(topic){
+  var stop=["في","من","إلى","على","عن","مع","the","a","an","for","and","of","to","in","on","my","your"];
+  return topic.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/)
+    .filter(function(w){return w.length>2&&stop.indexOf(w)<0;}).slice(0,6);
+}
+function hashtags(topic,platform){
+  var p=pf(platform),kw=keywords(topic),tags=[];
+  kw.forEach(function(w){tags.push("#"+w.replace(/\s+/g,"_"));});
+  var base=lang==="ar"?["#تسويق","#محتوى","#مشاريع_صغيرة","#تسويق_رقمي","#ريادة_أعمال","#بيع_اونلاين","#صناعة_المحتوى","#سوشيال_ميديا"]
+                      :["#marketing","#content","#smallbusiness","#digitalmarketing","#entrepreneur","#onlineshop","#contentcreator","#socialmedia"];
+  base.forEach(function(t){if(tags.indexOf(t)<0)tags.push(t);});
+  return tags.slice(0,Math.max(1,p.tags)).join(" ");
+}
+function genCaption(topic,platform,tone){
+  topic=(topic||"").trim()||L("منتجنا الجديد","our new product");
+  var ar=lang==="ar",hook,body,cta,q;
+  if(ar){
+    hook={sell:"وقف التمرير ✋ "+topic+" وصل أخيرًا!",
+      teach:"٣ حاجات لازم تعرفها عن "+topic+" قبل ما تبدأ 👇",
+      story:"من أسبوع واحد بس، "+topic+" غيّر كل حاجة…",
+      fun:"لو "+topic+" كان شخص، كان هيبقى صاحبك المفضل 😄"}[tone]||topic;
+    body={sell:"صممناه عشان يوفّر وقتك ويديك نتيجة من أول استخدام — من غير تعقيد ومن غير ما تدفع في حاجات مش محتاجها.",
+      teach:"أولًا: ابدأ بالأساسيات. ثانيًا: طبّق خطوة واحدة كل يوم. ثالثًا: قيس النتيجة وعدّل. التفاصيل كاملة في المنشور — احفظه عشان ترجعله.",
+      story:"بدأنا من الصفر، جرّبنا وغلطنا وعدّلنا، لحد ما وصلنا لنسخة تستاهل تتشارك. دي الحكاية كاملة…",
+      fun:"جرّبناه بنفسنا والنتيجة فاجأتنا إحنا قبل أي حد. شوف بنفسك وقولنا رأيك!"}[tone]||"";
+    cta=rules.cta?"الرابط في البايو — اطلب دلوقتي وخلي الباقي علينا.":"";
+    q=rules.question?"إنت جربت حاجة زي دي قبل كده؟ احكيلنا في التعليقات 👇":"";
+  }else{
+    hook={sell:"Stop scrolling ✋ "+topic+" is finally here!",
+      teach:"3 things to know about "+topic+" before you start 👇",
+      story:"One week ago, "+topic+" changed everything…",
+      fun:"If "+topic+" were a person, it would be your favorite friend 😄"}[tone]||topic;
+    body={sell:"Built to save your time and deliver from the first use — no complexity, no paying for things you don't need.",
+      teach:"First: start with the basics. Second: apply one step a day. Third: measure and adjust. Full details in this post — save it for later.",
+      story:"We started from zero, tried, failed, adjusted — until we had a version worth sharing. Here's the full story…",
+      fun:"We tried it ourselves and the result surprised us first. See for yourself and tell us what you think!"}[tone]||"";
+    cta=rules.cta?"Link in bio — order now and leave the rest to us.":"";
+    q=rules.question?"Have you tried anything like this before? Tell us in the comments 👇":"";
+  }
+  var parts=[hook,body,cta,q].filter(Boolean);
+  var cap=parts.join("\n\n");
+  if(platform==="threads"&&cap.length>480)cap=hook+"\n\n"+(q||body).slice(0,440);
+  if(rules.autoTags&&platform!=="threads")cap+="\n\n"+hashtags(topic,platform);
+  if(platform==="threads")cap+="\n"+(lang==="ar"?"#محتوى":"#content");
+  return cap;
+}
+function scoreCaption(text,platform){
+  var p=pf(platform),t=(text||"").trim();
+  var first=t.split("\n")[0]||"";
+  var hookS=Math.min(100,(first.length>=12&&first.length<=90?55:25)+(/[!؟?✋👇🔥]/.test(first)?30:0)+(/\d/.test(first)?15:0));
+  var lenS=t.length===0?0:(t.length<=p.cap?Math.min(100,40+Math.round(60*Math.min(1,t.length/(p.cap*0.35)))):35);
+  var tagN=(t.match(/#/g)||[]).length;
+  var tagS=platform==="threads"?(tagN<=1?100:40):(tagN>=3&&tagN<=p.tags?100:(tagN===0?15:60));
+  var ctaS=/(رابط|اطلب|احفظ|شارك|تابع|link|order|save|share|follow|shop)/i.test(t)?100:25;
+  var qS=/[؟?]/.test(t)?100:30;
+  var total=Math.round((hookS+lenS+tagS+ctaS+qS)/5);
+  return {total:total,rows:[
+    {ar:"قوة الهوك (أول سطر)",en:"Hook strength (first line)",v:hookS},
+    {ar:"طول الكابشن للمنصة",en:"Caption length for platform",v:lenS},
+    {ar:"الهاشتاجات ("+tagN+")",en:"Hashtags ("+tagN+")",v:tagS},
+    {ar:"دعوة للتفاعل CTA",en:"Call to action",v:ctaS},
+    {ar:"سؤال يفتح تعليقات",en:"Comment-opening question",v:qS}]};
+}
+function bestTimeISO(platform,addDays){
+  var p=pf(platform),hm=p.best.split(":"),d=new Date();
+  d.setDate(d.getDate()+(addDays||0));d.setHours(+hm[0],+hm[1],0,0);
+  if(!addDays&&d<new Date())d.setDate(d.getDate()+1);
+  return d;
+}
+function fmtWhen(iso){
+  var d=new Date(iso);
+  return d.toLocaleString(lang==="ar"?"ar-EG":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+}
+function toLocalInput(d){
+  function z(n){return (n<10?"0":"")+n;}
+  return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())+"T"+z(d.getHours())+":"+z(d.getMinutes());
+}
+</script>
+<script>
+/* ---------- workflow canvas ---------- */
+var NODE_TYPES={
+ idea:{ic:"💡",color:"#f59e0b",ar:"فكرة / نص",en:"Idea / text"},
+ content:{ic:"✍",color:"#4f46e5",ar:"إيجنت محتوى",en:"Content agent"},
+ design:{ic:"🎨",color:"#e11d63",ar:"إيجنت تصميم",en:"Design agent"},
+ publish:{ic:"🚀",color:"#0ea5a4",ar:"حزمة نشر",en:"Publish pack"},
+ schedule:{ic:"🗓",color:"#7c3aed",ar:"جدولة",en:"Schedule"},
+ analytics:{ic:"📊",color:"#0284c7",ar:"إيجنت تحليل",en:"Analytics agent"},
+ sticky:{ic:"📌",color:"#ca8a04",ar:"ملاحظة",en:"Note"}
+};
+var nodes=[],edges=[],selNode=null,armPort=null,pan={x:10,y:10,k:1};
+function mkNode(type,x,y,title,settings){
+  var n={id:uid("n"),type:type,x:x,y:y,
+    title:title||L(NODE_TYPES[type].ar,NODE_TYPES[type].en),
+    text:"",platform:"instagram",tone:"sell",result:""};
+  if(settings)for(var k in settings)n[k]=settings[k];
+  return n;
+}
+function nodeDesc(n){
+  if(n.type==="idea"||n.type==="sticky")return n.text||L("اكتب الفكرة من لوحة التحرير تحت","Write the idea in the editor below");
+  if(n.type==="content")return L("كابشن + هاشتاجات لـ ","Caption + hashtags for ")+pf(n.platform).name;
+  if(n.type==="design")return L("بوستر بمقاس ","Poster at ")+pf(n.platform).name+L(" — يظهر في إيجنت التصميم"," size — renders in the design agent");
+  if(n.type==="publish")return L("حزمة نشر ","Publish pack for ")+pf(n.platform).name+L(" تدخل الطابور"," → goes to the queue");
+  if(n.type==="schedule")return L("أفضل وقت ","Best time for ")+pf(n.platform).name+": "+pf(n.platform).best;
+  if(n.type==="analytics")return L("تقييم الكابشن قبل النشر","Score the caption before posting");
+  return "";
+}
+function renderCanvas(){
+  var w=$("world");w.style.transform="translate("+pan.x+"px,"+pan.y+"px) scale("+pan.k+")";
+  var box=$("nodes");box.innerHTML="";
+  nodes.forEach(function(n){
+    var d=document.createElement("div");
+    d.className="node"+(selNode===n.id?" sel":"");d.style.left=n.x+"px";d.style.top=n.y+"px";d.dataset.id=n.id;
+    d.innerHTML='<header><span class="ic" style="background:'+NODE_TYPES[n.type].color+'">'+NODE_TYPES[n.type].ic+'</span>'+
+      '<span class="tt">'+esc(n.title)+'</span></header><div class="bd">'+esc(nodeDesc(n))+
+      (n.result?'<div class="res">'+esc(n.result.slice(0,220))+(n.result.length>220?"…":"")+"</div>":"")+"</div>"+
+      '<button class="port in" data-port="in" aria-label="input"></button>'+
+      '<button class="port out'+(armPort===n.id?" arm":"")+'" data-port="out" aria-label="output"></button>';
+    box.appendChild(d);
+  });
+  var svg=$("edges");svg.innerHTML="";
+  var rtl=document.documentElement.dir==="rtl";
+  edges.forEach(function(e){
+    var a=nodes.filter(function(n){return n.id===e.from;})[0],
+        b=nodes.filter(function(n){return n.id===e.to;})[0];
+    if(!a||!b)return;
+    var x1=a.x+(rtl?0:208),y1=a.y+52,x2=b.x+(rtl?208:0),y2=b.y+52,mx=Math.max(40,Math.abs(x2-x1)/2);
+    var p=document.createElementNS("http://www.w3.org/2000/svg","path");
+    p.setAttribute("d","M"+x1+" "+y1+" C "+(x1+(rtl?-mx:mx))+" "+y1+", "+(x2+(rtl?mx:-mx))+" "+y2+", "+x2+" "+y2);
+    svg.appendChild(p);
+  });
+  renderInspector();renderStats();
+}
+function renderInspector(){
+  var el=$("inspector");
+  var n=nodes.filter(function(x){return x.id===selNode;})[0];
+  if(!n){el.innerHTML='<p class="mut" style="margin:0">'+L("دوس على أي عقدة عشان تحررها هنا. للتوصيل: دوس نقطة الخروج (الخضراء) في عقدة، وبعدين نقطة الدخول في العقدة اللي بعدها.",
+    "Tap any node to edit it here. To connect: tap a node's output port (teal), then the next node's input port.")+"</p>";return;}
+  var html='<div class="row"><b class="disp">'+NODE_TYPES[n.type].ic+" "+esc(L(NODE_TYPES[n.type].ar,NODE_TYPES[n.type].en))+"</b>"+
+    '<span class="chip">'+esc(n.title)+'</span><span style="flex:1"></span>'+
+    '<button class="btn danger sm" id="inspDel" type="button">'+L("احذف العقدة","Delete node")+"</button></div>";
+  html+='<label class="fl">'+L("عنوان العقدة","Node title")+'</label><input type="text" id="inspTitle" value="'+esc(n.title)+'">';
+  if(n.type==="idea"||n.type==="sticky")
+    html+='<label class="fl">'+L("النص / الفكرة","Text / idea")+'</label><textarea id="inspText">'+esc(n.text)+"</textarea>";
+  if(["content","design","publish","schedule","analytics"].indexOf(n.type)>=0)
+    html+='<label class="fl">'+L("المنصة","Platform")+'</label><select id="inspPf">'+pfOptions()+"</select>";
+  if(n.type==="content")
+    html+='<label class="fl">'+L("الأسلوب","Tone")+'</label><select id="inspTone">'+optList(TONES)+"</select>";
+  if(n.result)html+='<label class="fl">'+L("نتيجة التشغيل","Run result")+'</label><div class="out">'+esc(n.result)+"</div>"+
+    '<div class="row" style="margin-top:8px"><button class="btn alt sm" id="inspCopy" type="button">'+L("انسخ النتيجة","Copy result")+"</button></div>";
+  el.innerHTML=html;
+  if($("inspPf"))$("inspPf").value=n.platform;
+  if($("inspTone"))$("inspTone").value=n.tone;
+  $("inspTitle").addEventListener("input",function(){n.title=this.value;renderCanvasKeep();});
+  if($("inspText"))$("inspText").addEventListener("input",function(){n.text=this.value;renderCanvasKeep();});
+  if($("inspPf"))$("inspPf").addEventListener("change",function(){n.platform=this.value;renderCanvas();});
+  if($("inspTone"))$("inspTone").addEventListener("change",function(){n.tone=this.value;});
+  if($("inspCopy"))$("inspCopy").addEventListener("click",function(){copyText(n.result);});
+  $("inspDel").addEventListener("click",function(){
+    nodes=nodes.filter(function(x){return x.id!==n.id;});
+    edges=edges.filter(function(e){return e.from!==n.id&&e.to!==n.id;});
+    selNode=null;renderCanvas();toast(L("اتحذفت العقدة","Node deleted"));
+  });
+}
+var keepT=null;
+function renderCanvasKeep(){clearTimeout(keepT);keepT=setTimeout(function(){
+  var ae=document.activeElement,id=ae&&ae.id,val=ae&&ae.value,pos=ae&&ae.selectionStart;
+  renderCanvas();
+  if(id&&$(id)){$(id).focus();if(pos!=null)try{$(id).setSelectionRange(pos,pos);}catch(e){}}
+},450);}
+function topoOrder(){
+  var indeg={},order=[],q=[];
+  nodes.forEach(function(n){indeg[n.id]=0;});
+  edges.forEach(function(e){if(indeg[e.to]!=null)indeg[e.to]++;});
+  nodes.forEach(function(n){if(!indeg[n.id])q.push(n);});
+  while(q.length){var n=q.shift();order.push(n);
+    edges.filter(function(e){return e.from===n.id;}).forEach(function(e){
+      if(--indeg[e.to]===0){var m=nodes.filter(function(x){return x.id===e.to;})[0];if(m)q.push(m);}});}
+  nodes.forEach(function(n){if(order.indexOf(n)<0)order.push(n);});
+  return order;
+}
+function runWorkflow(){
+  if(!nodes.length){toast(L("الكانفس فاضي — حمّل قالب أو ضيف عقدة","Canvas is empty — load a template or add a node"));return;}
+  var out={};
+  topoOrder().forEach(function(n){
+    var ins=edges.filter(function(e){return e.to===n.id;}).map(function(e){return out[e.from]||"";}).filter(Boolean);
+    var input=ins.join("\n\n");
+    if(n.type==="idea"||n.type==="sticky"){n.result=n.text||input;out[n.id]=n.result;}
+    else if(n.type==="content"){
+      var topic=(input||n.text||"").split("\n")[0];
+      n.result=genCaption(topic,n.platform,n.tone);out[n.id]=n.result;
+    }
+    else if(n.type==="design"){
+      var head=(input||"MADAR").split("\n")[0].slice(0,60);
+      drawPoster(head,L("اطلب دلوقتي — الرابط في البايو","Order now — link in bio"),n.platform);
+      n.result=L("اترسّم بوستر ","Poster rendered at ")+pf(n.platform).name+L(" — نزّله من إيجنت التصميم تحت"," size — download it from the design agent below");
+      out[n.id]=input||head;
+    }
+    else if(n.type==="analytics"){
+      var s=scoreCaption(input||n.text,n.platform);
+      n.result=L("النتيجة: ","Score: ")+s.total+"/100 — "+s.rows.map(function(r){return L(r.ar,r.en)+" "+r.v;}).join(" · ");
+      out[n.id]=input;
+    }
+    else if(n.type==="schedule"){
+      var when=bestTimeISO(n.platform,0);
+      n.result=L("أفضل وقت نشر: ","Best publish time: ")+fmtWhen(when.toISOString());
+      out[n.id]=input;out[n.id+"|when"]=when.toISOString();
+    }
+    else if(n.type==="publish"){
+      var whenISO=null;
+      edges.filter(function(e){return e.to===n.id;}).forEach(function(e){if(out[e.from+"|when"])whenISO=out[e.from+"|when"];});
+      var item={id:uid("q"),pf:n.platform,account:"",caption:input||n.text,
+        when:whenISO||bestTimeISO(n.platform,0).toISOString(),status:"scheduled"};
+      queue.push(item);
+      n.result=L("دخل طابور النشر: ","Queued for ")+pf(n.platform).name+" — "+fmtWhen(item.when);
+      out[n.id]=input;
+    }
+  });
+  renderCanvas();renderQueue();renderPublishAgent();
+  toast(L("الورك فلو اشتغل ✓ — شوف نتائج العقد والطابور","Workflow ran ✓ — see node results and the queue"));
+  document.querySelector("#sec-queue").scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* canvas interactions */
+function initCanvas(){
+  var wrap=$("cvwrap"),drag=null;
+  wrap.addEventListener("pointerdown",function(ev){
+    var port=ev.target.closest(".port"),nodeEl=ev.target.closest(".node");
+    if(port&&nodeEl){
+      var id=nodeEl.dataset.id;
+      if(port.dataset.port==="out"){armPort=armPort===id?null:id;renderCanvas();
+        if(armPort)toast(L("دلوقتي دوس نقطة الدخول في العقدة التانية","Now tap the input port on the next node"));}
+      else if(armPort&&armPort!==id){
+        if(!edges.some(function(e){return e.from===armPort&&e.to===id;}))
+          edges.push({id:uid("e"),from:armPort,to:id});
+        armPort=null;renderCanvas();toast(L("اتوصّلت ✓","Connected ✓"));
+      }
+      ev.preventDefault();return;
+    }
+    if(nodeEl){
+      selNode=nodeEl.dataset.id;
+      var n=nodes.filter(function(x){return x.id===selNode;})[0];
+      drag={kind:"node",n:n,sx:ev.clientX,sy:ev.clientY,ox:n.x,oy:n.y,moved:false};
+      renderCanvas();
+    }else{
+      drag={kind:"pan",sx:ev.clientX,sy:ev.clientY,ox:pan.x,oy:pan.y,moved:false};
+    }
+    wrap.setPointerCapture(ev.pointerId);
+  });
+  wrap.addEventListener("pointermove",function(ev){
+    if(!drag)return;
+    var dx=ev.clientX-drag.sx,dy=ev.clientY-drag.sy;
+    if(Math.abs(dx)+Math.abs(dy)>3)drag.moved=true;
+    if(drag.kind==="node"){drag.n.x=drag.ox+dx/pan.k;drag.n.y=drag.oy+dy/pan.k;}
+    else{pan.x=drag.ox+dx;pan.y=drag.oy+dy;}
+    var w=$("world");w.style.transform="translate("+pan.x+"px,"+pan.y+"px) scale("+pan.k+")";
+    if(drag.kind==="node")renderCanvasLight();
+  });
+  wrap.addEventListener("pointerup",function(){
+    if(drag&&drag.kind==="pan"&&!drag.moved){selNode=null;armPort=null;}
+    drag=null;renderCanvas();
+  });
+}
+function renderCanvasLight(){
+  nodes.forEach(function(n){
+    var el=document.querySelector('.node[data-id="'+n.id+'"]');
+    if(el){el.style.left=n.x+"px";el.style.top=n.y+"px";}
+  });
+  var svg=$("edges");svg.innerHTML="";
+  var rtl=document.documentElement.dir==="rtl";
+  edges.forEach(function(e){
+    var a=nodes.filter(function(n){return n.id===e.from;})[0],b=nodes.filter(function(n){return n.id===e.to;})[0];
+    if(!a||!b)return;
+    var x1=a.x+(rtl?0:208),y1=a.y+52,x2=b.x+(rtl?208:0),y2=b.y+52,mx=Math.max(40,Math.abs(x2-x1)/2);
+    var p=document.createElementNS("http://www.w3.org/2000/svg","path");
+    p.setAttribute("d","M"+x1+" "+y1+" C "+(x1+(rtl?-mx:mx))+" "+y1+", "+(x2+(rtl?mx:-mx))+" "+y2+", "+x2+" "+y2);
+    svg.appendChild(p);
+  });
+}
+function fitCanvas(){
+  var w=$("cvwrap").clientWidth||360;
+  var maxX=0;nodes.forEach(function(n){maxX=Math.max(maxX,n.x+220);});
+  pan.k=Math.min(.95,Math.max(.3,(w-16)/Math.max(maxX,320)));
+  pan.x=8;pan.y=8;
+}
+function renderCvTools(){
+  var html='<button class="btn teal sm" id="cvRun" type="button">▶ '+L("شغّل الورك فلو","Run workflow")+"</button>";
+  Object.keys(NODE_TYPES).forEach(function(t){
+    html+='<button class="btn alt sm" data-add="'+t+'" type="button">+ '+NODE_TYPES[t].ic+" "+esc(L(NODE_TYPES[t].ar,NODE_TYPES[t].en))+"</button>";
+  });
+  html+='<button class="btn alt sm" id="cvZoomIn" type="button">＋</button>'+
+        '<button class="btn alt sm" id="cvZoomOut" type="button">－</button>'+
+        '<button class="btn alt sm" id="cvClear" type="button">'+L("فضّي الكانفس","Clear")+"</button>";
+  $("cvtools").innerHTML=html;
+  $("cvRun").addEventListener("click",runWorkflow);
+  $("cvClear").addEventListener("click",function(){nodes=[];edges=[];selNode=null;renderCanvas();});
+  $("cvZoomIn").addEventListener("click",function(){pan.k=Math.min(1.6,pan.k*1.15);renderCanvas();});
+  $("cvZoomOut").addEventListener("click",function(){pan.k=Math.max(.45,pan.k/1.15);renderCanvas();});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-add]"),function(b){
+    b.addEventListener("click",function(){
+      var n=mkNode(b.dataset.add,60+Math.random()*220,50+Math.random()*200);
+      nodes.push(n);selNode=n.id;renderCanvas();
+    });
+  });
+}
+</script>
+<script>
+/* ---------- templates ---------- */
+function flow(platform,tone,ideaText,noteAr,noteEn,withDesign){
+  return function(){
+    var rtl=document.documentElement.dir==="rtl";
+    var X=function(i){return rtl?40+i*250:40+(3-i)*250;};
+    var a=mkNode("idea",X(3),40,L("الفكرة","Idea"),{text:ideaText});
+    var b=mkNode("content",X(2),40,L("الكابشن والهاشتاجات","Caption & hashtags"),{platform:platform,tone:tone});
+    var c=mkNode("analytics",X(1),40,L("تقييم قبل النشر","Pre-publish score"),{platform:platform});
+    var d=mkNode("schedule",X(1),250,L("أفضل وقت","Best time"),{platform:platform});
+    var e=mkNode("publish",X(0),140,L("حزمة النشر","Publish pack"),{platform:platform});
+    var s=mkNode("sticky",X(3),250,L("ملاحظة المنصة","Platform note"),{text:L(noteAr,noteEn)});
+    nodes=[a,b,c,d,e,s];edges=[
+      {id:uid("e"),from:a.id,to:b.id},{id:uid("e"),from:b.id,to:c.id},
+      {id:uid("e"),from:c.id,to:e.id},{id:uid("e"),from:d.id,to:e.id}];
+    if(withDesign){
+      var g=mkNode("design",X(2),250,L("بوستر المنصة","Platform poster"),{platform:platform});
+      nodes.push(g);edges.push({id:uid("e"),from:a.id,to:g.id});
+    }
+    selNode=a.id;fitCanvas();
+    renderCanvas();
+    document.querySelector("#sec-canvas").scrollIntoView({behavior:"smooth"});
+    toast(L("القالب اتحمّل على الكانفس — عدّل الفكرة وشغّل ▶","Template loaded on canvas — edit the idea and run ▶"));
+  };
+}
+var TEMPLATES=[
+ {pf:"instagram",ar:"إنستجرام ريل: من فكرة لنشر",en:"Instagram Reel: idea to publish",
+  har:"فكرة ← هوك وكابشن وهاشتاجات ← تقييم ← جدولة وحزمة نشر",hen:"Idea → hook, caption, hashtags → score → schedule & pack",
+  build:flow("instagram","sell","ريل منتج جديد بهوك في أول ثانيتين","هوك في أول ثانيتين + نص على الشاشة + دعوة للحفظ والمشاركة","Hook in 2 seconds + on-screen text + save/share CTA",true)},
+ {pf:"instagram",ar:"إنستجرام بوست 4:5",en:"Instagram Post 4:5",
+  har:"فكرة ← كابشن بسؤال ← بوستر 4:5 ← حزمة نشر",hen:"Idea → caption with question → 4:5 poster → pack",
+  build:flow("instagram","teach","بوست تعليمي عن منتج رقمي","أول سطر هو الهوك — السؤال في الآخر يفتح التعليقات","First line is the hook — end with a question",true)},
+ {pf:"instagram",ar:"إنستجرام كاروسيل تعليمي/بيعي",en:"Instagram Carousel: teach & sell",
+  har:"موضوع ← كابشن كاروسيل يتحفظ ← غلاف ← جدولة",hen:"Topic → save-worthy carousel caption → cover → schedule",
+  build:flow("instagram","teach","كاروسيل: ٥ أخطاء بتقتل مبيعات متجرك","الغلاف وعد واضح، وآخر شريحة دعوة للحفظ","Cover = clear promise, last slide = save CTA",true)},
+ {pf:"instagram",ar:"إنستجرام ستوري تفاعلية",en:"Instagram Story: interactive",
+  har:"سؤال ← نص ستوري بخيارين ← متابعة برابط",hen:"Question → two-choice story text → link follow-up",
+  build:flow("instagram","fun","ستوري استطلاع: تفضّل أي لون؟","ستوري سؤال + خيارين + ستوري متابعة فيها الرابط","Question story + two choices + follow-up with link",true)},
+ {pf:"threads",ar:"Threads: منشور وردود جوهرية",en:"Threads: post & substantive replies",
+  har:"فكرة ← نص ≤500 حرف بسؤال ← حزمة نشر",hen:"Idea → ≤500-char post with question → pack",
+  build:flow("threads","story","درس اتعلمته من أول ١٠٠ منشور","بعد النشر: ٣ ردود جوهرية على حسابات أكبر في النيتش","After posting: 3 substantive replies on bigger niche accounts",false)},
+ {pf:"pinterest",ar:"Pinterest: بن بحث وكلمات مفتاحية",en:"Pinterest: search-first pin",
+  har:"منتج + كلمة بحث ← عنوان ووصف ← بن 2:3 ← جدولة",hen:"Product + search term → title & description → 2:3 pin → schedule",
+  build:flow("pinterest","sell","planner template printable","العنوان بكلمة البحث الإنجليزية اللي الناس بتكتبها فعلًا","Title it with the English search term people actually type",true)},
+ {pf:"kofi",ar:"Ko-fi: إطلاق منتج للمتابعين",en:"Ko-fi: product launch post",
+  har:"منتج جديد ← منشور إطلاق ← غلاف ← حزمة نشر",hen:"New product → launch post → cover → pack",
+  build:flow("kofi","sell","إطلاق منتج رقمي جديد على المتجر","Ko-fi مفيهوش اكتشاف — ادفع الترافيك من بينترست وإنستجرام","Ko-fi has no discovery — drive traffic from Pinterest/Instagram",true)},
+ {pf:"facebook",ar:"Facebook: ريلز أصلي وجروبات",en:"Facebook: native reel & groups",
+  har:"فكرة ← كابشن ريل أصلي ← جدولة مسائية",hen:"Idea → native reel caption → evening schedule",
+  build:flow("facebook","story","قصة عميل حقيقية في ٣٠ ثانية","ريل مرفوع مباشرة + نشر قيمي في الجروبات ذات الصلة","Direct-upload reel + value posts in relevant groups",true)},
+ {pf:"tiktok",ar:"TikTok: فيديو إكمال مشاهدة",en:"TikTok: watch-completion video",
+  har:"هوك ← كابشن قصير وهاشتاجات نيتش ← جدولة ليلية",hen:"Hook → short caption & niche tags → night schedule",
+  build:flow("tiktok","fun","حاجة محدش بيقولها عن الشغل أونلاين","النهاية ترجع للبداية عشان المشاهدة تكمل وتتكرر","Ending loops to the start so views complete and repeat",true)},
+ {pf:"instagram",ar:"بوستر منتج للمتجر",en:"Store product poster",
+  har:"عنوان منتج ← بوستر بمقاس المنصة ← تنزيل PNG",hen:"Product title → platform-size poster → PNG download",
+  build:flow("instagram","sell","عرض خاص — خصم ٣٠٪ لفترة محدودة","البوستر بيوري اللي جوه المنتج، مش وعود عامة","Show what's inside the product, not generic promises",true)},
+ {pf:"facebook",ar:"حملة أسبوع كاملة",en:"Full week campaign",
+  har:"فكرة الحملة ← محتوى ← تقييم ← جدولة — وكمّل بخطة الأسبوع تحت",hen:"Campaign idea → content → score → schedule — extend with the week plan below",
+  build:flow("facebook","sell","حملة أسبوع: منتج كل يوم","وزّع المنصات على الأيام من مولّد خطة الأسبوع في قسم الجدولة","Spread platforms across days with the week-plan generator",true)},
+ {pf:"threads",ar:"باقة اختيار العميل V6",en:"Client Choice Pack V6",
+  har:"محل عميل ← ٣ اتجاهات محتوى يختار منها ← حزمة عرض",hen:"Client shop → 3 content directions to choose from → offer pack",
+  build:flow("threads","teach","٣ اتجاهات لمحل العميل: طلب مباشر / حجز / قصة","ادي العميل أكتر من فكرة وهو يختار الأحسن ليه — مع توصيتك","Give the client multiple ideas to choose from — with your recommendation",true)}
+];
+function renderTemplates(){
+  $("tplGrid").innerHTML=TEMPLATES.map(function(t,i){
+    var p=pf(t.pf);
+    return '<button class="tpl" data-tpl="'+i+'" type="button"><span class="chip" style="color:'+p.color+';border-color:'+p.color+'">'+p.name+"</span>"+
+      "<h3>"+esc(L(t.ar,t.en))+"</h3><p>"+esc(L(t.har,t.hen))+"</p></button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tpl]"),function(b){
+    b.addEventListener("click",function(){TEMPLATES[+b.dataset.tpl].build();});
+  });
+}
+/* ---------- social hub ---------- */
+function renderHub(){
+  $("hubNote").innerHTML="<b>"+L("حد الربط بصدق: ","The honest linking limit: ")+"</b>"+
+    L("مَدار بيجهّز وبيجدول وبيطلع حزم نشر كاملة لكل حساب. النشر الفعلي من حساب خارجي (حساباتك التانية، رائد، عملاء) محتاج تطبيق مطوّر وموافقة رسمية من كل منصة على صلاحية النشر — دي خطوة تفعيل مرة واحدة لكل منصة، ودليلها تحت كل منصة. لحد ما تتم، الحزمة بتتنسخ وتتلصق في المنصة بضغطة. مفيش نشر بيتم من هنا من غير موافقة المنصة، ومفيش كلمات سر بتتطلب أو بتتخزن في الصفحة دي.",
+      "MADAR prepares, schedules and produces complete publish packs for every account. Actually posting from an external account (your other accounts, Raed's, clients') requires a developer app and each platform's official approval of the publishing permission — a one-time activation per platform, guided under each card. Until then, the pack copies and pastes into the platform in one tap. Nothing posts from here without platform approval, and no passwords are requested or stored on this page.");
+  $("pfGrid").innerHTML=PLATFORMS.map(function(p){
+    var accs=accounts.filter(function(a){return a.pf===p.id;});
+    return '<div class="card pf" style="--pc:'+p.color+'"><div class="row"><h3>'+p.name+'</h3><span style="flex:1"></span>'+
+      '<span class="chip warn">'+L("الربط: يحتاج موافقة المنصة","Link: needs platform approval")+"</span></div>"+
+      '<p class="mut" style="margin:2px 0"><bdi dir="ltr">'+esc(L(p.size.ar,p.size.en))+'</bdi>'+" · "+L("أفضل وقت: ","Best time: ")+p.best+
+      " · "+L("حد الكابشن: ","Caption limit: ")+p.cap+" · "+L("حسابات هنا: ","Accounts here: ")+accs.length+"</p>"+
+      "<ul>"+p.rules[lang].map(function(r){return "<li>"+esc(r)+"</li>";}).join("")+"</ul>"+
+      "<details><summary>"+L("دليل الربط الرسمي خطوة بخطوة","Official linking guide, step by step")+"</summary><ol style='margin:6px 0;padding-inline-start:20px'>"+
+      p.link[lang].map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ol></details>"+
+      '<div class="row" style="margin-top:10px"><button class="btn alt sm" data-hubtpl="'+p.id+'" type="button">'+
+      L("قالب نشر "+p.name,"Publish template — "+p.name)+"</button></div></div>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-hubtpl]"),function(b){
+    b.addEventListener("click",function(){
+      var t=TEMPLATES.filter(function(x){return x.pf===b.dataset.hubtpl;})[0];
+      if(t)t.build();
+    });
+  });
+}
+/* ---------- accounts ---------- */
+function ownerName(id){var o=OWNERS.filter(function(x){return x.id===id;})[0];return o?L(o.ar,o.en):id;}
+function statusName(id){var s=AC_STATUS.filter(function(x){return x.id===id;})[0];return s?L(s.ar,s.en):id;}
+function renderAccounts(){
+  $("acList").innerHTML=accounts.length?accounts.map(function(a){
+    var p=pf(a.pf);
+    return '<div class="qitem"><div class="grow"><div class="row"><b>'+esc(a.handle)+'</b>'+
+      '<span class="chip" style="color:'+p.color+';border-color:'+p.color+'">'+p.name+"</span>"+
+      '<span class="chip">'+esc(ownerName(a.owner))+"</span></div>"+
+      '<div class="mut">'+esc(a.purpose||"")+'</div>'+
+      '<span class="chip '+(a.status==="linked"?"ok":"warn")+'">'+esc(statusName(a.status))+"</span></div>"+
+      '<button class="btn danger sm" data-acdel="'+a.id+'" type="button">'+L("حذف","Delete")+"</button></div>";
+  }).join(""):'<p class="mut">'+L("لسه مفيش حسابات — ضيف أول حساب من النموذج.","No accounts yet — add the first from the form.")+"</p>";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-acdel]"),function(b){
+    b.addEventListener("click",function(){
+      accounts=accounts.filter(function(a){return a.id!==b.dataset.acdel;});
+      renderAccounts();renderHub();renderQueueForm();renderStats();
+    });
+  });
+  renderQueueForm();
+}
+function initAccounts(){
+  $("acAdd").addEventListener("click",function(){
+    var h=$("acHandle").value.trim();
+    if(!h){toast(L("اكتب اسم الحساب الأول","Enter the account handle first"));return;}
+    accounts.push({id:uid("a"),pf:$("acPf").value,handle:h,owner:$("acOwner").value,
+      purpose:$("acPurpose").value.trim(),status:$("acStatus").value});
+    $("acHandle").value="";$("acPurpose").value="";
+    renderAccounts();renderHub();renderStats();
+    toast(L("الحساب اتضاف ✓","Account added ✓"));
+  });
+  $("acExport").addEventListener("click",function(){
+    download("madar-accounts.json",new Blob([JSON.stringify({app:"MADAR",accounts:accounts,queue:queue},null,2)],{type:"application/json"}));
+    toast(L("الملف نزل — احتفظ بيه للاستيراد","File downloaded — keep it for import"));
+  });
+  $("acImportBtn").addEventListener("click",function(){$("acImport").click();});
+  $("acImport").addEventListener("change",function(){
+    var f=this.files[0];if(!f)return;
+    f.text().then(function(txt){
+      try{var d=JSON.parse(txt);
+        if(Array.isArray(d.accounts))accounts=d.accounts;
+        if(Array.isArray(d.queue))queue=d.queue;
+        renderAccounts();renderHub();renderQueue();renderPublishAgent();renderStats();
+        toast(L("الاستيراد تم ✓","Import done ✓"));
+      }catch(e){toast(L("الملف مش صالح","Invalid file"));}
+    });
+    this.value="";
+  });
+}
+</script>
+<script>
+/* ---------- design agent: poster ---------- */
+var posterSize={w:1080,h:1350};
+function drawPoster(headline,sub,platform){
+  var sizes={instagram:[1080,1350],threads:[1080,1350],pinterest:[1000,1500],
+             kofi:[1600,900],facebook:[1080,1350],tiktok:[1080,1920]};
+  if(platform&&sizes[platform]){posterSize={w:sizes[platform][0],h:sizes[platform][1]};
+    var sel=$("dsSize");if(sel)sel.value=posterSize.w+"x"+posterSize.h;}
+  var cv=$("dsCanvas"),scale=540/posterSize.w;
+  cv.width=540;cv.height=Math.round(posterSize.h*scale);
+  var x=cv.getContext("2d"),W=cv.width,H=cv.height;
+  var bg=$("dsBg")?$("dsBg").value:"#1e1b4b",ac=$("dsAc")?$("dsAc").value:"#f59e0b";
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,bg);g.addColorStop(1,"#0b5563");
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  /* orbit rings */
+  x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=1.6;
+  [70,120,175].forEach(function(r){x.beginPath();x.arc(W-40,60,r,0,Math.PI*2);x.stroke();});
+  x.fillStyle=ac;x.beginPath();x.arc(W-40+120,60,8,0,Math.PI*2);x.fill();
+  x.fillStyle="#2dd4bf";x.beginPath();x.arc(W-40-88,60-88,6,0,Math.PI*2);x.fill();
+  x.fillStyle=ac;x.fillRect(36,H*0.30,64,7);
+  x.fillStyle="#ffffff";x.textAlign=document.documentElement.dir==="rtl"?"right":"left";
+  var tx=document.documentElement.dir==="rtl"?W-36:36;
+  x.font="900 46px Cairo, Rubik, sans-serif";
+  wrapText(x,headline||"MADAR",tx,H*0.30+58,W-72,56,4);
+  x.font="500 24px Rubik, sans-serif";x.fillStyle="rgba(255,255,255,.88)";
+  wrapText(x,sub||"",tx,H*0.30+58+56*countLines(x,headline||"MADAR",W-72)+16,W-72,34,3);
+  x.font="800 22px Cairo, sans-serif";x.fillStyle=ac;
+  x.fillText("مَدار — MADAR",tx,H-36);
+}
+function countLines(x,text,maxW){
+  x.font="900 46px Cairo, Rubik, sans-serif";
+  var words=String(text).split(/\s+/),lines=1,line="";
+  words.forEach(function(w){var t=line?line+" "+w:w;
+    if(x.measureText(t).width>maxW&&line){lines++;line=w;}else line=t;});
+  return Math.min(lines,4);
+}
+function wrapText(x,text,tx,y,maxW,lh,maxLines){
+  var words=String(text).split(/\s+/),line="",lines=[];
+  words.forEach(function(w){var t=line?line+" "+w:w;
+    if(x.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;});
+  if(line)lines.push(line);
+  lines.slice(0,maxLines).forEach(function(l,i){x.fillText(l,tx,y+i*lh);});
+}
+function initDesign(){
+  $("dsRun").addEventListener("click",function(){
+    var s=$("dsSize").value.split("x");posterSize={w:+s[0],h:+s[1]};
+    drawPoster($("dsHead").value.trim()||"MADAR",$("dsSub").value.trim(),null);
+    toast(L("البوستر جاهز ✓","Poster ready ✓"));
+  });
+  $("dsDl").addEventListener("click",function(){
+    var full=document.createElement("canvas");full.width=posterSize.w;full.height=posterSize.h;
+    var prev=$("dsCanvas");
+    drawPoster($("dsHead").value.trim()||"MADAR",$("dsSub").value.trim(),null);
+    var x=full.getContext("2d");x.drawImage(prev,0,0,full.width,full.height);
+    full.toBlob(function(b){download("madar-poster-"+posterSize.w+"x"+posterSize.h+".png",b);
+      toast(L("البوستر نزل PNG ✓","Poster PNG downloaded ✓"));},"image/png");
+  });
+}
+/* ---------- agents ---------- */
+var lastCaption="";
+function initAgents(){
+  $("ctRun").addEventListener("click",function(){
+    lastCaption=genCaption($("ctTopic").value,$("ctPf").value,$("ctTone").value);
+    $("ctOut").textContent=lastCaption;
+  });
+  $("ctCopy").addEventListener("click",function(){
+    if(!lastCaption){toast(L("اكتب الكابشن الأول","Write the caption first"));return;}
+    copyText(lastCaption);
+  });
+  $("ctQueue").addEventListener("click",function(){
+    if(!lastCaption){toast(L("اكتب الكابشن الأول","Write the caption first"));return;}
+    addQueue($("ctPf").value,"",lastCaption,bestTimeISO($("ctPf").value,0).toISOString());
+    toast(L("دخل الطابور ✓","Added to queue ✓"));
+  });
+  $("pbRun").addEventListener("click",function(){
+    var it=queue.filter(function(q){return q.id===$("pbItem").value;})[0];
+    if(!it){$("pbOut").textContent=L("الطابور فاضي — جدوِل منشور الأول أو شغّل قالب من الكانفس.","Queue is empty — schedule a post or run a canvas template first.");return;}
+    $("pbOut").textContent=publishPack(it);
+  });
+  $("pbCopy").addEventListener("click",function(){
+    var t=$("pbOut").textContent;if(t)copyText(t,L("الحزمة اتنسخت ✓","Pack copied ✓"));
+  });
+  $("anRun").addEventListener("click",function(){
+    var s=scoreCaption($("anText").value,$("anPf").value);
+    $("anOut").innerHTML='<p style="margin:0 0 8px"><b class="disp" style="font-size:26px">'+s.total+"/100</b> "+
+      (s.total>=75?L("— جاهز للنشر ✓","— ready to post ✓"):s.total>=50?L("— كويس، حسّن الأضعف تحت","— decent, improve the weakest below"):L("— محتاج شغل قبل النشر","— needs work before posting"))+"</p>"+
+      s.rows.map(function(r){return '<div class="mut">'+esc(L(r.ar,r.en))+" — "+r.v+'%</div><div class="bar"><i style="width:'+r.v+'%"></i></div>';}).join("");
+  });
+  $("pipeRun").addEventListener("click",function(){
+    var topic=$("pipeTopic").value.trim(),platform=$("pipePf").value,tone=$("pipeTone").value;
+    if(!topic){toast(L("اكتب الفكرة الأول","Enter the idea first"));return;}
+    var cap=genCaption(topic,platform,tone);
+    var s=scoreCaption(cap,platform);
+    $("dsHead").value=topic;$("dsSub").value=L("اطلب دلوقتي — الرابط في البايو","Order now — link in bio");
+    drawPoster(topic,$("dsSub").value,platform);
+    var when=bestTimeISO(platform,0).toISOString();
+    var item=addQueue(platform,"",cap,when);
+    $("pipeOut").innerHTML='<div class="out">'+esc(cap)+"</div>"+
+      '<p class="mut">'+L("إيجنت التحليل: ","Analytics: ")+s.total+"/100 · "+
+      L("إيجنت التصميم: بوستر ","Design: ")+pf(platform).name+L(" اترسّم تحت (نزّله PNG) · "," poster rendered below (download PNG) · ")+
+      L("إيجنت النشر: دخل الطابور ","Publishing: queued for ")+fmtWhen(when)+"</p>"+
+      '<div class="row"><button class="btn alt sm" id="pipeCopy" type="button">'+L("انسخ الكابشن","Copy caption")+"</button>"+
+      '<button class="btn alt sm" id="pipePack" type="button">'+L("انسخ حزمة النشر","Copy publish pack")+"</button></div>";
+    $("pipeCopy").addEventListener("click",function(){copyText(cap);});
+    $("pipePack").addEventListener("click",function(){copyText(publishPack(item),L("الحزمة اتنسخت ✓","Pack copied ✓"));});
+    toast(L("الإيجنتس الأربعة خلّصوا ✓","All four agents done ✓"));
+  });
+}
+function publishPack(it){
+  var p=pf(it.pf);
+  return "— "+L("حزمة نشر مَدار","MADAR publish pack")+" —\n"+
+    L("المنصة: ","Platform: ")+p.name+"\n"+
+    (it.account?L("الحساب: ","Account: ")+it.account+"\n":"")+
+    L("الوقت المقترح: ","Suggested time: ")+fmtWhen(it.when)+"\n"+
+    L("مقاس الصورة: ","Image size: ")+L(p.size.ar,p.size.en)+"\n\n"+
+    it.caption+"\n\n"+
+    L("ملحوظة: الصق الحزمة في المنصة، أو انشر مباشرة بعد ربط رسمي معتمد من المنصة.",
+      "Note: paste this pack into the platform, or post directly once an approved official link is active.");
+}
+function renderPublishAgent(){
+  $("pbItem").innerHTML=queue.length?queue.map(function(q){
+    return '<option value="'+q.id+'">'+pf(q.pf).name+" — "+esc(q.caption.split("\n")[0].slice(0,42))+"…</option>";
+  }).join(""):'<option value="">'+L("الطابور فاضي","Queue empty")+"</option>";
+}
+/* ---------- queue & automation ---------- */
+function addQueue(platform,account,caption,when){
+  var it={id:uid("q"),pf:platform,account:account||"",caption:caption,when:when,status:"scheduled"};
+  queue.push(it);renderQueue();renderPublishAgent();renderStats();
+  return it;
+}
+function renderQueue(){
+  var sorted=queue.slice().sort(function(a,b){return new Date(a.when)-new Date(b.when);});
+  $("qList").innerHTML=sorted.length?sorted.map(function(q){
+    var p=pf(q.pf);
+    return '<div class="qitem"><div class="grow"><div class="row">'+
+      '<span class="chip" style="color:'+p.color+';border-color:'+p.color+'">'+p.name+"</span>"+
+      (q.account?'<span class="chip">'+esc(q.account)+"</span>":"")+
+      '<span class="chip ok">'+fmtWhen(q.when)+"</span></div>"+
+      '<div class="cap" style="margin-top:6px">'+esc(q.caption)+"</div>"+
+      '<div class="row" style="margin-top:8px"><button class="btn alt sm" data-qcopy="'+q.id+'" type="button">'+L("انسخ الحزمة","Copy pack")+"</button>"+
+      '<button class="btn danger sm" data-qdel="'+q.id+'" type="button">'+L("حذف","Delete")+"</button></div></div></div>";
+  }).join(""):'<p class="mut">'+L("الطابور فاضي — شغّل قالب من الكانفس، أو خط الإنتاج، أو جدوِل منشور من النموذج.",
+    "Queue is empty — run a canvas template, the pipeline, or schedule from the form.")+"</p>";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-qcopy]"),function(b){
+    b.addEventListener("click",function(){
+      var it=queue.filter(function(q){return q.id===b.dataset.qcopy;})[0];
+      if(it)copyText(publishPack(it),L("الحزمة اتنسخت ✓","Pack copied ✓"));
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-qdel]"),function(b){
+    b.addEventListener("click",function(){
+      queue=queue.filter(function(q){return q.id!==b.dataset.qdel;});
+      renderQueue();renderPublishAgent();renderStats();
+    });
+  });
+}
+function renderQueueForm(){
+  var cur=$("qAccount").value;
+  $("qAccount").innerHTML='<option value="">'+L("— بدون حساب محدد —","— no specific account —")+"</option>"+
+    accounts.map(function(a){return '<option value="'+esc(a.handle)+'">'+esc(a.handle)+" · "+pf(a.pf).name+" · "+esc(ownerName(a.owner))+"</option>";}).join("");
+  $("qAccount").value=cur;
+}
+function renderRules(){
+  var defs=[
+    ["autoTags",L("هاشتاجات تلقائية في كل كابشن","Automatic hashtags in every caption")],
+    ["bestTime",L("جدولة على أفضل وقت للمنصة تلقائيًا","Auto-schedule at each platform's best time")],
+    ["cta",L("دعوة تفاعل CTA في الكابشن","Call to action in captions")],
+    ["question",L("سؤال ختامي يفتح التعليقات","Closing question to open comments")]];
+  $("rules").innerHTML=defs.map(function(d){
+    return '<div class="switch"><input type="checkbox" id="rule-'+d[0]+'" '+(rules[d[0]]?"checked":"")+
+      '><label for="rule-'+d[0]+'">'+esc(d[1])+"</label></div>";
+  }).join("");
+  defs.forEach(function(d){
+    $("rule-"+d[0]).addEventListener("change",function(){rules[d[0]]=this.checked;
+      toast(L("قاعدة الأوتوماتيك اتحدّثت ✓","Automation rule updated ✓"));});
+  });
+}
+function initQueue(){
+  $("qBest").addEventListener("click",function(){
+    $("qWhen").value=toLocalInput(bestTimeISO($("qPf").value,0));
+  });
+  $("qAdd").addEventListener("click",function(){
+    var cap=$("qCap").value.trim();
+    if(!cap){toast(L("اكتب الكابشن الأول","Write the caption first"));return;}
+    var when=$("qWhen").value?new Date($("qWhen").value).toISOString()
+      :bestTimeISO($("qPf").value,0).toISOString();
+    addQueue($("qPf").value,$("qAccount").value,cap,when);
+    $("qCap").value="";
+    toast(L("اتجدوِل ✓","Scheduled ✓"));
+  });
+  $("qExport").addEventListener("click",function(){
+    download("madar-queue.json",new Blob([JSON.stringify({app:"MADAR",accounts:accounts,queue:queue},null,2)],{type:"application/json"}));
+  });
+  $("weekGen").addEventListener("click",function(){
+    var ideas=$("weekIdeas").value.split("\n").map(function(s){return s.trim();}).filter(Boolean);
+    if(!ideas.length){toast(L("اكتب أفكار الأسبوع الأول — فكرة في كل سطر","Write the week ideas first — one per line"));return;}
+    var order=["instagram","threads","pinterest","tiktok","facebook","kofi","instagram"];
+    var tones=["sell","teach","story","fun"];
+    for(var i=0;i<7;i++){
+      var platform=order[i],idea=ideas[i%ideas.length];
+      var cap=genCaption(idea,platform,tones[i%tones.length]);
+      addQueue(platform,"",cap,bestTimeISO(platform,i).toISOString());
+    }
+    toast(L("خطة 7 أيام دخلت الطابور ✓","7-day plan queued ✓"));
+    $("qList").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+/* ---------- shell: nav, stats, language ---------- */
+var SECTIONS=[["sec-canvas","الكانفس","Canvas"],["sec-templates","القوالب","Templates"],
+ ["sec-hub","السوشيال هب","Social Hub"],["sec-accounts","الحسابات","Accounts"],
+ ["sec-agents","الإيجنتس","Agents"],["sec-queue","الجدولة والطابور","Schedule & queue"]];
+function renderNav(){
+  $("nav").innerHTML=SECTIONS.map(function(s,i){
+    return '<button class="nbtn'+(i===0?" on":"")+'" data-sec="'+s[0]+'" type="button">'+esc(L(s[1],s[2]))+"</button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-sec]"),function(b){
+    b.addEventListener("click",function(){
+      Array.prototype.forEach.call(document.querySelectorAll("[data-sec]"),function(x){x.classList.remove("on");});
+      b.classList.add("on");
+      $(b.dataset.sec).scrollIntoView({behavior:"smooth"});
+    });
+  });
+}
+function renderStats(){
+  var stats=[
+    [PLATFORMS.length,L("منصات في الهب","platforms in hub")],
+    [TEMPLATES.length,L("قالب نشر جاهز","ready publish templates")],
+    [accounts.length,L("حساب مدار","managed accounts")],
+    [queue.length,L("منشور في الطابور","posts in queue")],
+    [nodes.length,L("عقدة على الكانفس","nodes on canvas")]];
+  $("stats").innerHTML=stats.map(function(s){return '<div class="stat"><b>'+s[0]+"</b>"+esc(s[1])+"</div>";}).join("");
+}
+function fillSelects(){
+  ["acPf","pipePf","ctPf","anPf","qPf"].forEach(function(id){var v=$(id).value;$(id).innerHTML=pfOptions();if(v)$(id).value=v;});
+  ["pipeTone","ctTone"].forEach(function(id){var v=$(id).value;$(id).innerHTML=optList(TONES);if(v)$(id).value=v;});
+  $("acOwner").innerHTML=optList(OWNERS);$("acStatus").innerHTML=optList(AC_STATUS);
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  document.title="مَدار — MADAR";
+  $("langBtn").textContent=lang==="ar"?"English":"العربية";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ar]"),function(el){
+    el.textContent=el.dataset[lang];
+  });
+  $("acPurpose").placeholder=L("مثال: متجر منتجات رقمية","e.g. digital products store");
+  $("pipeTopic").placeholder=L("مثال: مخطط أسبوعي قابل للطباعة","e.g. printable weekly planner");
+  $("ctTopic").placeholder=L("مثال: قالب ميزانية للأسرة","e.g. family budget template");
+  $("dsHead").placeholder=L("مثال: عرض خاص — خصم ٣٠٪","e.g. Special offer — 30% off");
+  $("dsSub").placeholder=L("مثال: اطلب دلوقتي قبل ما يخلص","e.g. Order now before it ends");
+  $("anText").placeholder=L("الصق الكابشن هنا…","Paste the caption here…");
+  $("qCap").placeholder=L("اكتب الكابشن أو الصقه من إيجنت المحتوى…","Write the caption or paste it from the content agent…");
+  $("weekIdeas").placeholder=L("فكرة في كل سطر…","One idea per line…");
+  $("foot").innerHTML="مَدار — MADAR · "+L("كانفس وسوشيال هب وإيجنتس وجدولة في مكان واحد. النشر الفعلي من حسابات خارجية بعد موافقة كل منصة على الربط الرسمي.",
+    "Canvas, Social Hub, agents and scheduling in one place. Posting from external accounts follows each platform's official approval.");
+  fillSelects();renderNav();renderCvTools();renderCanvas();renderTemplates();
+  renderHub();renderAccounts();renderQueue();renderPublishAgent();renderRules();renderStats();
+}
+function init(){
+  fillSelects();
+  $("langBtn").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";applyLang();});
+  initCanvas();initAccounts();initAgents();initDesign();initQueue();
+  /* starter workflow on the canvas */
+  var rtl=true;
+  var a=mkNode("idea",790,40,"الفكرة",{text:"مخطط أسبوعي قابل للطباعة — منتج رقمي جديد"});
+  var b=mkNode("content",540,40,"الكابشن والهاشتاجات",{platform:"instagram",tone:"sell"});
+  var c=mkNode("analytics",290,40,"تقييم قبل النشر",{platform:"instagram"});
+  var d=mkNode("schedule",290,250,"أفضل وقت",{platform:"instagram"});
+  var e=mkNode("publish",40,140,"حزمة النشر",{platform:"instagram"});
+  var g=mkNode("design",540,250,"بوستر إنستجرام",{platform:"instagram"});
+  var s=mkNode("sticky",790,250,"ملاحظة",{text:"عدّل الفكرة ودوس «شغّل الورك فلو» — الكابشن والبوستر وحزمة النشر هيتولدوا ويدخلوا الطابور."});
+  nodes=[a,b,c,d,e,g,s];
+  edges=[{id:uid("e"),from:a.id,to:b.id},{id:uid("e"),from:b.id,to:c.id},
+         {id:uid("e"),from:c.id,to:e.id},{id:uid("e"),from:d.id,to:e.id},
+         {id:uid("e"),from:a.id,to:g.id}];
+  selNode=a.id;
+  fitCanvas();
+  $("dsHead").value="عرض خاص — خصم ٣٠٪";$("dsSub").value="اطلب دلوقتي قبل ما يخلص";
+  applyLang();
+  drawPoster($("dsHead").value,$("dsSub").value,"instagram");
+  $("ctOut").textContent=L("اكتب موضوع ودوس «اكتب» — الكابشن هيظهر هنا.","Enter a topic and tap Write — the caption appears here.");
+  $("pbOut").textContent=L("اختار عنصر من الطابور ودوس «جهّز الحزمة».","Pick a queue item and tap Prepare pack.");
+}
+init();
+</script>
+</body>
+</html>
