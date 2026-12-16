@@ -452,9 +452,9 @@ input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--li
     <p class="sub">اربط حساباتك مرة واحدة بموافقة رسمية من كل منصة (OAuth، من غير باسوردات)، وضيف خطتك للطابور، والـBackend المجاني على Cloudflare هينشر كل منشور في ميعاده لوحده (فحص كل ٥ دقائق) ويعرض هنا: مجدول / اتنشر ورابطه / فشل وسببه. من غير Backend لسه تقدر تنشر فورًا بأزرار المشاركة الرسمية وتنزّل حزمة نشر كاملة.</p>
     <div class="card">
       <h3 class="disp" style="margin-top:0">١) إعداد الـBackend مرة واحدة</h3>
-      <p class="mut">انشر مجلد <b>madar-autopost</b> على Cloudflare Workers مجانًا (الدليل العربي جواه خطوة بخطوة)، وبعدين حط رابطه ومفتاحك هنا — بيتحفظوا في متصفحك بس.</p>
+      <p class="mut">محرك النشر شغال على Cloudflare ورابطه جاهز تحت. حط مفتاح مَدار بتاعك هنا بس — بيتحفظ في متصفحك.</p>
       <div class="grid g2">
-        <div><label class="fl">رابط الـBackend</label><input id="apUrl" type="url" placeholder="https://madar-autopost.your-name.workers.dev" dir="ltr"></div>
+        <div><label class="fl">رابط الـBackend</label><input id="apUrl" type="url" value="https://madar-autopost.sanad-stores.workers.dev" placeholder="https://madar-autopost.sanad-stores.workers.dev" dir="ltr"></div>
         <div><label class="fl">مفتاح مَدار (MADAR_API_KEY)</label><input id="apKey" type="password" placeholder="نفس القيمة اللي حطيتها سر في الـWorker" dir="ltr"></div>
       </div>
       <div class="row" style="margin-top:12px">
