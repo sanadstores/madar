@@ -1,0 +1,14 @@
+name = "madar-autopost"
+main = "worker-bundle.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[kv_namespaces]]
+binding = "MADAR_KV"
+id = "9041c99a14eb4fa2af2bfaccc8367f2e"
+
+[vars]
+MADAR_URL = "https://sanadstores.github.io/madar/"
+ALLOWED_ORIGIN = "https://sanadstores.github.io"
