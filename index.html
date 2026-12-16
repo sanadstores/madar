@@ -185,6 +185,19 @@ input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--li
 .ga-log .who2{font-weight:900;color:#2dd4bf}
 .ga-score{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:900;font-size:13px;color:#04211f;background:linear-gradient(90deg,#2dd4bf,#fbbf24)}
 .ga-day{border-top:6px solid var(--pc,#888)}
+.ga-brand{display:grid;gap:10px;border:2px solid var(--brand2);border-radius:16px;padding:13px;margin-top:14px;background:var(--panel2)}
+.ga-colors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ga-colors input[type=color]{width:100%;height:46px;border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:3px}
+.ga-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:12px}
+.ga-calday{border:1px solid var(--line);border-top:6px solid var(--pc,#888);border-radius:12px;padding:9px;background:var(--panel);font-size:12px;line-height:1.55;min-height:104px;overflow:hidden}
+.ga-calday b{display:block;font-size:13px}.ga-calday .mut{font-size:11.5px}
+.ga-tools{display:grid;gap:10px;margin-top:12px}
+@media(min-width:760px){.ga-tools{grid-template-columns:repeat(3,1fr)}}
+.ga-tool{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--panel2);line-height:1.7;font-size:13.5px}
+.ga-tool h4{margin:0 0 6px}.ga-tool pre{white-space:pre-wrap;word-break:break-word;font:inherit;margin:8px 0;max-height:220px;overflow:auto}
+.ga-angle{display:inline-block;border-radius:999px;padding:2px 10px;background:var(--panel2);border:1px solid var(--line);font-weight:800;font-size:12px}
+.ga-meter{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0}.ga-meter i{display:block;height:100%;background:linear-gradient(90deg,#fb7185,#fbbf24,#2dd4bf)}
+@media(max-width:560px){.ga-cal{grid-template-columns:repeat(2,1fr)}.ga-colors{grid-template-columns:1fr 1fr 1fr}.ga-launch{width:100%}.ga-idea textarea{font-size:17px}.ga-day{padding:12px}}
 </style>
 </head>
 <body>
@@ -272,6 +285,25 @@ input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--li
         </div>
         <label class="fl">المنصات</label>
         <div class="ga-checks" id="gaPfs"></div>
+        <div class="ga-brand">
+          <h4 class="disp" style="margin:0">🎨 هوية نشاطك البصرية</h4>
+          <p class="mut" style="margin:0">اختار ألوانك وخطك وشعارك النصي — تتطبق على الريل والخطة وتتحفظ كبروفايل على جهازك.</p>
+          <div class="ga-colors">
+            <div><label class="fl">لون الخلفية</label><input type="color" id="gaBrandBg" value="#141b3d"></div>
+            <div><label class="fl">اللون الأساسي</label><input type="color" id="gaBrandMain" value="#2dd4bf"></div>
+            <div><label class="fl">لون التمييز</label><input type="color" id="gaBrandAccent" value="#fbbf24"></div>
+          </div>
+          <div class="grid g2">
+            <div><label class="fl">خط الريل</label><select id="gaBrandFont">
+              <option value="Cairo">Cairo — قوي وواضح</option><option value="Rubik">Rubik — عصري ناعم</option>
+              <option value="Georgia">Georgia — فخم كلاسيكي</option><option value="Arial Black">Arial Black — صدمة إعلانية</option>
+            </select></div>
+            <div><label class="fl">شعار نصي (اختياري)</label><input type="text" id="gaBrandLogo" placeholder="مثال: الأبطال 💪 / النور ✨"></div>
+          </div>
+          <div class="row"><button class="btn alt sm" id="gaBrandSave" type="button">💾 احفظ بروفايل النشاط</button>
+          <button class="btn alt sm" id="gaBrandAuto" type="button">✨ ألوان ذكية من النشاط</button>
+          <span class="mut" id="gaBrandStatus"></span></div>
+        </div>
         <div class="row" style="margin-top:16px">
           <button class="btn teal" id="gaGen" type="button">⚡ اعمل خطة النشر الأوتوماتيك</button>
         </div>
@@ -286,6 +318,9 @@ input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--li
           <label><input type="radio" name="gaTpl" value="hype" checked><span><b>🔥 حماسي سريع</b> — قصات إيقاعية سريعة، كلمات تنفجر، كونفيتي ونبضات. للجيم والعروض والترند.</span></label>
           <label><input type="radio" name="gaTpl" value="cine"><span><b>🎥 سينمائي هادي</b> — حركة كاميرا ناعمة وانتقالات ذوبان وإضاءة دافية. للعيادات والعقارات والبراندات الراقية.</span></label>
           <label><input type="radio" name="gaTpl" value="ad"><span><b>📣 إعلاني مباشر</b> — عرض واضح وعداد متحرك وشريط CTA نابض ومسحات سريعة. للبيع والحجز.</span></label>
+          <label><input type="radio" name="gaTpl" value="split"><span><b>◐ قبل / بعد — تقسيم شاشة</b> — خط فاصل متحرك يكشف التحول، زوم منتج/خدمة، وخريطة موقع وتقويم حجز. للتحولات والنتائج.</span></label>
+          <label><input type="radio" name="gaTpl" value="offer"><span><b>⏳ عد تنازلي وعرض</b> — ٣-٢-١، بطاقة سعر/عرض متحركة، تقويم حجز وCTA عاجل بدون سعر مخترع. للعروض والحجوزات.</span></label>
+          <label><input type="radio" name="gaTpl" value="poll"><span><b>💬 سؤال وتصويت</b> — سؤال يفتح تعليقات، أشرطة تصويت متحركة وفقاعات تعليق كعنصر تصميم عام. للانتشار والمحادثة.</span></label>
         </div>
         <canvas id="gaReelCanvas" width="540" height="960"></canvas>
         <video id="gaReelVideo" controls playsinline></video>
@@ -363,7 +398,15 @@ input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--li
         <button class="btn alt" id="gaDlTxt" type="button">نزّل نص</button>
       </div>
       <div id="gaAdjustNote"></div>
-      <div class="grid" id="gaPlan" style="gap:12px"></div>
+      <div class="row" style="margin:10px 0">
+        <button class="btn alt sm" id="gaCalBtn" type="button">🗓️ تقويم محتوى بصري</button>
+        <button class="btn alt sm" id="gaIcsBtn" type="button">📅 نزّل مواعيد ICS</button>
+        <button class="btn alt sm" id="gaShotBtn" type="button">🎥 Shot List للتصوير بموبايلك</button>
+        <button class="btn alt sm" id="gaVoiceScriptsBtn" type="button">🎙️ نصوص تعليق صوتي لكل ريل</button>
+      </div>
+      <div id="gaCalOut"></div>
+      <div class="ga-tools" id="gaToolsOut"></div>
+      <div class="grid" id="gaPlan" style="gap:12px;margin-top:12px"></div>
     </div>
 
     <div class="card" style="margin-top:14px">
@@ -1420,6 +1463,66 @@ function gaShiftTime(best,shiftMin){
   var hm=best.split(":"),d=new Date();d.setHours(+hm[0],+hm[1]+(shiftMin||0),0,0);
   return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
 }
+
+/* ===== creative library: hooks, angles, campaigns, brand identity ===== */
+var GA_ANGLES=[
+ {id:"story",ar:"📖 قصة",hook:"حكاية بدأت بسؤال واحد… وكملت عندنا",trend:"قصة قصيرة بصوت صاحب المكان + لقطات كواليس"},
+ {id:"challenge",ar:"🔥 تحدي",hook:"تحدي الأسبوع: جرّبها وقولنا وصلت لفين",trend:"تحدي قابل للمشاركة وعدّاد أيام على الشاشة"},
+ {id:"beforeafter",ar:"◐ قبل / بعد",hook:"شوف الفرق بنفسك — قبل وبعد في ثواني",trend:"تقسيم شاشة وخط كشف متحرك بإذن صاحب الصورة"},
+ {id:"myth",ar:"🧠 أسطورة / حقيقة",hook:"أسطورة منتشرة… والحقيقة أبسط مما تتخيل",trend:"صح/غلط سريع يفتح تعليقات وحفظ"},
+ {id:"tour",ar:"🚶 جولة",hook:"تعالى لف معانا جوه المكان في ٢٠ ثانية",trend:"جولة POV سريعة بأول فريم قوي"},
+ {id:"offer",ar:"📣 عرض",hook:"عرض الأسبوع وصل — والوقت بيعدّي",trend:"عد تنازلي وبطاقة عرض وCTA واضح"},
+ {id:"proof",ar:"⭐ تجربة عميل",hook:"أحلى كلام هو اللي بييجي من اللي جرّب",trend:"تجربة حقيقية بإذن صاحبها فقط — بدون اختراع شهادات"},
+ {id:"bts",ar:"🎬 كواليس",hook:"اللي ما بتشوفهوش ورا الكواليس",trend:"كواليس حقيقية وصوت طبيعي وحركة سريعة"},
+ {id:"faq",ar:"❓ سؤال شائع",hook:"أكتر سؤال بيجيلنا… وإجابته في ثواني",trend:"سؤال اليوم القابل للحفظ والمشاركة"},
+ {id:"poll",ar:"💬 تصويت",hook:"انت مع أنهي اختيار؟ صوّت في التعليقات",trend:"تصويت ثنائي يرفع الردود والمحادثة"}
+];
+var GA_HOOK_BANK=[
+ "استنى ثانية… دي أهم لقطة هتشوفها النهاردة","لو لسه بتفكر، الفيديو ده معمول عشانك",
+ "٣ ثواني بس وهتفهم ليه الناس بترجع لنا","الغلطة دي بتتكرر كل يوم — وعلاجها بسيط",
+ "من أول زيارة هتحس بالفرق","مش بنقول كلام… بنوريك الشغل",
+ "احفظ الفيديو ده، هتحتاجه قريب","ابعته لصاحبك اللي دايمًا بيأجل",
+ "النتيجة دي ما جاتش صدفة","جرّب مرة واحدة واحكم بنفسك",
+ "أقرب مكان ليك بيقدم المستوى ده؟ تعالى شوف","يومك هيتغير لما تبدأ صح"
+];
+function gaSeasonHook(){
+  var m=new Date().getMonth()+1;
+  if(m===1)return "سنة جديدة وبداية جديدة — أول خطوة النهاردة";
+  if(m===2)return "شهر الحب والاهتمام — دلّع نفسك أو اللي بتحبه";
+  if(m>=6&&m<=8)return "الصيف وصل — جهّز نفسك من دلوقتي";
+  if(m===9)return "رجوع المدارس وروتين جديد — ابدأ منظم";
+  if(m===12)return "قبل السنة ما تخلص — اختمها بإنجاز";
+  return "الموسم ده فرصتك تبدأ من غير تأجيل";
+}
+function gaCampaign(name,act,goal,prof){
+  var base={gym:["أبطال البداية","ابدأ قوي… وكمل أقوى"],clinic:["ابتسامة واطمئنان","صحتك في أيد أمينة"],
+    food:["طعم يرجّعك","أول قضمة تحكي"],shop:["وصل الجديد","اختار اللي يشبهك"],
+    salon:["لمعتك تبدأ هنا","دلعي نفسك تستاهلي"],realestate:["بيتك الجاي","موقع يليق بحياتك"],
+    workshop:["عربيتك في أمان","صيانة تريح بالك"],law:["حقك محفوظ","معلومة تحميك"],
+    education:["نبني بكرة","تعلم يفتح أبواب"],shipping:["يوصل في معاده","شحنتك أمانة"]}[prof.key]
+    ||["انطلاقة "+name,"جودة تتكلم عن نفسها"];
+  var suffix=goal==="offers"?" — عرض الأسبوع":goal==="followers"?" — تحدي المتابعين":" — بداية جديدة";
+  return {name:base[0]+suffix,slogan:base[1]};
+}
+function gaBrand(){
+  var d={bg:"#141b3d",main:"#2dd4bf",accent:"#fbbf24",font:"Cairo",logo:"",custom:false};
+  try{var x=JSON.parse(localStorage.getItem("madar_ga_brand")||"null");if(x)Object.assign(d,x);}catch(e){}
+  var bg=$("gaBrandBg"),mn=$("gaBrandMain"),ac=$("gaBrandAccent"),ft=$("gaBrandFont"),lg=$("gaBrandLogo");
+  if(bg&&bg.dataset.touched){d={bg:bg.value,main:mn.value,accent:ac.value,font:ft.value,logo:lg.value.trim(),custom:true};}
+  return d;
+}
+function gaBrandFont(){return gaBrand().font||"Cairo";}
+function gaShotList(it,name,act){
+  return ["لقطة ١ (عمودي 9:16): واجهة/مدخل "+name+" من بره لجوه في ٣ ثواني، إيد ثابتة أو جيمبال.",
+   "لقطة ٢: أقرب تفصيلة في الشغل/المنتج بزوم بطيء وإضاءة طبيعية.",
+   "لقطة ٣: حركة حقيقية أثناء الشغل (إيد بتشتغل/تمرين/تحضير) من زاوية جانبية.",
+   "لقطة ٤: وش صاحب المكان أو الفريق بيقول الهوك: «"+it.hook+"»",
+   "لقطة ٥: قبل/بعد أو نتيجة نهائية بإذن صاحبها، ثبات ثانيتين في الآخر للـCTA.",
+   "نصيحة: نضّف العدسة، صوّر جنب شباك، وسيب ثانية صمت أول وآخر كل لقطة للمونتاج."].join("\n");
+}
+function gaVoiceScript(it,name){
+  return "«"+it.hook.replace(/[✋🔥💪✨🌿😋🏠🔧⚖️🎒🚚]/g,"").trim()+" — "+it.idea+" عند "+name+". "+it.cta+"»";
+}
 function gaBuildPlan(){
   var act=($("gaAct").value||"").trim()||"نشاط عام";
   var name=($("gaName").value||"").trim()||act;
@@ -1427,11 +1530,14 @@ function gaBuildPlan(){
   var prof=gaProfile(act),pfs=gaSelectedPfs(),handles=gaHandles();
   var adj=gaAdjust||{};
   var goalAr={clients:"عملاء جدد",offers:"عروض ومبيعات",followers:"متابعين وانتشار"}[goal];
+  var camp=gaCampaign(name,act,goal,prof);
   gaPlan=[];
   for(var i=0;i<days;i++){
     var pfId=pfs[i%pfs.length],p=gaPf(pfId);
-    var idea=prof.ideas[i%prof.ideas.length];
-    var hook=prof.hooks[i%prof.hooks.length];
+    var angle=GA_ANGLES[i%GA_ANGLES.length];
+    var idea=prof.ideas[i%prof.ideas.length]+" — زاوية "+angle.ar;
+    var hook=(prof.key==="clinic"||prof.key==="law"||i===0)?prof.hooks[i%prof.hooks.length]:(i%3===1?angle.hook:(i%3===2?GA_HOOK_BANK[i%GA_HOOK_BANK.length]:prof.hooks[i%prof.hooks.length]));
+    if(i===6)hook=gaSeasonHook();
     if(adj.strongHook)hook=(lang2==="ar"?"🔥 ":"🔥 ")+hook.replace(/^[^\p{L}\p{N}]+/u,"")+(lang2==="ar"?" — شوف للآخر":" — watch till the end");
     var week=Math.floor(i/7);
     if(week>0)idea=idea+(lang2==="ar"?" (زاوية جديدة — أسبوع "+(week+1)+")":" (fresh angle — week "+(week+1)+")");
@@ -1474,14 +1580,19 @@ function gaBuildPlan(){
     gaPlan.push({day:i+1,date:d.toISOString(),platform:pfId,platformName:p.name,
       account:(handles[pfId]&&handles[pfId].handle)||"",format:(pfId==="threads"||pfId==="x"||pfId==="linkedin")?(lang2==="ar"?"منشور + صورة":"Post + photo"):(pfId==="pinterest"?"Pin 2:3":(lang2==="ar"?"ريل 9:16":"Reel 9:16")),
       reelSec:adj.reelSec||12,hook:hook,idea:idea,scenes:scenes,caption:caption,hashtags:tags,cta:cta,
-      time:time,music:prof.music[i%prof.music.length],trend:prof.trend,score:score,algo:p.algo});
+      time:time,music:prof.music[i%prof.music.length],trend:angle.trend+" · "+prof.trend,score:score,algo:p.algo,
+      angle:angle.ar,campaign:camp.name,slogan:camp.slogan,
+      voiceScript:"",shotList:""});
+    var _it=gaPlan[gaPlan.length-1];
+    _it.voiceScript=gaVoiceScript(_it,name);
+    _it.shotList=gaShotList(_it,name,act);
   }
-  return {act:act,name:name,goal:goalAr,prof:prof,lang:lang2};
+  return {act:act,name:name,goal:goalAr,prof:prof,lang:lang2,campaign:camp};
 }
 function gaPlanText(){
   return gaPlan.map(function(it){
     return "يوم "+it.day+" — "+it.platformName+" — "+it.format+" — نشر "+it.time+(it.account?" — "+it.account:"")+
-      "\nالهوك: "+it.hook+"\nالفكرة: "+it.idea+"\nالمشاهد: "+it.scenes+"\nالكابشن:\n"+it.caption+
+      "\nالحملة: "+it.campaign+" — "+it.slogan+"\nالزاوية: "+it.angle+"\nالهوك: "+it.hook+"\nالفكرة: "+it.idea+"\nالمشاهد: "+it.scenes+"\n🎙️ تعليق صوتي: "+it.voiceScript+"\n🎥 Shot List:\n"+it.shotList+"\nالكابشن:\n"+it.caption+
       "\n"+it.hashtags+"\nالموسيقى: "+it.music+" (من مكتبة المنصة المرخصة)\nCTA: "+it.cta;
   }).join("\n\n————————\n\n");
 }
@@ -1492,7 +1603,7 @@ function gaRenderPlan(meta){
     var h=handles[id];return gaPf(id).name+": "+(h&&h.handle?h.handle:(meta.lang==="ar"?"حساب مش مكتوب لسه":"no handle yet"));
   }).join(" · ");
   $("gaPlanHead").textContent=(meta.lang==="ar"
-    ?"خطة "+gaPlan.length+" يوم لـ«"+meta.name+"» ("+meta.act+") — الهدف: "+meta.goal+". الحسابات: "+accLine+". الموسيقى اقتراحات ترند/أنواع — استخدم مكتبة المنصة المرخصة عشان حقوق النشر."
+    ?"🎯 حملة «"+(meta.campaign?meta.campaign.name:"")+"» — "+(meta.campaign?meta.campaign.slogan:"")+". خطة "+gaPlan.length+" يوم لـ«"+meta.name+"» ("+meta.act+") — الهدف: "+meta.goal+". الحسابات: "+accLine+". الموسيقى اقتراحات ترند/أنواع — استخدم مكتبة المنصة المرخصة عشان حقوق النشر."
     :"Plan of "+gaPlan.length+" days for "+meta.name+" ("+meta.act+") — goal: "+meta.goal+". Accounts: "+accLine+". Music = trend/type suggestions — use the platform's licensed library.");
   $("gaPlan").innerHTML=gaPlan.map(function(it){
     var p=gaPf(it.platform);
@@ -1500,7 +1611,9 @@ function gaRenderPlan(meta){
       ' <span class="ga-score">جاهزية '+it.score+'٪</span></h4>'+
       '<div class="row"><span class="chip ok">🕐 '+esc(it.time)+'</span>'+(it.account?'<span class="chip">'+esc(it.account)+'</span>':"")+
       '<span class="chip">⏱️ '+it.reelSec+' ثانية</span></div>'+
+      '<p><span class="ga-angle">'+esc(it.angle||"")+'</span> <span class="mut">حملة: '+esc(it.campaign||"")+' — '+esc(it.slogan||"")+'</span></p>'+
       '<p><span class="k">الهوك (أول ثانيتين):</span> '+esc(it.hook)+'</p>'+
+      '<p><span class="k">🎙️ نص التعليق الصوتي:</span> '+esc(it.voiceScript||"")+'</p>'+
       '<p><span class="k">الفكرة:</span> '+esc(it.idea)+'</p>'+
       '<p><span class="k">🎬 ستوري بورد الموشن:</span> '+esc(it.scenes)+'</p>'+
       '<p><span class="k">الكابشن:</span>\n'+esc(it.caption)+'\n'+esc(it.hashtags)+'</p>'+
@@ -1540,6 +1653,8 @@ function gaTpl(){
   return r?r.value:"hype";
 }
 function gaPalette(prof){
+  var b=gaBrand();
+  if(b.custom)return [b.bg,b.bg,b.main,b.accent];
   var map={gym:["#12041f","#7c2d12","#fbbf24","#fb7185"],clinic:["#06222e","#0f766e","#2dd4bf","#a7f3d0"],
     food:["#2a0e02","#9a3412","#fbbf24","#f97316"],shop:["#1e1033","#6d28d9","#f472b6","#fbbf24"],
     salon:["#2b0a1e","#9d174d","#f9a8d4","#fbbf24"],realestate:["#0a1628","#1e40af","#38bdf8","#fbbf24"],
@@ -1619,7 +1734,7 @@ function gaKinetic(ctx,text,t0,t,W,y,pal,size){
   var per=Math.max(0.22,t0/words.length),idx=Math.min(words.length-1,Math.floor(t/per));
   var lt=(t-idx*per)/per,sc=0.55+0.45*gaBack(Math.min(1,lt*2.4));
   ctx.save();ctx.textAlign="center";ctx.translate(W/2,y);ctx.scale(sc,sc);
-  ctx.font="900 "+size+"px Cairo, sans-serif";
+  ctx.font="900 "+size+"px "+gaBrandFont()+", Cairo, sans-serif";
   ctx.lineWidth=10;ctx.strokeStyle="rgba(0,0,0,.55)";ctx.strokeText(words[idx],0,0);
   ctx.fillStyle="#fff";ctx.shadowColor=pal[2];ctx.shadowBlur=22;ctx.fillText(words[idx],0,0);
   ctx.restore();
@@ -1638,7 +1753,7 @@ function gaCaptionPill(ctx,text,local,W,H,pal){
   gaWrap(ctx,text,W/2,y+50,W-90,42);ctx.restore();
 }
 function gaAudio(actx,dest,mood,tpl,dur,cuts,voiceBuf){
-  var bpm=tpl==="hype"?140:(tpl==="ad"?112:76),spb=60/bpm,t0=actx.currentTime+0.06;
+  var bpm=(tpl==="hype"||tpl==="offer")?140:(tpl==="cine"?76:112),spb=60/bpm,t0=actx.currentTime+0.06;
   var master=actx.createGain();master.gain.value=voiceBuf?0.20:0.5;master.connect(dest);
   var noise=actx.createBuffer(1,actx.sampleRate*0.5,actx.sampleRate),nd=noise.getChannelData(0);
   for(var i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
@@ -1684,14 +1799,15 @@ function gaMakeReel(){
   var canvas=$("gaReelCanvas"),ctx=canvas.getContext("2d");
   var W=canvas.width,H=canvas.height;
   var imgs=gaPhotos.slice(0,6);
-  var sd={hype:1.7,cine:2.7,ad:2.0}[tpl];
+  var sd={hype:1.7,cine:2.7,ad:2.0,split:2.1,offer:2.0,poll:2.2}[tpl]||2.0;
   var ideas=prof.ideas;
   var segs=[
     {type:"hook",dur:sd+0.5,img:0},
     {type:"scene",dur:sd,img:1,text:ideas[0]},
     {type:"scene",dur:sd,img:2,text:ideas[1]},
     {type:"counter",dur:sd+0.3,img:3},
-    {type:"cta",dur:sd+0.6,img:4}
+    {type:"special",dur:sd+0.5,img:4},
+    {type:"cta",dur:sd+0.6,img:5}
   ];
   var starts=[],dur=0;
   segs.forEach(function(sg){starts.push(dur);dur+=sg.dur;});
@@ -1714,13 +1830,13 @@ function gaMakeReel(){
         var v=$("gaReelVideo");v.src=url;v.style.display="block";
         var dl=$("gaReelDl");dl.href=url;dl.hidden=false;
         dl.download="madar-motion-"+name.replace(/\s+/g,"-")+(type.indexOf("mp4")>=0?".mp4":".webm");
-        status.textContent="ريل الموشن جاهز ✓ "+dur.toFixed(0)+" ثانية · قالب "+({hype:"حماسي سريع",cine:"سينمائي هادي",ad:"إعلاني مباشر"})[tpl]+" · "+(blob.size/1048576).toFixed(1)+" ميجا"+(voiceBuf?" · بالتعليق الصوتي مدمج 🎙️":"")+" — نزّله وارفعه، أو حط أغنية ترند من مكتبة المنصة فوقه.";
+        status.textContent="ريل الموشن جاهز ✓ "+dur.toFixed(0)+" ثانية · قالب "+({hype:"حماسي سريع",cine:"سينمائي هادي",ad:"إعلاني مباشر",split:"قبل/بعد تقسيم شاشة",offer:"عد تنازلي وعرض",poll:"سؤال وتصويت"})[tpl]+" · "+(blob.size/1048576).toFixed(1)+" ميجا"+(voiceBuf?" · بالتعليق الصوتي مدمج 🎙️":"")+" — نزّله وارفعه، أو حط أغنية ترند من مكتبة المنصة فوقه.";
         gaLog("🤖 الإيجنت العام:","ريل موشن جرافيك اتبنى: مشاهد بارالاكس وقصات إيقاعية ونص حركي وعداد وCTA"+(voiceBuf?" وتعليق صوتي مدمج":"")+".");
       };
       rec.start(200);
     }catch(e){status.textContent="التسجيل مش متاح في المتصفح ده — المعاينة الحية شغالة، وجرّب Chrome حديث للتنزيل.";}
     status.textContent="بصنع ريل الموشن دلوقتي… شوف الحركة الحية 🎬";
-    gaLog("🤖 الإيجنت العام:","بركّب موشن جرافيك ("+({hype:"حماسي",cine:"سينمائي",ad:"إعلاني"})[tpl]+") من "+(imgs.length?imgs.length+" صورة":"مشاهد مرسومة")+" — بارالاكس وقصات على النغمة ونص كلمة كلمة.");
+    gaLog("🤖 الإيجنت العام:","بركّب موشن جرافيك ("+({hype:"حماسي",cine:"سينمائي",ad:"إعلاني",split:"قبل/بعد",offer:"عد تنازلي",poll:"تصويت"})[tpl]+") من "+(imgs.length?imgs.length+" صورة":"مشاهد مرسومة")+" — بارالاكس وقصات على النغمة ونص كلمة كلمة.");
     var start=performance.now();
     function frame(now){
       var t=(now-start)/1000;
@@ -1770,7 +1886,7 @@ function gaMakeReel(){
       }
       gaFx(ctx,W,H,t,prof,pal,parts,tpl);
       /* beat flash */
-      var bpm=tpl==="hype"?140:(tpl==="ad"?112:76),phase=(t*bpm/60)%1;
+      var bpm=(tpl==="hype"||tpl==="offer")?140:(tpl==="cine"?76:112),phase=(t*bpm/60)%1;
       if(tpl==="hype"&&phase<0.16){ctx.fillStyle="rgba(255,255,255,"+(0.13*(1-phase/0.16))+")";ctx.fillRect(0,0,W,H);}
       if(local<0.10&&si>0&&tpl==="hype"){ctx.fillStyle="rgba(255,255,255,"+(0.35*(1-local/0.10))+")";ctx.fillRect(0,0,W,H);}
       /* name badge */
@@ -1778,7 +1894,7 @@ function gaMakeReel(){
       var bw=Math.min(W-60,ctx.measureText(name).width+190);
       ctx.fillStyle="rgba(5,8,20,.62)";gaRR(ctx,(W-bw)/2,52,bw,54,27);ctx.fill();
       ctx.strokeStyle=pal[2];ctx.lineWidth=2.5;gaRR(ctx,(W-bw)/2,52,bw,54,27);ctx.stroke();
-      ctx.fillStyle="#fff";ctx.font="900 29px Cairo, sans-serif";ctx.fillText(gaEmoji(prof)+" "+name,W/2,90);
+      ctx.fillStyle="#fff";ctx.font="900 29px "+gaBrandFont()+", Cairo, sans-serif";ctx.fillText((gaBrand().logo||(gaEmoji(prof)+" "+name)),W/2,90);
       ctx.restore();
       if(seg.type==="hook"){
         gaKinetic(ctx,hook,seg.dur,t-starts[si],W,H*0.66,pal,74);
@@ -1804,6 +1920,63 @@ function gaMakeReel(){
             ctx.fillStyle="#08111f";ctx.textAlign="center";ctx.font="900 27px Cairo, sans-serif";
             ctx.fillText(r,0,10);ctx.restore();
           }});
+      }else if(seg.type==="special"){
+        ctx.save();ctx.textAlign="center";
+        if(tpl==="split"){
+          var cut=W*(0.18+0.64*gaEase(local));
+          ctx.fillStyle="rgba(0,0,0,.45)";ctx.fillRect(0,0,cut,H);
+          ctx.strokeStyle=pal[2];ctx.lineWidth=7;ctx.shadowColor=pal[2];ctx.shadowBlur=20;
+          ctx.beginPath();ctx.moveTo(cut,0);ctx.lineTo(cut,H);ctx.stroke();ctx.shadowBlur=0;
+          ctx.fillStyle="#fff";ctx.font="900 52px "+gaBrandFont()+", Cairo, sans-serif";
+          ctx.fillText("قبل",W*0.24,H*0.42);ctx.fillText("بعد ✨",W*0.76,H*0.42);
+          /* map pin + booking calendar */
+          var pinY=H*0.60+Math.sin(t*4)*10;
+          ctx.fillStyle=pal[3];ctx.beginPath();ctx.arc(W*0.28,pinY,34,0,Math.PI*2);ctx.fill();
+          ctx.beginPath();ctx.moveTo(W*0.28-24,pinY+22);ctx.lineTo(W*0.28+24,pinY+22);ctx.lineTo(W*0.28,pinY+72);ctx.closePath();ctx.fill();
+          ctx.fillStyle="#08111f";ctx.font="900 34px Cairo, sans-serif";ctx.fillText("📍",W*0.28,pinY+12);
+          ctx.fillStyle="rgba(255,255,255,.94)";gaRR(ctx,W*0.52,H*0.55,190,150,18);ctx.fill();
+          ctx.fillStyle=pal[1];ctx.fillRect(W*0.52,H*0.55,190,42);
+          ctx.fillStyle="#08111f";ctx.font="900 27px Cairo, sans-serif";ctx.fillText("احجز موعدك",W*0.52+95,H*0.55+30);
+          for(var ci=0;ci<12;ci++){ctx.fillStyle=ci===5?pal[2]:"rgba(8,17,31,.18)";
+            ctx.beginPath();ctx.arc(W*0.52+34+(ci%4)*42,H*0.55+72+Math.floor(ci/4)*34,13,0,Math.PI*2);ctx.fill();}
+          gaCaptionPill(ctx,"النتيجة تتكلم — احجز مكانك",local,W,H,pal);
+        }else if(tpl==="offer"){
+          var cd=3-Math.min(2,Math.floor(local*3));
+          var cs2=0.6+0.4*gaBack((local*3)%1);
+          ctx.translate(W/2,H*0.40);ctx.scale(cs2,cs2);
+          ctx.font="900 230px "+gaBrandFont()+", Cairo, sans-serif";ctx.fillStyle=pal[3];
+          ctx.shadowColor=pal[3];ctx.shadowBlur=36;ctx.fillText(String(cd),0,70);ctx.restore();ctx.save();ctx.textAlign="center";
+          var tagY=H*0.63+Math.sin(t*5)*8;
+          ctx.translate(W/2,tagY);ctx.rotate(Math.sin(t*3)*0.04);
+          var grd2=ctx.createLinearGradient(-220,0,220,0);grd2.addColorStop(0,pal[2]);grd2.addColorStop(1,pal[3]);
+          ctx.fillStyle=grd2;ctx.shadowColor=pal[2];ctx.shadowBlur=26;gaRR(ctx,-225,-58,450,116,30);ctx.fill();
+          ctx.shadowBlur=0;ctx.fillStyle="#08111f";ctx.font="900 40px "+gaBrandFont()+", Cairo, sans-serif";
+          ctx.fillText("عرض الأسبوع 🔥",0,-4);ctx.font="800 27px Cairo, sans-serif";
+          ctx.fillText("اسأل عن عرض اليوم واحجز",0,38);ctx.restore();ctx.save();ctx.textAlign="center";
+          gaCaptionPill(ctx,"الأماكن محدودة — ابعتلنا دلوقتي",local,W,H,pal);
+        }else if(tpl==="poll"){
+          ctx.fillStyle="#fff";ctx.font="900 48px "+gaBrandFont()+", Cairo, sans-serif";
+          ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=10;
+          gaWrap(ctx,"انت مع أنهي اختيار؟",W/2,H*0.34,W-80,58);ctx.shadowBlur=0;
+          [["الاختيار الأول",0.68],["الاختيار التاني",0.32]].forEach(function(o,oi){
+            var by=H*(0.46+oi*0.13),bw2=(W-120)*o[1]*gaEase(Math.min(1,local*1.6));
+            ctx.fillStyle="rgba(255,255,255,.22)";gaRR(ctx,60,by,W-120,58,29);ctx.fill();
+            ctx.fillStyle=oi?pal[3]:pal[2];gaRR(ctx,60,by,Math.max(58,bw2),58,29);ctx.fill();
+            ctx.fillStyle="#08111f";ctx.font="900 27px Cairo, sans-serif";ctx.textAlign="right";
+            ctx.fillText(o[0]+" "+Math.round(o[1]*100)+"٪",W-84,by+39);ctx.textAlign="center";});
+          /* generic comment bubbles: design element, not real customers */
+          for(var bi=0;bi<3;bi++){
+            var bx=W*(0.24+bi*0.26),byy=H*0.76+Math.sin(t*3+bi*1.8)*12;
+            ctx.fillStyle="rgba(255,255,255,.94)";gaRR(ctx,bx-72,byy-30,144,60,30);ctx.fill();
+            ctx.fillStyle="#334155";ctx.font="800 24px Cairo, sans-serif";
+            ctx.fillText(["💬 رأيك؟","💬 صوّت","💬 شارك"][bi],bx,byy+9);}
+          ctx.fillStyle="rgba(255,255,255,.85)";ctx.font="700 21px Cairo, sans-serif";
+          gaWrap(ctx,"فقاعات تصميم للتوضيح — صوّت في التعليقات",W/2,H*0.855,W-70,28);
+        }else{
+          gaKinetic(ctx,"شوف الفرق بنفسك",seg.dur,t-starts[si],W,H*0.58,pal,60);
+          gaCaptionPill(ctx,ideas[2]||"جودة تتكلم عن نفسها",local,W,H,pal);
+        }
+        ctx.restore();
       }else if(seg.type==="cta"){
         gaKinetic(ctx,name,seg.dur*0.55,t-starts[si],W,H*0.50,pal,66);
         var pulse=1+0.045*Math.sin(t*7);
@@ -2155,14 +2328,14 @@ function gaLaunch(){
       var r=document.querySelector('input[name="gaTpl"][value="'+d.tpl+'"]');if(r)r.checked=true;
       gaDirs.forEach(function(x){x.chosenHook=null;});d.chosenHook=d.hook;
       var m=gaGenerate(true);
-      if(gaPlan.length){gaPlan[0].hook=d.hook;gaRenderPlan(m);}
+      if(gaPlan.length){gaPlan[0].caption=gaPlan[0].caption.replace(gaPlan[0].hook,d.hook);gaPlan[0].hook=d.hook;gaPlan[0].voiceScript=gaVoiceScript(gaPlan[0],m.name);gaRenderPlan(m);}
       gaLog("🤖 الإيجنت العام:","اخترنا اتجاه «"+d.title+"» — حدثت الخطة والريل على مقاسه.");
       gaMakeReel();
       document.querySelector("#sec-general .grid.g2").scrollIntoView({behavior:"smooth"});
     });
   });
   var planMeta=gaGenerate(true);
-  if(gaPlan.length&&gaDirs.length){gaPlan[0].hook=gaDirs[0].hook;gaRenderPlan(planMeta);}
+  if(gaPlan.length&&gaDirs.length){gaPlan[0].caption=gaPlan[0].caption.replace(gaPlan[0].hook,gaDirs[0].hook);gaPlan[0].hook=gaDirs[0].hook;gaPlan[0].voiceScript=gaVoiceScript(gaPlan[0],planMeta.name);gaRenderPlan(planMeta);}
   var prompt=gaAiPromptText();
   var box=$("gaAiPrompt");box.hidden=false;box.value=prompt;$("gaAiCopy").hidden=false;
   $("gaAiStatus").textContent="برومبت الفيديو اللايف جاهز فوق — Wan محليًا أو Google بمفتاحك. وبرومبتات المشاهد والصوت بتتولد من أزرار Google تحت.";
@@ -2220,6 +2393,34 @@ function gaAnalyze(){
   if(merged.timeShift)adjTxt.push("تأخير أوقات النشر ٩٠ دقيقة لذروة المساء");
   if(merged.ctaBoost)adjTxt.push("CTA إرسال/حفظ/رد حسب كل منصة");
   if(merged.keywordFirst)adjTxt.push("كلمة بحث النشاط والمدينة في أول الكابشن");
+  /* deeper: per-platform score + automatic 7-day repair plan */
+  var byPf={};
+  gaPosts.forEach(function(post){
+    var a=GA_ALGO[post.platform]||GA_ALGO.instagram,v=Math.max(1,post.views);
+    var sc=100;
+    if(post.completion&&a.need.completion)sc-=Math.max(0,(a.need.completion-post.completion))*0.9;
+    sc-=Math.max(0,a.need.shares-post.shares/v*100)*10;
+    sc-=Math.max(0,a.need.saves-post.saves/v*100)*7;
+    sc-=Math.max(0,a.need.comments-post.comments/v*100)*8;
+    if(post.views<800)sc-=14; if(post.duration>35)sc-=8;
+    sc=Math.max(5,Math.min(98,Math.round(sc)));
+    if(!byPf[post.platform]||sc<byPf[post.platform])byPf[post.platform]=sc;
+  });
+  html+='<div class="ga-fix"><b>🏆 درجة كل منصة:</b>'+Object.keys(byPf).map(function(id){
+    var a=GA_ALGO[id]||GA_ALGO.instagram;
+    return '<div style="margin-top:8px"><b>'+esc(a.label)+'</b> — '+byPf[id]+'/100<div class="ga-meter"><i style="width:'+byPf[id]+'%"></i></div><span class="mut">وقودها: '+esc(a.fix)+'</span></div>';
+  }).join("")+'</div>';
+  var repair=[
+    "يوم ١: هوك صدمة في أول ثانيتين + أول فريم فيه النتيجة/المنتج، ريل ٩-١٢ ثانية.",
+    "يوم ٢: محتوى قابل للحفظ (قائمة/خطوات) وكلمة بحث النشاط والمدينة أول الكابشن.",
+    "يوم ٣: سؤال تصويت ثنائي يفتح تعليقات ورد على كل تعليق في أول ساعة.",
+    "يوم ٤: قبل/بعد أو كواليس حقيقية بقصات إيقاعية وصوت ترند من مكتبة المنصة.",
+    "يوم ٥: أسطورة/حقيقة أو سؤال شائع — قيمة سريعة قابلة للإرسال لصاحبك.",
+    "يوم ٦: عرض/حجز بعدّاد وCTA واحد واضح في آخر ٣ ثواني.",
+    "يوم ٧: كرر صيغة أفضل منشور في الأسبوع بزاوية جديدة، وقارن الأرقام هنا."];
+  html+='<div class="ga-fix ga-ok"><b>🛠️ خطة إصلاح ٧ أيام تلقائية:</b><ol style="margin:6px 0;padding-inline-start:20px">'+
+    repair.map(function(r){return "<li>"+esc(r)+"</li>";}).join("")+
+    '</ol>دوس «طبّق التعديلات» والإيجنت العام يعيد بناء خطتك بالهوكات والمدد والأوقات والـCTA المعدلة.</div>';
   html+='<div class="ga-fix ga-ok"><b>📊 إيجنت التحليل ← طلبات تعديل للإيجنت العام:</b> '+
     (adjTxt.length?esc(adjTxt.join(" · ")):"لا تعديلات — كرر الصيغة الناجحة")+
     '. دوس «طبّق التعديلات» وأنا أعيد بناء الخطة بيها قدامك.</div>';
@@ -2336,6 +2537,80 @@ function initGeneral(){
   });
   $("gaDlTxt").addEventListener("click",function(){
     download("madar-plan.txt",new Blob([gaPlanText()],{type:"text/plain;charset=utf-8"}));
+  });
+  /* brand identity wiring */
+  (function(){
+    var b=gaBrand();
+    if(b.custom){$("gaBrandBg").value=b.bg;$("gaBrandMain").value=b.main;$("gaBrandAccent").value=b.accent;
+      $("gaBrandFont").value=b.font;$("gaBrandLogo").value=b.logo||"";
+      ["gaBrandBg","gaBrandMain","gaBrandAccent","gaBrandFont","gaBrandLogo"].forEach(function(id){$(id).dataset.touched="1";});
+      $("gaBrandStatus").textContent="بروفايل محفوظ ✓";}
+    ["gaBrandBg","gaBrandMain","gaBrandAccent","gaBrandFont","gaBrandLogo"].forEach(function(id){
+      $(id).addEventListener("input",function(){$(id).dataset.touched="1";});
+      $(id).addEventListener("change",function(){$(id).dataset.touched="1";});
+    });
+    $("gaBrandSave").addEventListener("click",function(){
+      ["gaBrandBg","gaBrandMain","gaBrandAccent","gaBrandFont","gaBrandLogo"].forEach(function(id){$(id).dataset.touched="1";});
+      var bb=gaBrand();
+      try{localStorage.setItem("madar_ga_brand",JSON.stringify(bb));}catch(e){}
+      $("gaBrandStatus").textContent="اتحفظ على جهازك ✓ — هيتطبق على الريل الجاي";
+      toast("هوية النشاط اتحفظت 🎨");
+    });
+    $("gaBrandAuto").addEventListener("click",function(){
+      var prof=gaProfile(($("gaAct").value||"").trim()||"نشاط عام");
+      try{localStorage.removeItem("madar_ga_brand");}catch(e){}
+      ["gaBrandBg","gaBrandMain","gaBrandAccent","gaBrandFont","gaBrandLogo"].forEach(function(id){delete $(id).dataset.touched;});
+      var pal=gaPalette(prof);
+      $("gaBrandBg").value=pal[0];$("gaBrandMain").value=pal[2];$("gaBrandAccent").value=pal[3];
+      $("gaBrandStatus").textContent="ألوان مقترحة من نشاطك — دوس احفظ لو عجبتك";
+    });
+  })();
+  /* calendar / ICS / shot list / voice scripts */
+  function gaNeedPlan(){if(!gaPlan.length){toast("ولّد الخطة الأول 🚀");return false;}return true;}
+  $("gaCalBtn").addEventListener("click",function(){
+    if(!gaNeedPlan())return;
+    $("gaCalOut").innerHTML='<h4 class="disp">🗓️ تقويم المحتوى البصري — '+gaPlan.length+' يوم</h4><div class="ga-cal">'+
+      gaPlan.map(function(it){
+        var d=new Date(it.date);
+        return '<div class="ga-calday" style="--pc:'+gaPf(it.platform).color+'"><b>يوم '+it.day+' · '+
+          d.toLocaleDateString("ar-EG",{weekday:"short",day:"numeric",month:"short"})+'</b>'+
+          esc(it.platformName)+' · '+esc(it.time)+'<br><span class="ga-angle">'+esc(it.angle||"")+'</span><br>'+
+          esc(it.hook)+'<br><span class="mut">جاهزية '+it.score+'٪</span></div>';
+      }).join("")+'</div>';
+  });
+  $("gaIcsBtn").addEventListener("click",function(){
+    if(!gaNeedPlan())return;
+    function icsDate(iso){return iso.replace(/[-:]/g,"").split(".")[0]+"Z";}
+    var lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//MADAR//General Agent//AR"];
+    gaPlan.forEach(function(it){
+      var end=new Date(new Date(it.date).getTime()+30*60000).toISOString();
+      lines.push("BEGIN:VEVENT","UID:madar-"+it.day+"-"+it.platform+"@madar.local",
+        "DTSTAMP:"+icsDate(new Date().toISOString()),"DTSTART:"+icsDate(it.date),"DTEND:"+icsDate(end),
+        "SUMMARY:نشر "+it.platformName+" — "+it.hook.replace(/[\r\n,;]/g," "),
+        "DESCRIPTION:"+(it.caption+" "+it.hashtags).replace(/[\r\n]+/g,"\\n").replace(/,/g,"\\,"),
+        "END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    download("madar-content-calendar.ics",new Blob([lines.join("\r\n")],{type:"text/calendar;charset=utf-8"}));
+    toast("مواعيد النشر نزلت ICS 📅");
+  });
+  $("gaShotBtn").addEventListener("click",function(){
+    if(!gaNeedPlan())return;
+    var txt=gaPlan.map(function(it){return "يوم "+it.day+" — "+it.platformName+" — "+it.angle+"\n"+it.shotList;}).join("\n\n————————\n\n");
+    $("gaToolsOut").innerHTML='<div class="ga-tool" style="grid-column:1/-1"><h4>🎥 Shot List — صوّر بموبايلك</h4><pre>'+esc(txt)+'</pre>'+
+      '<button class="btn alt sm" id="gaShotCopy" type="button">انسخ القائمة</button> '+
+      '<button class="btn alt sm" id="gaShotDl" type="button">نزّل نص</button></div>';
+    $("gaShotCopy").addEventListener("click",function(){copyText(txt,"Shot List اتنسخت ✓");});
+    $("gaShotDl").addEventListener("click",function(){download("madar-shot-list.txt",new Blob([txt],{type:"text/plain;charset=utf-8"}));});
+  });
+  $("gaVoiceScriptsBtn").addEventListener("click",function(){
+    if(!gaNeedPlan())return;
+    var txt=gaPlan.map(function(it){return "يوم "+it.day+" — "+it.platformName+":\n"+it.voiceScript;}).join("\n\n");
+    $("gaToolsOut").innerHTML='<div class="ga-tool" style="grid-column:1/-1"><h4>🎙️ نصوص التعليق الصوتي لكل ريل</h4><pre>'+esc(txt)+'</pre>'+
+      '<button class="btn alt sm" id="gaVoiceCopy" type="button">انسخ النصوص</button></div>';
+    $("gaVoiceCopy").addEventListener("click",function(){copyText(txt,"نصوص التعليق اتنسخت ✓");});
+    var first=gaPlan[0];
+    if(first)$("gaGVoiceText").value=first.voiceScript.replace(/[«»]/g,"");
   });
   function num(id){return +($(id).value||0);}
   $("an2Add").addEventListener("click",function(){
