@@ -446,6 +446,45 @@ input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--li
     </div>
   </section>
 
+
+  <section id="sec-autopost">
+    <h2>النشر الأوتوماتيك 🚀 — أهم حاجة</h2>
+    <p class="sub">اربط حساباتك مرة واحدة بموافقة رسمية من كل منصة (OAuth، من غير باسوردات)، وضيف خطتك للطابور، والـBackend المجاني على Cloudflare هينشر كل منشور في ميعاده لوحده (فحص كل ٥ دقائق) ويعرض هنا: مجدول / اتنشر ورابطه / فشل وسببه. من غير Backend لسه تقدر تنشر فورًا بأزرار المشاركة الرسمية وتنزّل حزمة نشر كاملة.</p>
+    <div class="card">
+      <h3 class="disp" style="margin-top:0">١) إعداد الـBackend مرة واحدة</h3>
+      <p class="mut">انشر مجلد <b>madar-autopost</b> على Cloudflare Workers مجانًا (الدليل العربي جواه خطوة بخطوة)، وبعدين حط رابطه ومفتاحك هنا — بيتحفظوا في متصفحك بس.</p>
+      <div class="grid g2">
+        <div><label class="fl">رابط الـBackend</label><input id="apUrl" type="url" placeholder="https://madar-autopost.your-name.workers.dev" dir="ltr"></div>
+        <div><label class="fl">مفتاح مَدار (MADAR_API_KEY)</label><input id="apKey" type="password" placeholder="نفس القيمة اللي حطيتها سر في الـWorker" dir="ltr"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn teal" id="apSave" type="button">💾 احفظ واتصل</button>
+        <button class="btn alt" id="apRefresh" type="button">🔄 حدّث الحالة</button>
+        <span class="mut" id="apConnState">لسه مفيش Backend مربوط</span>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 class="disp" style="margin-top:0">٢) حالة المنصات والربط</h3>
+      <div class="ga-conn" id="apPlatforms"></div>
+      <p class="mut" style="margin-top:10px">بصدق: كل منصة لها بوابة موافقة — حساباتك أنت غالبًا تشتغل فورًا، حسابات العملاء تحتاج مراجعة تطبيق (Meta/TikTok/Pinterest)، وX النشر فيه مدفوع بالاستخدام. التفاصيل في دليل التشغيل.</p>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 class="disp" style="margin-top:0">٣) ابعت الخطة للطابور الأوتوماتيك</h3>
+      <label class="fl">رابط عام للصورة/الريل (اختياري — المنصات بتجيب الوسائط من رابط عام وقت النشر)</label>
+      <input id="apMediaUrl" type="url" placeholder="https://…/reel.mp4 أو صورة .jpg" dir="ltr">
+      <div class="row" style="margin-top:12px">
+        <button class="btn teal" id="apQueuePlan" type="button">🚀 ضيف الخطة كلها للطابور الأوتوماتيك</button>
+        <button class="btn alt" id="apRunDue" type="button">▶️ انشر المستحق دلوقتي</button>
+        <button class="btn alt" id="apPack" type="button">📦 نزّل حزمة نشر (بدون Backend)</button>
+      </div>
+      <div id="apShare" style="margin-top:12px"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3 class="disp" style="margin-top:0">٤) طابور النشر الأوتوماتيك وحالة كل منشور</h3>
+      <div id="apPosts"><p class="mut">اربط الـBackend فوق عشان تشوف الطابور الحقيقي وحالة كل منشور.</p></div>
+    </div>
+  </section>
+
   <section id="sec-canvas">
     <h2 data-ar="كانفس الورك فلو" data-en="Workflow canvas">كانفس الورك فلو</h2>
     <p class="sub" data-ar="اسحب العقد، وصّل من نقطة الخروج لنقطة الدخول، وشغّل الورك فلو: الفكرة تتحول لكابشن وهاشتاجات وبوستر وحزمة نشر تدخل طابور الجدولة. اسحب الخلفية للتحريك." data-en="Drag nodes, connect output to input ports, then run: an idea becomes caption, hashtags, poster and a publish pack that lands in the queue. Drag the background to pan.">اسحب العقد، وصّل من نقطة الخروج لنقطة الدخول، وشغّل الورك فلو: الفكرة تتحول لكابشن وهاشتاجات وبوستر وحزمة نشر تدخل طابور الجدولة. اسحب الخلفية للتحريك.</p>
@@ -2655,8 +2694,128 @@ function initGeneral(){
   });
 }
 
+
+/* ===== MADAR Autopost: real backend queue (Cloudflare Worker) + official share fallback ===== */
+var AP_PFS=[["instagram","Instagram"],["facebook","Facebook Page"],["threads","Threads"],["tiktok","TikTok"],
+ ["youtube","YouTube"],["pinterest","Pinterest"],["x","X"]];
+function apCfg(){try{return JSON.parse(localStorage.getItem("madar_autopost")||"{}");}catch(e){return {};}}
+function apSaveCfg(c){try{localStorage.setItem("madar_autopost",JSON.stringify(c));}catch(e){}}
+async function apApi(path,opts){
+  var c=apCfg(); if(!c.url||!c.key)throw new Error("حط رابط الـBackend والمفتاح الأول");
+  var r=await fetch(c.url.replace(/\/+$/,"")+path,Object.assign({},opts||{},
+    {headers:Object.assign({"authorization":"Bearer "+c.key,"content-type":"application/json"},(opts||{}).headers||{})}));
+  var d=await r.json().catch(function(){return {};});
+  if(!r.ok)throw new Error(d.error||("HTTP "+r.status));
+  return d;
+}
+function apRenderPlatforms(status){
+  $("apPlatforms").innerHTML=AP_PFS.map(function(pf){
+    var st=status&&status.platforms?status.platforms[pf[0]]:null;
+    var badge=!st?'<span class="chip">غير متصل بالـBackend</span>'
+      :st.connected?'<span class="chip ok">✅ مربوط'+(st.accountName?" — "+esc(st.accountName):"")+'</span>'
+      :st.configured?'<span class="chip">جاهز للربط</span>'
+      :'<span class="chip">بيانات التطبيق لسه مش مضبوطة في الـBackend</span>';
+    return '<div class="ga-conncard"><b>'+esc(pf[1])+'</b> '+badge+
+      (st&&st.note?'<p class="mut">'+esc(st.note)+'</p>':"")+
+      '<div class="row"><button class="btn sm" type="button" data-ap-connect="'+pf[0]+'">🔗 اربط</button>'+
+      (st&&st.connected?'<button class="btn alt sm" type="button" data-ap-disconnect="'+pf[0]+'">افصل</button>':"")+
+      '</div></div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ap-connect]"),function(b){
+    b.addEventListener("click",async function(){
+      try{var d=await apApi("/api/connect/"+b.dataset.apConnect,{method:"POST"});
+        if(d.url)window.open(d.url,"_blank"); else{toast("اتربط ✓");apRefresh();}
+      }catch(e){toast("الربط: "+e.message);}
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ap-disconnect]"),function(b){
+    b.addEventListener("click",async function(){
+      try{await apApi("/api/connect/"+b.dataset.apDisconnect,{method:"DELETE"});toast("اتصل ✓");apRefresh();}
+      catch(e){toast(e.message);}
+    });
+  });
+}
+function apRenderPosts(posts){
+  if(!posts||!posts.length){$("apPosts").innerHTML='<p class="mut">الطابور فاضي — ولّد خطة وضيفها للطابور الأوتوماتيك.</p>';return;}
+  var label={scheduled:"🕐 مجدول",publishing:"⏳ بينشر",published:"✅ اتنشر",failed:"❌ فشل"};
+  $("apPosts").innerHTML=posts.map(function(p){
+    return '<div class="ga-day"><b>'+esc(p.platform)+'</b> <span class="chip">'+(label[p.status]||esc(p.status))+'</span>'+
+      ' <span class="mut">'+esc(new Date(p.scheduledAt).toLocaleString("ar-EG"))+'</span>'+
+      '<p>'+esc((p.text||"").slice(0,180))+'</p>'+
+      (p.remoteUrl?'<p><a href="'+esc(p.remoteUrl)+'" target="_blank" rel="noopener">رابط المنشور ↗</a></p>':"")+
+      (p.error?'<p class="mut">سبب الفشل: '+esc(p.error)+' (محاولات: '+(p.attempts||0)+')</p>':"")+
+      '<div class="row"><button class="btn alt sm" type="button" data-ap-now="'+esc(p.id)+'">انشر دلوقتي</button>'+
+      '<button class="btn alt sm" type="button" data-ap-del="'+esc(p.id)+'">احذف</button></div></div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ap-now]"),function(b){
+    b.addEventListener("click",async function(){
+      try{var d=await apApi("/api/posts/"+encodeURIComponent(b.dataset.apNow)+"/publish-now",{method:"POST"});
+        toast(d.post.status==="published"?"اتنشر ✓":"الحالة: "+d.post.status+(d.post.error?" — "+d.post.error:""));apRefresh();
+      }catch(e){toast(e.message);}
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ap-del]"),function(b){
+    b.addEventListener("click",async function(){
+      try{await apApi("/api/posts/"+encodeURIComponent(b.dataset.apDel),{method:"DELETE"});apRefresh();}
+      catch(e){toast(e.message);}
+    });
+  });
+}
+async function apRefresh(){
+  var c=apCfg();
+  if(!c.url||!c.key){apRenderPlatforms(null);return;}
+  try{
+    var st=await apApi("/api/status");
+    $("apConnState").textContent="✅ متصل بالـBackend — مجدول "+st.counts.scheduled+" · اتنشر "+st.counts.published+" · فشل "+st.counts.failed;
+    apRenderPlatforms(st);
+    var d=await apApi("/api/posts"); apRenderPosts(d.posts);
+  }catch(e){$("apConnState").textContent="⚠️ مش قادر أوصل للـBackend: "+e.message;apRenderPlatforms(null);}
+}
+function apPlanPosts(){
+  var media=$("apMediaUrl").value.trim();
+  return gaPlan.filter(function(it){return AP_PFS.some(function(p){return p[0]===it.platform;});})
+    .map(function(it){return {platform:it.platform,text:it.hook+"\n\n"+it.caption,hashtags:it.hashtags,
+      title:it.hook,mediaUrl:media,mediaType:/\.(mp4|mov|webm)(\?|$)/i.test(media)?"video":(media?"image":""),
+      scheduledAt:it.date};});
+}
+function apShareFallback(){
+  var first=gaPlan[0]; if(!first)return;
+  var text=encodeURIComponent(first.hook+"\n\n"+first.caption+"\n"+first.hashtags);
+  var links=[["X","https://x.com/intent/post?text="+text],
+    ["Facebook","https://www.facebook.com/sharer/sharer.php?quote="+text],
+    ["Threads","https://www.threads.net/intent/post?text="+text],
+    ["Pinterest","https://www.pinterest.com/pin/create/button/?description="+text]];
+  $("apShare").innerHTML='<p class="mut">نشر فوري رسمي لأول منشور في الخطة (من غير Backend):</p><div class="row">'+
+    links.map(function(l){return '<a class="btn alt sm" target="_blank" rel="noopener" href="'+l[1]+'">'+l[0]+' ↗</a>';}).join("")+"</div>";
+}
+function apInit(){
+  if(!$("apUrl"))return;
+  var c=apCfg(); $("apUrl").value=c.url||""; $("apKey").value=c.key||"";
+  $("apSave").addEventListener("click",function(){
+    apSaveCfg({url:$("apUrl").value.trim(),key:$("apKey").value.trim()}); toast("اتحفظ على جهازك ✓"); apRefresh();
+  });
+  $("apRefresh").addEventListener("click",apRefresh);
+  $("apQueuePlan").addEventListener("click",async function(){
+    if(!gaPlan.length){toast("ولّد الخطة الأول من الإيجنت العام");return;}
+    try{var d=await apApi("/api/posts",{method:"POST",body:JSON.stringify({posts:apPlanPosts()})});
+      toast("دخل الطابور الأوتوماتيك ✓ ("+d.posts.length+" منشور) — هيتنشروا في مواعيدهم لوحدهم"); apRefresh();
+    }catch(e){toast(e.message); apShareFallback();}
+  });
+  $("apRunDue").addEventListener("click",async function(){
+    try{var d=await apApi("/api/run-due",{method:"POST"});toast("اتنفذ "+d.ran+" منشور مستحق");apRefresh();}
+    catch(e){toast(e.message);}
+  });
+  $("apPack").addEventListener("click",function(){
+    if(!gaPlan.length){toast("ولّد الخطة الأول");return;}
+    download("madar-publish-pack.json",new Blob([JSON.stringify({app:"MADAR",posts:apPlanPosts(),plan:gaPlan},null,2)],{type:"application/json"}));
+    apShareFallback(); toast("حزمة النشر نزلت ✓");
+  });
+  if(location.search.indexOf("connect=ok")>-1)toast("المنصة اتربطت ✓ النشر الأوتوماتيك جاهز");
+  apRenderPlatforms(null); apRefresh();
+}
+
 /* ---------- shell: nav, stats, language ---------- */
-var SECTIONS=[["sec-general","الإيجنت العام","General agent"],["sec-canvas","الكانفس","Canvas"],["sec-templates","القوالب","Templates"],
+var SECTIONS=[["sec-general","الإيجنت العام","General agent"],["sec-autopost","النشر الأوتوماتيك","Auto-post"],["sec-canvas","الكانفس","Canvas"],["sec-templates","القوالب","Templates"],
  ["sec-hub","السوشيال هب","Social Hub"],["sec-accounts","الحسابات","Accounts"],
  ["sec-agents","الإيجنتس","Agents"],["sec-localgen","التوليد المحلي","Local generation"],["sec-queue","الجدولة والطابور","Schedule & queue"]];
 function renderNav(){
@@ -2703,7 +2862,8 @@ function applyLang(){
   $("weekIdeas").placeholder=L("فكرة في كل سطر…","One idea per line…");
   $("foot").innerHTML="مَدار — MADAR · "+L("كانفس وسوشيال هب وإيجنتس وجدولة في مكان واحد. النشر الفعلي من حسابات خارجية بعد موافقة كل منصة على الربط الرسمي.",
     "Canvas, Social Hub, agents and scheduling in one place. Posting from external accounts follows each platform's official approval.");
-  fillSelects();renderNav();renderCvTools();renderCanvas();renderTemplates();
+  fillSelects();renderNav();
+apInit();renderCvTools();renderCanvas();renderTemplates();
   renderHub();renderAccounts();renderQueue();renderPublishAgent();renderRules();renderStats();
 }
 function init(){
