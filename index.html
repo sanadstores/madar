@@ -303,6 +303,33 @@ canvas.poster{width:100%;max-width:340px;border-radius:14px;border:1px solid var
       </div>
     </div>
   </section>
+
+  <section id="sec-localgen">
+    <h2>التوليد المحلي — Diffusers.js</h2>
+    <p class="sub">صورة وفيديو وموسيقى على كارت شاشة جهازك بـWebGPU، من غير سيرفر ولا دفع ولا API key. أول مرة بس المتصفح بينزّل الموديل ويخزّنه كاش: صورة ~3.9 جيجا، فيديو ~6.7 جيجا، موسيقى ~10.8 جيجا. جرّب الصورة الأول، والبرومبت بالإنجليزي أفضل. محتاج Chrome حديث وGPU كويس.</p>
+    <div class="card">
+      <div class="row">
+        <button class="btn" type="button" data-lg="image">🖼️ صورة — Bonsai</button>
+        <button class="btn alt" type="button" data-lg="video">🎥 فيديو — Wan 2.1</button>
+        <button class="btn alt" type="button" data-lg="music">🎵 موسيقى — ACE-Step</button>
+      </div>
+      <label class="fl">الوصف (Prompt)</label>
+      <textarea id="lgPrompt">A cinematic portrait of a young man with curly dark hair on a beach at golden hour, warm light, photorealistic</textarea>
+      <div id="lgLyricsBox" hidden>
+        <label class="fl">كلمات الأغنية — [Verse] و [Chorus]</label>
+        <textarea id="lgLyrics">[Verse]
+Walking by the sea at night
+[Chorus]
+We keep going, we keep shining</textarea>
+      </div>
+      <label class="fl">Seed</label>
+      <input type="number" id="lgSeed" value="42">
+      <div class="row" style="margin-top:12px"><button class="btn teal" id="lgGo" type="button">▶️ ولّد على جهازي</button></div>
+      <div id="lgStatus" style="margin-top:12px;line-height:1.8"></div>
+      <div id="lgOut"></div>
+      <p class="sub" style="margin-top:12px">التراخيص: Bonsai وWan 2.1 ‏Apache 2.0 (الفيديو من غير CausVid LoRA غير التجاري)، ACE-Step ‏MIT، مكتبة Diffusers.js ‏Apache 2.0. لو بطيء أو وقف فعّل chrome://flags/#enable-unsafe-webgpu واعمل Relaunch.</p>
+    </div>
+  </section>
 </main>
 <footer class="wrap" id="foot"></footer>
 <div id="toast" role="status"><span></span></div>
@@ -1043,7 +1070,7 @@ function initQueue(){
 /* ---------- shell: nav, stats, language ---------- */
 var SECTIONS=[["sec-canvas","الكانفس","Canvas"],["sec-templates","القوالب","Templates"],
  ["sec-hub","السوشيال هب","Social Hub"],["sec-accounts","الحسابات","Accounts"],
- ["sec-agents","الإيجنتس","Agents"],["sec-queue","الجدولة والطابور","Schedule & queue"]];
+ ["sec-agents","الإيجنتس","Agents"],["sec-localgen","التوليد المحلي","Local generation"],["sec-queue","الجدولة والطابور","Schedule & queue"]];
 function renderNav(){
   $("nav").innerHTML=SECTIONS.map(function(s,i){
     return '<button class="nbtn'+(i===0?" on":"")+'" data-sec="'+s[0]+'" type="button">'+esc(L(s[1],s[2]))+"</button>";
@@ -1117,6 +1144,47 @@ function init(){
   $("pbOut").textContent=L("اختار عنصر من الطابور ودوس «جهّز الحزمة».","Pick a queue item and tap Prepare pack.");
 }
 init();
+</script>
+
+<script type="module">
+const CDN="https://cdn.jsdelivr.net/npm/@huggingface/diffusers@0.0.1-preview.1";
+const MODELS={image:{id:"prism-ml/bonsai-image-ternary-4B-mlx-2bit",size:"~3.9 جيجا"},video:{id:"Wan-AI/Wan2.1-T2V-1.3B-Diffusers",size:"~6.7 جيجا"},music:{id:"ACE-Music/acestep-v15-xl-turbo-diffusers",size:"~10.8 جيجا"}};
+let tab="image";const pipes={};
+const $=id=>document.getElementById(id);
+const st=m=>{$("lgStatus").textContent=m};
+document.querySelectorAll("[data-lg]").forEach(b=>b.onclick=()=>{tab=b.dataset.lg;document.querySelectorAll("[data-lg]").forEach(x=>x.classList.add("alt"));b.classList.remove("alt");$("lgLyricsBox").hidden=tab!=="music";});
+if(!navigator.gpu)st("⚠️ WebGPU مش متاح في المتصفح ده — افتح مَدار في Chrome حديث على كمبيوتر بكارت شاشة كويس.");
+else st("✅ WebGPU متاح. اختار صورة ودوّس توليد — أول مرة هينزّل الموديل ويتخزن كاش.");
+$("lgGo").onclick=async()=>{
+  const btn=$("lgGo");btn.disabled=true;$("lgOut").innerHTML="";const t0=performance.now();
+  try{
+    if(!navigator.gpu)throw new Error("WebGPU مش متاح — جرّب Chrome حديث.");
+    if(!confirm("أول مرة هينزّل موديل "+MODELS[tab].size+" ويتخزن كاش على جهازك. أكمل؟")){st("اتلغى قبل أي تنزيل.");return;}
+    st("⏳ بحمّل مكتبة Diffusers.js…");
+    const lib=await import(CDN);
+    if(!pipes[tab]){
+      const support=await lib.DiffusionPipeline.checkAvailability(MODELS[tab].id);
+      if(!support.ok)throw new Error(support.reason||"الجهاز مش داعم الموديل ده");
+      st("⬇️ بنزّل الموديل ("+MODELS[tab].size+") أول مرة…");
+      const progress=p=>{if(p&&p.status==="progress"&&p.total)st("⬇️ تنزيل الموديل: "+Math.round(p.loaded/p.total*100)+"%");};
+      const opts={progress_callback:progress};
+      pipes[tab]=tab==="video"?await lib.WanPipeline.from_pretrained(MODELS[tab].id,opts)
+        :tab==="music"?await lib.AceStepPipeline.from_pretrained(MODELS[tab].id,opts)
+        :await lib.DiffusionPipeline.from_pretrained(MODELS[tab].id,opts);
+      try{pipes[tab].enable_model_cpu_offload();}catch(e){}
+    }
+    const pipe=pipes[tab],seed=parseInt($("lgSeed").value||"42",10),prompt=$("lgPrompt").value.trim();
+    st("🎨 بيولّد على كارت الشاشة بتاعك… الفيديو أبطأ (30 خطوة).");
+    let blob,kind;
+    if(tab==="image"){const{images}=await pipe({prompt,height:1024,width:1024,num_inference_steps:4,generator:new lib.Generator().manual_seed(seed)});blob=await images[0].toBlob();kind="image";}
+    else if(tab==="video"){const{frames}=await pipe({prompt,height:480,width:832,num_frames:33,num_inference_steps:30,guidance_scale:5,generator:new lib.Generator().manual_seed(seed)});blob=await lib.export_to_video(frames[0],undefined,16);kind="video";}
+    else{const{audios}=await pipe({prompt,lyrics:$("lgLyrics").value,audio_duration:60,generator:new lib.Generator().manual_seed(seed)});blob=audios[0].toBlob();kind="audio";}
+    const url=URL.createObjectURL(blob),ext=kind==="image"?"png":kind==="video"?"mp4":"wav";
+    $("lgOut").innerHTML=(kind==="image"?`<img src="${url}" style="max-width:100%;border-radius:12px;margin-top:12px">`:kind==="video"?`<video src="${url}" controls autoplay loop style="max-width:100%;border-radius:12px;margin-top:12px"></video>`:`<audio src="${url}" controls style="width:100%;margin-top:12px"></audio>`)+`<br><a href="${url}" download="madar-localgen.${ext}">⬇️ نزّل النتيجة</a>`;
+    st("✅ خلص في "+Math.round((performance.now()-t0)/1000)+" ثانية، كله على جهازك.");
+  }catch(err){st("❌ "+(err&&err.message?err.message:err)+" — جرّب Chrome حديث + GPU كويس + مساحة قرص، وفعّل chrome://flags/#enable-unsafe-webgpu لو لزم.");}
+  finally{btn.disabled=false;}
+};
 </script>
 </body>
 </html>
