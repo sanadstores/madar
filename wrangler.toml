@@ -12,3 +12,6 @@ id = "9041c99a14eb4fa2af2bfaccc8367f2e"
 [vars]
 MADAR_URL = "https://sanadstores.github.io/madar/"
 ALLOWED_ORIGIN = "https://sanadstores.github.io"
+
+# trigger first Cloudflare build
+
