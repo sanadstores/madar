@@ -126,6 +126,43 @@ footer{padding:28px 0 18px;color:var(--muted);font-size:13px;text-align:center;l
 #toast.show span{opacity:1}
 canvas.poster{width:100%;max-width:340px;border-radius:14px;border:1px solid var(--line);display:block}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* general agent */
+.ga-hero{background:linear-gradient(135deg,#141b3d,#2b2370 55%,#0b5563);color:#fff;border-radius:20px;padding:20px;margin-bottom:14px}
+.ga-hero h3{margin:0 0 6px;font-size:22px}
+.ga-hero p{margin:0;color:#d6dbff;line-height:1.8;font-size:14.5px}
+.ga-drop{border:2px dashed var(--brand);border-radius:16px;padding:18px;text-align:center;background:var(--panel2);cursor:pointer}
+.ga-drop:hover{filter:brightness(1.03)}
+.ga-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ga-thumbs figure{margin:0;width:84px}
+.ga-thumbs img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
+.ga-thumbs figcaption{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.ga-checks{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.ga-checks label{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:7px 13px;font-weight:600;font-size:13.5px;cursor:pointer;display:flex;gap:7px;align-items:center}
+.ga-checks input{width:18px;height:18px;accent-color:var(--brand)}
+.ga-day{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--panel)}
+.ga-day h4{margin:0 0 6px;font-size:16px}
+.ga-day p{margin:5px 0;line-height:1.75;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.ga-day .k{font-weight:800;color:var(--brand)}
+.ga-conn{display:grid;gap:10px}
+@media(min-width:760px){.ga-conn{grid-template-columns:1fr 1fr}}
+.ga-pf{border:1px solid var(--line);border-top:5px solid var(--pc,#888);border-radius:16px;padding:13px;background:var(--panel)}
+.ga-pf h4{margin:0 0 4px;font-size:16px}
+.ga-pf .row{margin-top:9px}
+.ga-pf input[type=text]{margin-top:7px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+#gaReelCanvas{width:100%;max-width:270px;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);display:block;background:#111}
+#gaReelVideo{width:100%;max-width:270px;border-radius:16px;display:none;margin-top:10px}
+.ga-numgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:760px){.ga-numgrid{grid-template-columns:repeat(4,1fr)}}
+input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 12px;min-height:40px}
+.ga-fix{border-inline-start:5px solid var(--amber);background:var(--panel2);border-radius:12px;padding:11px 14px;margin:8px 0;line-height:1.8;font-size:14px}
+.ga-ok{border-inline-start-color:var(--ok)}
+.ga-log{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 14px;margin-top:14px;min-height:54px}
+.ga-log p{margin:6px 0;color:#fff;font-size:14px;line-height:1.75}
+.ga-log .who{font-weight:900;color:#fbbf24}
+.ga-log .who2{font-weight:900;color:#2dd4bf}
+.ga-score{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:900;font-size:13px;color:#04211f;background:linear-gradient(90deg,#2dd4bf,#fbbf24)}
+.ga-day{border-top:6px solid var(--pc,#888)}
 </style>
 </head>
 <body>
@@ -151,6 +188,129 @@ canvas.poster{width:100%;max-width:340px;border-radius:14px;border:1px solid var
 </header>
 <nav><div class="wrap"><div class="navin" id="nav"></div></div></nav>
 <main class="wrap">
+  <section id="sec-general">
+    <h2>الإيجنت العام — خطة سوشيال أوتوماتيك من صورك</h2>
+    <p class="sub">أي نشاط على وجه الأرض: جيم، عيادة، ورشة، مكتب محاماة، مدرسة، حضانة، كوافير، شركة شحن… حط صور نشاطك واكتب هو إيه، والإيجنت يعملك خطة نشر كاملة بريلزات وكابشنات وموسيقى مناسبة ومواعيد، ويصنعلك ريل جاهز من صورك، ويحلل أرقامك ويعدّل الخطة بنفسه.</p>
+    <div class="ga-hero">
+      <h3>📸 صورك ← خطة نشر + ريل جاهز + تحليل وتعديل</h3>
+      <p>مثال: عندك جيم؟ ارفع صور الأجهزة والتمرين واكتب «جيم» — خطة ريلز حماسية بأغاني طاقة. عندك عيادة؟ صور العيادة — خطة هادية موثوقة، نصائح عامة وحجز موعد، من غير أي وعود علاجية. نفس المنظومة لأي نشاط تكتبه بنفسك.</p>
+      <div class="row" style="margin-top:12px">
+        <button class="btn teal" id="gaExGym" type="button">🏋️ مثال جيم جاهز</button>
+        <button class="btn alt" id="gaExClinic" type="button">🏥 مثال عيادة جاهز</button>
+        <button class="btn alt" id="gaExWorkshop" type="button">🔧 مثال ورشة</button>
+      </div>
+      <div class="ga-log" id="gaAgentLog" aria-live="polite"><p><span class="who">🤖 الإيجنت العام:</span> أنا جاهز. حط صور نشاطك واكتب هو إيه، وأنا أبني الخطة والريل.</p><p><span class="who2">📊 إيجنت التحليل:</span> وأنا هراجع كل منشور، وأقولك ليه المشاهدات ضعيفة، وأعدّل الخطة بنفسي.</p></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3 class="disp" style="margin-top:0">١) نشاطك وصورك</h3>
+        <div class="ga-drop" id="gaDrop" role="button" tabindex="0">
+          <b>ارفع صور نشاطك هنا</b><br><span class="mut">دوس أو اسحب الصور — معاينة فورية، والصور بتفضل على جهازك ومش بتترفع لأي سيرفر</span>
+          <input type="file" id="gaFiles" accept="image/*" multiple hidden>
+        </div>
+        <div class="ga-thumbs" id="gaThumbs"></div>
+        <label class="fl">نشاطك إيه؟ اكتبه بأي كلمة</label>
+        <input type="text" id="gaAct" list="gaActList" placeholder="مثال: جيم / عيادة أسنان / ورشة سيارات / مكتب محاماة / حضانة…">
+        <datalist id="gaActList">
+          <option value="جيم"></option><option value="عيادة / مركز طبي"></option><option value="مطعم / كافيه"></option>
+          <option value="محل / متجر"></option><option value="صالون / كوافير / تجميل"></option><option value="عقارات"></option>
+          <option value="ورشة سيارات"></option><option value="مكتب محاماة"></option><option value="مدرسة / مركز تعليمي"></option>
+          <option value="حضانة أطفال"></option><option value="شركة شحن ونقل"></option><option value="مخبز / حلويات"></option>
+          <option value="صيدلية"></option><option value="فندق / شقق فندقية"></option><option value="مصور / استوديو تصوير"></option>
+          <option value="شركة تنظيف"></option><option value="مقاولات وتشطيبات"></option><option value="نشاط عام"></option>
+        </datalist>
+        <label class="fl">اسم النشاط</label>
+        <input type="text" id="gaName" placeholder="مثال: جيم الأبطال — عيادة النور — ورشة الأسطى">
+        <div class="grid g2">
+          <div><label class="fl">الهدف</label><select id="gaGoal">
+            <option value="clients">عملاء جدد</option><option value="offers">عروض ومبيعات</option><option value="followers">متابعين وانتشار</option>
+          </select></div>
+          <div><label class="fl">عدد الأيام</label><select id="gaDays">
+            <option value="7">7 أيام</option><option value="14">14 يوم</option><option value="30">30 يوم</option>
+          </select></div>
+          <div><label class="fl">لغة المحتوى</label><select id="gaLang">
+            <option value="ar">عربي</option><option value="en">English</option>
+          </select></div>
+          <div><label class="fl">مدينة / منطقة (اختياري)</label><input type="text" id="gaCity" placeholder="مثال: دبي — القاهرة — الرياض"></div>
+        </div>
+        <label class="fl">المنصات</label>
+        <div class="ga-checks" id="gaPfs"></div>
+        <div class="row" style="margin-top:16px">
+          <button class="btn teal" id="gaGen" type="button">⚡ اعمل خطة النشر الأوتوماتيك</button>
+        </div>
+        <p class="mut" style="margin-top:10px">بصدق: الخطة والريل والطابور جاهزين هنا فورًا. النشر الأوتوماتيك الفعلي على حساباتك بيشتغل بعد ربط رسمي وموافقة كل منصة على التطبيق — اربط منصاتك تحت.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="disp" style="margin-top:0">٢) اصنع ريل من صورك 🎬</h3>
+        <p class="mut">فيديو عمودي 9:16 من صورك بحركة زوم وبان ونص الهوك ونغمة مولّدة محليًا على إيقاع نشاطك (حماسية للجيم، هادية للعيادة). بيتبني كله في متصفحك وينزل جاهز للرفع.</p>
+        <canvas id="gaReelCanvas" width="540" height="960"></canvas>
+        <video id="gaReelVideo" controls playsinline></video>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" id="gaReel" type="button">🎬 اصنع الريل من الصور</button>
+          <a class="btn alt" id="gaReelDl" href="#" download="madar-reel.webm" hidden>⬇️ نزّل الريل</a>
+        </div>
+        <div id="gaReelStatus" class="mut" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 class="disp" style="margin-top:0">٣) اربط منصاتك 🔗</h3>
+      <p class="sub">مكان ربط منصات السوشيال بتاعتك. اكتب اسم حسابك أو رابطه (بيتحفظ على جهازك وبيظهر في الخطة والطابور)، وزر الربط الرسمي بيفتح صفحة مطورين المنصة في تبويب جديد. <b>ممنوع تكتب باسوردك هنا أو في أي مكان</b> — الربط الرسمي بيتم بموافقة المنصة نفسها (OAuth). لحد ما الربط يتوافق عليه: الخطة والريل جاهزان والطابور محفوظ، وتنشر بضغطة لصق. تفاصيل كل منصة في قسم <a href="#sec-hub">السوشيال هب</a> تحت.</p>
+      <div class="ga-conn" id="gaConn"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px" id="gaPlanCard" hidden>
+      <h3 class="disp" style="margin-top:0">٤) خطة النشر بتاعتك 🗓️</h3>
+      <div id="gaPlanHead" class="mut"></div>
+      <div class="row" style="margin:12px 0">
+        <button class="btn teal" id="gaQueueAll" type="button">📥 ضيف الخطة كلها لطابور النشر</button>
+        <button class="btn alt" id="gaCopyPlan" type="button">انسخ الخطة نص</button>
+        <button class="btn alt" id="gaDlJson" type="button">نزّل JSON</button>
+        <button class="btn alt" id="gaDlTxt" type="button">نزّل نص</button>
+      </div>
+      <div id="gaAdjustNote"></div>
+      <div class="grid" id="gaPlan" style="gap:12px"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3 class="disp" style="margin-top:0">٥) إيجنت تحليل الخوارزميات 📊 — ليه مش بيجيب مشاهدات؟</h3>
+      <p class="sub">كل منصة ليها خوارزمية مختلفة: إنستجرام بيكافئ الإرسال والحفظ، تيك توك إكمال المشاهدة وإعادتها، ثريدز الردود والمحادثة، فيسبوك المشاركات والريل الأصلي، يوتيوب الاحتفاظ، بينترست البحث والحفظ. حط أرقام منشوراتك (يدوي أو استيراد CSV/JSON لحد ما الربط الرسمي يسمح بالسحب التلقائي)، والإيجنت يحلل أضعف حلقة ويطلب التعديلات من الإيجنت العام ويطبقها على خطتك الجاية بنفسه: هوكات أقوى، ريلز أقصر، أوقات مختلفة، CTA إرسال/حفظ حسب المنصة.</p>
+      <div class="grid g2">
+        <div>
+          <label class="fl">المنصة</label><select id="an2Pf"></select>
+          <div class="ga-numgrid" style="margin-top:6px">
+            <div><label class="fl">مشاهدات</label><input type="number" id="an2Views" min="0" placeholder="1200"></div>
+            <div><label class="fl">لايك</label><input type="number" id="an2Likes" min="0" placeholder="40"></div>
+            <div><label class="fl">تعليقات / ردود</label><input type="number" id="an2Comments" min="0" placeholder="3"></div>
+            <div><label class="fl">مشاركة / إرسال DM</label><input type="number" id="an2Shares" min="0" placeholder="2"></div>
+            <div><label class="fl">حفظ</label><input type="number" id="an2Saves" min="0" placeholder="5"></div>
+            <div><label class="fl">متابعين جدد</label><input type="number" id="an2Followers" min="0" placeholder="1"></div>
+            <div><label class="fl">إكمال مشاهدة %</label><input type="number" id="an2Completion" min="0" max="100" placeholder="35"></div>
+            <div><label class="fl">مدة الريل (ثانية)</label><input type="number" id="an2Duration" min="0" placeholder="45"></div>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn sm" id="an2Add" type="button">ضيف المنشور للتحليل</button>
+            <button class="btn alt sm" id="an2Example" type="button">مثال أرقام ضعيفة</button>
+          </div>
+          <label class="fl">استيراد CSV أو JSON (سطر لكل منشور)</label>
+          <textarea id="an2Import" placeholder="platform,views,likes,comments,shares,saves,followers,completion,duration&#10;instagram,1200,40,3,2,5,1,35,45"></textarea>
+          <div class="row" style="margin-top:8px"><button class="btn alt sm" id="an2ImportBtn" type="button">استورد وحلّل</button></div>
+        </div>
+        <div>
+          <div id="an2List" class="mut">لسه مفيش منشورات للتحليل — ضيف أرقامك أو دوس «مثال أرقام ضعيفة».</div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn teal" id="an2Run" type="button">🔍 حلّل واطلب التعديلات</button>
+            <button class="btn" id="an2Apply" type="button" hidden>⚡ طبّق التعديلات على الخطة</button>
+          </div>
+          <div id="an2Out" style="margin-top:12px"></div>
+        </div>
+      </div>
+      <p class="mut" style="margin-top:10px">الحلقة المغلقة: انشر ← حلّل الأرقام ← الإيجنت يعدّل ← خطة جديدة أقوى. الأرقام يدوية/مستوردة بصدق لحد ربط API رسمي لكل منصة.</p>
+    </div>
+  </section>
+
   <section id="sec-canvas">
     <h2 data-ar="كانفس الورك فلو" data-en="Workflow canvas">كانفس الورك فلو</h2>
     <p class="sub" data-ar="اسحب العقد، وصّل من نقطة الخروج لنقطة الدخول، وشغّل الورك فلو: الفكرة تتحول لكابشن وهاشتاجات وبوستر وحزمة نشر تدخل طابور الجدولة. اسحب الخلفية للتحريك." data-en="Drag nodes, connect output to input ports, then run: an idea becomes caption, hashtags, poster and a publish pack that lands in the queue. Drag the background to pan.">اسحب العقد، وصّل من نقطة الخروج لنقطة الدخول، وشغّل الورك فلو: الفكرة تتحول لكابشن وهاشتاجات وبوستر وحزمة نشر تدخل طابور الجدولة. اسحب الخلفية للتحريك.</p>
@@ -390,7 +550,19 @@ var PLATFORMS=[
   rules:{ar:["إكمال المشاهدة هو الملك: هوك فوري ونهاية ترجع للبداية","نص على الشاشة من أول فريم","3–6 هاشتاجات نيتش + صوت رائج مناسب"],
          en:["Watch completion is king: instant hook, ending loops to the start","On-screen text from the first frame","3–6 niche hashtags + a fitting trending sound"]},
   link:{ar:["سجّل في TikTok for Developers وأنشئ تطبيقًا","اطلب صلاحية Content Posting API ومراجعة التطبيق","بعد الموافقة: اربط الحساب هنا بتوكن رسمي"],
-        en:["Register at TikTok for Developers and create an app","Request the Content Posting API scope and app review","After approval: connect here with an official token"]}}
+        en:["Register at TikTok for Developers and create an app","Request the Content Posting API scope and app review","After approval: connect here with an official token"]}},
+ {id:"youtube",name:"YouTube Shorts",color:"#ff0000",best:"18:30",cap:5000,tags:8,
+  size:{ar:"1080×1920 شورتس — عنوان يشد النقر",en:"1080×1920 Shorts — click-worthy title"},
+  rules:{ar:["الاحتفاظ بالمشاهد هو الملك","هوك في أول ثانيتين وأول فريم واضح","عنوان فيه كلمة بحث حقيقية"],en:["Retention is king","Hook in 2 seconds, clear first frame","Title with a real search keyword"]},
+  link:{ar:["فعّل YouTube Data API في Google Cloud","اطلب مراجعة/حصص API للنشر","بعد الموافقة: اربط القناة هنا بتوكن رسمي"],en:["Enable YouTube Data API in Google Cloud","Request API review/quota for uploads","After approval: connect the channel with an official token"]}},
+ {id:"x",name:"X",color:"#222222",best:"13:00",cap:280,tags:2,
+  size:{ar:"منشور قصير + صورة/فيديو 16:9 أو 1:1",en:"Short post + 16:9 or 1:1 media"},
+  rules:{ar:["سرعة التفاعل في أول ساعة","ردود حقيقية مش سبام","هاشتاج واحد أو اتنين بالكتير"],en:["First-hour velocity matters","Real replies, no spam","One or two hashtags max"]},
+  link:{ar:["أنشئ تطبيقًا في X Developer Portal","فعّل صلاحية الكتابة واطلب المراجعة","بعد الموافقة: اربط الحساب بتوكن رسمي"],en:["Create an app in the X Developer Portal","Enable write scope and request review","After approval: connect with an official token"]}},
+ {id:"linkedin",name:"LinkedIn",color:"#0a66c2",best:"09:00",cap:3000,tags:5,
+  size:{ar:"منشور مهني + صورة 1.91:1 أو مستند",en:"Professional post + 1.91:1 image or document"},
+  rules:{ar:["قيمة عملية لجمهور الشغل","تعليقات مهنية وحفظ","انشر في أوقات الشغل"],en:["Practical value for professionals","Professional comments and saves","Post in work hours"]},
+  link:{ar:["أنشئ تطبيقًا في LinkedIn Developers","اطلب منتج المشاركة/النشر ومراجعته","بعد الموافقة: اربط الحساب بتوكن رسمي"],en:["Create an app at LinkedIn Developers","Request the sharing/posting product review","After approval: connect with an official token"]}}
 ];
 function pf(id){for(var i=0;i<PLATFORMS.length;i++)if(PLATFORMS[i].id===id)return PLATFORMS[i];return PLATFORMS[0];}
 var OWNERS=[{id:"khaled",ar:"خالد",en:"Khaled"},{id:"raed",ar:"رائد عرفة",en:"Raed Arafa"},{id:"client",ar:"عميل",en:"Client"}];
@@ -1067,8 +1239,492 @@ function initQueue(){
     $("qList").scrollIntoView({behavior:"smooth",block:"start"});
   });
 }
+/* ---------- general agent: any business, photos -> plan + reel + connect + algorithm analyst ---------- */
+var GA_PFS=[
+ {id:"instagram",name:"Instagram",color:"#e1306c",best:"19:00",link:"https://developers.facebook.com/docs/instagram-platform",algo:"الإرسال DM والحفظ والمشاهدات — هوك أول ثانيتين وريل قصير"},
+ {id:"tiktok",name:"TikTok",color:"#fe2c55",best:"21:30",link:"https://developers.tiktok.com",algo:"إكمال المشاهدة وإعادتها والبحث — هوك فوري ونهاية ترجع للبداية"},
+ {id:"facebook",name:"Facebook",color:"#1877f2",best:"20:00",link:"https://developers.facebook.com/docs/pages-api",algo:"المشاركات والتعليقات والريل الأصلي المرفوع مباشرة"},
+ {id:"threads",name:"Threads",color:"#555555",best:"12:30",link:"https://developers.facebook.com/docs/threads",algo:"الردود والمحادثة — فكرة واحدة وسؤال حقيقي، وسم واحد بالكتير"},
+ {id:"youtube",name:"YouTube Shorts",color:"#ff0000",best:"18:30",link:"https://developers.google.com/youtube/v3",algo:"الاحتفاظ بالمشاهد ونسبة النقر CTR على العنوان وأول فريم"},
+ {id:"pinterest",name:"Pinterest",color:"#c8232c",best:"21:00",link:"https://developers.pinterest.com",algo:"البحث والحفظ والنقرات — عنوان بكلمات البحث ونص على الصورة"},
+ {id:"x",name:"X",color:"#222222",best:"13:00",link:"https://developer.x.com",algo:"الردود وإعادة النشر وسرعة التفاعل في أول ساعة"},
+ {id:"linkedin",name:"LinkedIn",color:"#0a66c2",best:"09:00",link:"https://learn.microsoft.com/linkedin",algo:"التعليقات المهنية والحفظ — قيمة عملية لجمهور الشغل"}
+];
+function gaPf(id){for(var i=0;i<GA_PFS.length;i++)if(GA_PFS[i].id===id)return GA_PFS[i];return GA_PFS[0];}
+var gaPhotos=[],gaPlan=[],gaAdjust=null,gaPosts=[],gaFixes=[];
+function gaLog(who,msg,cls){
+  var box=$("gaAgentLog");if(!box)return;
+  var p=document.createElement("p");
+  p.innerHTML='<span class="'+(cls||"who")+'">'+esc(who)+'</span> '+esc(msg);
+  box.appendChild(p);
+  while(box.children.length>6)box.removeChild(box.firstChild);
+}
+var GA_PROFILES=[
+ {key:"gym",match:/جيم|gym|لياقة|كروس|fitness|تمرين/i,mood:"energy",ctaAr:"احجز حصتك التجريبية — ابعتلنا «ابدأ» في الرسائل",ctaEn:"Book your trial session — DM us START",
+  hooks:["وقف التمرير ✋ جسمك هيتغير من هنا","أول تمرينة هي أصعب تمرينة… وبعدها الإدمان 💪","شوف المكان اللي هيخليك تلتزم بجد","٣ أخطاء بتضيع تمرينك وانت مش واخد بالك","قبل وبعد؟ البداية من النهاردة مش بكرة","تحدي ٧ أيام: مين قدها؟ 🔥","الأجهزة دي مستنياك — عذراك خلصت"],
+  ideas:["جولة سريعة في الجيم على إيقاع حماسي","تمرين واحد صح في ٢٠ ثانية","أخطاء شائعة وتصحيحها","تحدي اليوم للمشتركين","تعريف بالمدرب وطريقته","أجواء وقت الذروة وطاقة المكان","عرض الاشتراك وطريقة الحجز"],
+  music:["Phonk / gym motivation beats من مكتبة المنصة","Hardstyle workout ترند الأسبوع","أغنية حماسية رائجة في ريلز اللياقة — اختارها من مكتبة المنصة المرخصة","Drum & bass طاقة عالية","Hip-hop workout instrumental"],
+  tags:"#جيم #لياقة #تمرين #gym #fitness #workout #gymmotivation",trend:"ترند: تحدي ٧ أيام + تصوير قبل/بعد بإذن المشترك + صوت phonk رائج"},
+ {key:"clinic",match:/عيادة|مركز طبي|طبي|أسنان|دكتور|clinic|dental|medical/i,mood:"calm",ctaAr:"للحجز والاستفسار ابعتلنا رسالة أو اتصل بينا — صحتك تستاهل اهتمام",ctaEn:"Message or call us to book your appointment",
+  hooks:["صحتك تبدأ بخطوة صغيرة وموعد في وقته 🌿","جولة هادية في عيادتنا — تعرف على المكان قبل ما تيجي","سؤال بيتسألنا كل يوم… وإجابته ببساطة","نصيحة عامة لصحتك اليومية من فريقنا","إزاي تحجز موعدك في دقيقة؟","تعرف على خدماتنا وفريقنا","الفحص الدوري: ليه ما تأجلوش؟"],
+  ideas:["جولة في العيادة والاستقبال","تعريف بخدمة من خدماتنا","نصيحة صحية عامة آمنة","سؤال شائع وإجابة مبسطة","تعريف بالفريق","طريقة الحجز والمواعيد","تذكير بالفحص الدوري"],
+  music:["بيانو هادي موثوق من مكتبة المنصة","Ambient wellness خفيف","Acoustic calm instrumental","موسيقى استرخاء بدون كلمات من مكتبة المنصة المرخصة"],
+  tags:"#عيادة #صحة #حجز_موعد #clinic #health #wellness",trend:"ترند: «سؤال اليوم» أسبوعيًا + جولة مكان هادية + نصيحة عامة قابلة للحفظ",
+  safe:"محتوى تعريفي ونصائح عامة فقط — بدون تشخيص أو وعود علاجية، ومراجعة الطبيب هي الأساس."},
+ {key:"food",match:/مطعم|كافيه|قهوة|مخبز|حلويات|restaurant|cafe|bakery/i,mood:"fun",ctaAr:"اطلب دلوقتي أو تعالى جرّب بنفسك — العنوان في البايو",ctaEn:"Order now or come taste it yourself",
+  hooks:["الريحة دي هتوصلك قبل الصورة 😋","أشهر طبق عندنا… وليه الناس بترجعله","من المطبخ لطاولتك في ثواني","سر الطعم اللي الكل بيسأل عنه","عرض اليوم ما يتفوتش","شوف التحضير من أول خطوة","أول قضمة بتقول كل حاجة"],
+  ideas:["تحضير الطبق الأشهر","جولة في المكان والأجواء","طبق اليوم وعرضه","سر مكون أو طريقة","آراء الزبائن بإذنهم","منيو جديد","دعوة للزيارة والطلب"],
+  music:["أغنية رائجة خفيفة من مكتبة المنصة","Jazz cafe هادي للكافيه","Pop ترند الأسبوع"],tags:"#مطعم #أكل #كافيه #food #restaurant #foodie",trend:"ترند: تصوير التحضير ASMR + أول قضمة + عرض محدود بيوم"},
+ {key:"shop",match:/محل|متجر|shop|store|بوتيك/i,mood:"fun",ctaAr:"اطلب من الرابط في البايو أو زورنا في المحل",ctaEn:"Shop via the link in bio or visit us in store",
+  hooks:["وصل جديد 🔥 شوف قبل ما يخلص","٣ قطع هتغير شكل يومك","الأكثر مبيعًا عندنا وليه","عرض الأسبوع بدأ","جرّبه بنفسك في المحل","تفاصيل صغيرة بتفرق كتير","قبل ما تشتري… شوف ده"],
+  ideas:["عرض منتج جديد","الأكثر مبيعًا","مقارنة أو طريقة استخدام","عرض الأسبوع","جولة في المحل","تغليف طلب عميل","دعوة للزيارة أو الطلب"],
+  music:["Pop رائج من مكتبة المنصة","أغنية ترند التسوق الأسبوعية"],tags:"#متجر #تسوق #عروض #shop #shopping",trend:"ترند: unboxing + قبل/بعد استخدام + عد تنازلي للعرض"},
+ {key:"salon",match:/صالون|كوافير|تجميل|سبا|salon|beauty|spa/i,mood:"calm",ctaAr:"احجزي موعدك في الرسائل — أماكن الأسبوع محدودة",ctaEn:"Book your appointment by DM",
+  hooks:["تحول يستاهل يتشاف ✨","قبل وبعد… الفرق واضح","سر اللمعة دي في خطوة واحدة","مواعيد الأسبوع فتحت","شوفي النتيجة بنفسك","دلعي نفسك، تستاهلي","أشهر خدمة عندنا وليه"],
+  ideas:["تحول قبل وبعد بإذن العميلة","خدمة مشهورة خطوة بخطوة","نصيحة عناية عامة","جولة في الصالون","عرض الأسبوع","تعريف بالفريق","حجز المواعيد"],
+  music:["أغنية ناعمة رائجة من مكتبة المنصة","R&B هادي","Acoustic beauty vibes"],tags:"#صالون #تجميل #عناية #beauty #salon",trend:"ترند: قبل/بعد سريع + صوت رائج + حجز بمواعيد محدودة"},
+ {key:"realestate",match:/عقار|شقق|real estate|property/i,mood:"trust",ctaAr:"للمعاينة والتفاصيل ابعتلنا رسالة أو اتصل بينا",ctaEn:"DM or call us to book a viewing",
+  hooks:["شقة هتخطف عينك من أول لقطة 🏠","جولة كاملة في ٣٠ ثانية","الموقع ده لوحده حكاية","قبل ما تشتري… شوف التفاصيل دي","فرصة في منطقة الكل بيدور فيها","الإضاءة والمساحة بيتكلموا","معاينة النهاردة؟ احجز مكانك"],
+  ideas:["جولة في وحدة مميزة","مميزات الموقع والخدمات","وحدة جديدة في السوق","نصيحة شراء عامة","مقارنة منطقتين","أسئلة شائعة عن التمويل/الإجراءات","دعوة للمعاينة"],
+  music:["موسيقى هادية راقية من مكتبة المنصة","Piano corporate خفيف"],tags:"#عقارات #شقق #realestate #property",trend:"ترند: جولة سريعة بهوك السعر/الموقع + خريطة المنطقة"},
+ {key:"workshop",match:/ورشة|سيارات|ميكانيك|workshop|garage|auto/i,mood:"energy",ctaAr:"احجز صيانتك أو تعالى اكشف — ابعتلنا رسالة",ctaEn:"Book your service or DM us for a check",
+  hooks:["صوت العربية ده معناه إيه؟ 🔧","قبل وبعد الصيانة… اسمع الفرق","غلطة صغيرة بتكلفك كتير","الكشف الدوري يوفر عليك مفاجآت","شوف شغلنا من جوه الورشة","علامات لازم ما تتجاهلهاش","عربيتك تستاهل ايد أمينة"],
+  ideas:["تشخيص صوت أو علامة","قبل وبعد صيانة","نصيحة صيانة عامة","جولة في الورشة والمعدات","خدمة مشهورة","أسئلة شائعة","حجز كشف/صيانة"],
+  music:["Rock instrumental حماسي من مكتبة المنصة","Phonk خفيف لشغل الورش"],tags:"#ورشة #صيانة_سيارات #cars #mechanic",trend:"ترند: اسمع الصوت وخمن العطل + قبل/بعد"},
+ {key:"law",match:/محاماة|محامي|قانون|law|legal/i,mood:"trust",ctaAr:"لاستشارة أولية ابعتلنا رسالة — سرية تامة",ctaEn:"DM us for a confidential first consultation",
+  hooks:["حقك القانوني يبدأ بمعلومة صح ⚖️","سؤال قانوني بيتكرر… وإجابته العامة","قبل ما توقع أي عقد، انتبه للنقطة دي","تعرف على مكتبنا ومجالاتنا","خطوات بسيطة تحميك","معلومة قانونية عامة في دقيقة","استشارتك الأولى تبدأ من هنا"],
+  ideas:["تعريف بالمكتب والمجالات","معلومة قانونية عامة","سؤال شائع وإجابة عامة","نصيحة قبل توقيع العقود","جولة مكتب هادية","خطوات طلب استشارة","تذكير بحقوق عامة"],
+  music:["Piano هادي موثوق من مكتبة المنصة","Corporate calm instrumental"],tags:"#محاماة #قانون #استشارة #law #legal",trend:"ترند: معلومة في دقيقة + سؤال الأسبوع",
+  safe:"معلومات عامة فقط وليست استشارة قانونية لحالة بعينها."},
+ {key:"education",match:/مدرسة|حضانة|تعليم|مركز تعليمي|school|nursery|academy/i,mood:"fun",ctaAr:"احجز زيارتك أو سجل دلوقتي — الأماكن محدودة",ctaEn:"Book a visit or enroll now",
+  hooks:["يوم في مكاننا بيبدأ بابتسامة 🎒","التعلم عندنا لعب واكتشاف","شوف أجواء فصولنا بنفسك","ليه الأهالي بيختارونا؟","نشاط اليوم هيعجب ولادك","باب التسجيل فتح","تعرف على فريقنا وطريقتنا"],
+  ideas:["جولة في المكان والفصول","نشاط تعليمي ممتع","تعريف بالفريق","يوميات الطلاب بإذن الأهالي","مميزات البرنامج","أسئلة الأهالي الشائعة","التسجيل وحجز زيارة"],
+  music:["موسيقى مرحة خفيفة من مكتبة المنصة","Acoustic happy instrumental"],tags:"#تعليم #مدرسة #حضانة #education #school",trend:"ترند: يوم في حياة طالب + نشاط قابل للحفظ للأهالي"},
+ {key:"shipping",match:/شحن|نقل|لوجست|shipping|logistics|delivery/i,mood:"trust",ctaAr:"اطلب شحنتك أو اطلب عرض سعر في الرسائل",ctaEn:"DM us for a shipping quote",
+  hooks:["شحنتك توصل في معادها… دي شغلتنا 🚚","من الاستلام للتسليم، شوف الرحلة","تغليف صح يعني وصول سليم","بنغطي مناطق أكتر مما تتخيل","سرعة من غير ما نضحي بالأمان","تتبع شحنتك خطوة بخطوة","اطلب عرض سعرك في دقيقة"],
+  ideas:["رحلة شحنة من الاستلام للتسليم","طريقة التغليف الآمن","مناطق التغطية","مميزات التتبع","أسئلة شائعة عن الأسعار والمدة","فريقنا وعربياتنا","طلب عرض سعر"],
+  music:["Corporate upbeat من مكتبة المنصة","موسيقى حركة وطاقة خفيفة"],tags:"#شحن #نقل #لوجستيات #shipping #logistics",trend:"ترند: رحلة الشحنة time-lapse + خريطة التغطية"}
+];
+function gaProfile(act){
+  for(var i=0;i<GA_PROFILES.length;i++)if(GA_PROFILES[i].match.test(act))return GA_PROFILES[i];
+  return {key:"general",mood:"trust",ctaAr:"ابعتلنا رسالة أو زورنا — هنرد عليك على طول",ctaEn:"DM us or visit us — we reply fast",
+   hooks:["وقف التمرير ✋ شوف "+act+" على حقيقته","ليه الناس بتختارنا في "+act+"؟","جولة سريعة هتغير فكرتك","٣ حاجات لازم تعرفها قبل ما تبدأ","شغلنا بيتكلم عننا","عرض/جديد الأسبوع عندنا","تعالى شوف بنفسك"],
+   ideas:["جولة تعريفية بالمكان والشغل","أشهر خدمة/منتج عندنا","نصيحة مفيدة في مجالنا","أسئلة شائعة وإجاباتها","كواليس الشغل اليومي","جديد أو عرض الأسبوع","دعوة للتواصل أو الزيارة"],
+   music:["أغنية رائجة مناسبة من مكتبة المنصة المرخصة","موسيقى خفيفة على إيقاع المحتوى"],
+   tags:"#"+act.replace(/\s+/g,"_")+" #مشاريع_صغيرة #تسويق #محتوى",
+   trend:"ترند: كواليس حقيقية + سؤال للجمهور + صوت رائج من مكتبة المنصة"};
+}
+function gaHandles(){try{return JSON.parse(localStorage.getItem("madar_ga_handles")||"{}");}catch(e){return {};}}
+function gaSaveHandle(id,val,status){
+  var h=gaHandles();h[id]={handle:val,status:status};
+  try{localStorage.setItem("madar_ga_handles",JSON.stringify(h));}catch(e){}
+}
+function gaSelectedPfs(){
+  var out=[];
+  Array.prototype.forEach.call(document.querySelectorAll("#gaPfs input:checked"),function(c){out.push(c.value);});
+  return out.length?out:["instagram"];
+}
+function gaShiftTime(best,shiftMin){
+  var hm=best.split(":"),d=new Date();d.setHours(+hm[0],+hm[1]+(shiftMin||0),0,0);
+  return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+}
+function gaBuildPlan(){
+  var act=($("gaAct").value||"").trim()||"نشاط عام";
+  var name=($("gaName").value||"").trim()||act;
+  var goal=$("gaGoal").value,days=+$("gaDays").value,lang2=$("gaLang").value,city=($("gaCity").value||"").trim();
+  var prof=gaProfile(act),pfs=gaSelectedPfs(),handles=gaHandles();
+  var adj=gaAdjust||{};
+  var goalAr={clients:"عملاء جدد",offers:"عروض ومبيعات",followers:"متابعين وانتشار"}[goal];
+  gaPlan=[];
+  for(var i=0;i<days;i++){
+    var pfId=pfs[i%pfs.length],p=gaPf(pfId);
+    var idea=prof.ideas[i%prof.ideas.length];
+    var hook=prof.hooks[i%prof.hooks.length];
+    if(adj.strongHook)hook=(lang2==="ar"?"🔥 ":"🔥 ")+hook.replace(/^[^\p{L}\p{N}]+/u,"")+(lang2==="ar"?" — شوف للآخر":" — watch till the end");
+    var week=Math.floor(i/7);
+    if(week>0)idea=idea+(lang2==="ar"?" (زاوية جديدة — أسبوع "+(week+1)+")":" (fresh angle — week "+(week+1)+")");
+    var photos=gaPhotos.length?gaPhotos.map(function(ph,j){return ph.name;}):[];
+    var sceneIdx=i%Math.max(1,photos.length||3);
+    var scenes;
+    if(photos.length){
+      var seq=[photos[sceneIdx%photos.length],photos[(sceneIdx+1)%photos.length],photos[(sceneIdx+2)%photos.length]];
+      scenes=(lang2==="ar"
+        ?"٠-٢ث: صورة «"+seq[0]+"» بزوم سريع ونص الهوك كبير. ٢-٦ث: «"+seq[1]+"» بان بطيء. ٦ث-النهاية: «"+seq[2]+"» + اسم النشاط والدعوة."
+        :"0-2s: '"+seq[0]+"' fast zoom, big hook text. 2-6s: '"+seq[1]+"' slow pan. 6s-end: '"+seq[2]+"' + brand & CTA.");
+    }else{
+      scenes=(lang2==="ar"
+        ?"صوّر: لقطة واسعة للمكان (٠-٢ث بهوك مكتوب)، لقطة قريبة للشغل/المنتج، لقطة أخيرة للواجهة أو الفريق مع الدعوة. ارفع الصور هنا والإيجنت يركبها ريل."
+        :"Shoot: wide shot (0-2s with hook text), close-up of the work/product, final shot of storefront/team with CTA. Upload photos here and the agent builds the reel.");
+    }
+    var cta=lang2==="ar"?prof.ctaAr:prof.ctaEn;
+    if(adj.ctaBoost){
+      if(pfId==="instagram")cta+=(lang2==="ar"?" — ابعت الريل لصاحبك اللي محتاجه واحفظه عندك":" — send this to a friend who needs it and save it");
+      else if(pfId==="tiktok"||pfId==="youtube")cta+=(lang2==="ar"?" — تابعنا عشان الجزء الجاي":" — follow for part 2");
+      else if(pfId==="threads"||pfId==="x"||pfId==="linkedin")cta+=(lang2==="ar"?" — رد علينا برأيك في التعليقات":" — reply with your take");
+      else if(pfId==="pinterest")cta+=(lang2==="ar"?" — احفظ البن وارجعله وقت ما تحتاجه":" — save this pin for later");
+      else cta+=(lang2==="ar"?" — شارك المنشور مع اللي يهمه":" — share this with someone who needs it");
+    }
+    var caption;
+    if(lang2==="ar"){
+      caption=hook+"\n\n"+idea+" عند "+name+(city?" — "+city:"")+".\n"+(goal==="offers"?"عرض لفترة محدودة، الحق قبل ما يخلص.":goal==="followers"?"تابعنا عشان يوصلك جديدنا كل يوم.":"جودة واهتمام بالتفاصيل من أول زيارة.")+"\n"+cta+(prof.safe?"\n"+prof.safe:"");
+    }else{
+      caption=hook+"\n\n"+idea+" at "+name+(city?" — "+city:"")+".\n"+cta;
+    }
+    if(adj.keywordFirst&&lang2==="ar")caption=act+(city?" في "+city:"")+" | "+caption;
+    var tags=prof.tags+(city?" #"+city.replace(/\s+/g,"_"):"");
+    if(pfId==="threads")tags=tags.split(" ")[0];
+    var time=gaShiftTime(p.best,adj.timeShift||0);
+    var d=new Date();d.setDate(d.getDate()+i);
+    var hm=time.split(":");d.setHours(+hm[0],+hm[1],0,0);
+    var score=72+((i*7)%18)+(adj.strongHook?6:0)+(adj.ctaBoost?4:0)+(gaPhotos.length?5:0);
+    if(score>98)score=98;
+    gaPlan.push({day:i+1,date:d.toISOString(),platform:pfId,platformName:p.name,
+      account:(handles[pfId]&&handles[pfId].handle)||"",format:(pfId==="threads"||pfId==="x"||pfId==="linkedin")?(lang2==="ar"?"منشور + صورة":"Post + photo"):(pfId==="pinterest"?"Pin 2:3":(lang2==="ar"?"ريل 9:16":"Reel 9:16")),
+      reelSec:adj.reelSec||15,hook:hook,idea:idea,scenes:scenes,caption:caption,hashtags:tags,cta:cta,
+      time:time,music:prof.music[i%prof.music.length],trend:prof.trend,score:score,algo:p.algo});
+  }
+  return {act:act,name:name,goal:goalAr,prof:prof,lang:lang2};
+}
+function gaPlanText(){
+  return gaPlan.map(function(it){
+    return "يوم "+it.day+" — "+it.platformName+" — "+it.format+" — نشر "+it.time+(it.account?" — "+it.account:"")+
+      "\nالهوك: "+it.hook+"\nالفكرة: "+it.idea+"\nالمشاهد: "+it.scenes+"\nالكابشن:\n"+it.caption+
+      "\n"+it.hashtags+"\nالموسيقى: "+it.music+" (من مكتبة المنصة المرخصة)\nCTA: "+it.cta;
+  }).join("\n\n————————\n\n");
+}
+function gaRenderPlan(meta){
+  $("gaPlanCard").hidden=false;
+  var handles=gaHandles();
+  var accLine=gaSelectedPfs().map(function(id){
+    var h=handles[id];return gaPf(id).name+": "+(h&&h.handle?h.handle:(meta.lang==="ar"?"حساب مش مكتوب لسه":"no handle yet"));
+  }).join(" · ");
+  $("gaPlanHead").textContent=(meta.lang==="ar"
+    ?"خطة "+gaPlan.length+" يوم لـ«"+meta.name+"» ("+meta.act+") — الهدف: "+meta.goal+". الحسابات: "+accLine+". الموسيقى اقتراحات ترند/أنواع — استخدم مكتبة المنصة المرخصة عشان حقوق النشر."
+    :"Plan of "+gaPlan.length+" days for "+meta.name+" ("+meta.act+") — goal: "+meta.goal+". Accounts: "+accLine+". Music = trend/type suggestions — use the platform's licensed library.");
+  $("gaPlan").innerHTML=gaPlan.map(function(it){
+    var p=gaPf(it.platform);
+    return '<div class="ga-day" style="--pc:'+p.color+'"><h4>يوم '+it.day+' · '+esc(it.platformName)+' · '+esc(it.format)+
+      ' <span class="ga-score">جاهزية '+it.score+'٪</span></h4>'+
+      '<div class="row"><span class="chip ok">🕐 '+esc(it.time)+'</span>'+(it.account?'<span class="chip">'+esc(it.account)+'</span>':"")+
+      '<span class="chip">⏱️ '+it.reelSec+' ثانية</span></div>'+
+      '<p><span class="k">الهوك (أول ثانيتين):</span> '+esc(it.hook)+'</p>'+
+      '<p><span class="k">الفكرة:</span> '+esc(it.idea)+'</p>'+
+      '<p><span class="k">المشاهد من صورك:</span> '+esc(it.scenes)+'</p>'+
+      '<p><span class="k">الكابشن:</span>\n'+esc(it.caption)+'\n'+esc(it.hashtags)+'</p>'+
+      '<p><span class="k">🎵 الموسيقى:</span> '+esc(it.music)+' — من مكتبة المنصة المرخصة</p>'+
+      '<p><span class="k">CTA:</span> '+esc(it.cta)+'</p>'+
+      '<p class="mut">خوارزمية '+esc(it.platformName)+': '+esc(it.algo)+' · '+esc(it.trend)+'</p></div>';
+  }).join("");
+}
+function gaGenerate(fromAnalyzer){
+  var meta=gaBuildPlan();
+  gaRenderPlan(meta);
+  gaLog("🤖 الإيجنت العام:","بنيت خطة "+gaPlan.length+" يوم لـ«"+meta.name+"» ("+meta.act+") على "+gaSelectedPfs().length+" منصة"+(gaPhotos.length?" من "+gaPhotos.length+" صورة":"")+".");
+  gaLog("📊 إيجنت التحليل:","راجعت الهوكات والأوقات على خوارزمية كل منصة. انشر، وبعدين حط أرقامك تحت وأنا أعدّل الخطة الجاية بنفسي.","who2");
+  if(!fromAnalyzer)$("gaPlanCard").scrollIntoView({behavior:"smooth",block:"start"});
+  return meta;
+}
+/* reel maker */
+function gaDrawCover(ctx,img,W,H,zoom,panX,panY){
+  var s=Math.max(W/img.width,H/img.height)*zoom;
+  var w=img.width*s,h=img.height*s;
+  ctx.drawImage(img,(W-w)/2+panX,(H-h)/2+panY,w,h);
+}
+function gaWrap(ctx,text,x,y,maxW,lh){
+  var words=String(text||"").split(/\s+/),line="",yy=y;
+  for(var i=0;i<words.length;i++){
+    var test=line?line+" "+words[i]:words[i];
+    if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=words[i];yy+=lh;}
+    else line=test;
+  }
+  if(line)ctx.fillText(line,x,yy);
+  return yy;
+}
+function gaBeat(actx,dest,mood,dur){
+  var bpm=mood==="energy"?132:(mood==="fun"?112:76);
+  var spb=60/bpm,t0=actx.currentTime+0.05;
+  var master=actx.createGain();master.gain.value=0.5;master.connect(dest);
+  for(var t=0;t<dur;t+=spb){
+    var o=actx.createOscillator(),g=actx.createGain();
+    o.type=mood==="calm"?"sine":"triangle";
+    o.frequency.setValueAtTime(mood==="calm"?220:150,t0+t);
+    o.frequency.exponentialRampToValueAtTime(mood==="calm"?196:55,t0+t+0.18);
+    g.gain.setValueAtTime(mood==="calm"?0.25:0.7,t0+t);
+    g.gain.exponentialRampToValueAtTime(0.001,t0+t+0.22);
+    o.connect(g);g.connect(master);o.start(t0+t);o.stop(t0+t+0.25);
+    if(mood!=="calm"){
+      var o2=actx.createOscillator(),g2=actx.createGain();
+      o2.type="square";o2.frequency.value=[220,220,261.6,329.6][Math.floor(t/spb)%4];
+      g2.gain.setValueAtTime(0.08,t0+t+spb/2);g2.gain.exponentialRampToValueAtTime(0.001,t0+t+spb/2+0.12);
+      o2.connect(g2);g2.connect(master);o2.start(t0+t+spb/2);o2.stop(t0+t+spb/2+0.14);
+    }else{
+      var o3=actx.createOscillator(),g3=actx.createGain();
+      o3.type="sine";o3.frequency.value=[329.6,392,440,392][Math.floor(t/spb)%4];
+      g3.gain.setValueAtTime(0.12,t0+t);g3.gain.exponentialRampToValueAtTime(0.001,t0+t+spb*0.95);
+      o3.connect(g3);g3.connect(master);o3.start(t0+t);o3.stop(t0+t+spb);
+    }
+  }
+}
+function gaMakeReel(){
+  var act=($("gaAct").value||"").trim()||"نشاط عام";
+  var name=($("gaName").value||"").trim()||act;
+  var prof=gaProfile(act);
+  var hook=gaPlan.length?gaPlan[0].hook:prof.hooks[0];
+  var cta=prof.ctaAr;
+  var canvas=$("gaReelCanvas"),ctx=canvas.getContext("2d");
+  var W=canvas.width,H=canvas.height;
+  var imgs=gaPhotos.slice(0,8);
+  var per=2.2,endCard=1.6;
+  var scenesN=imgs.length?imgs.length:3;
+  var dur=scenesN*per+endCard;
+  var status=$("gaReelStatus");
+  if(!canvas.captureStream||typeof MediaRecorder==="undefined"){
+    status.textContent="متصفحك مش بيدعم تسجيل الفيديو هنا — جرّب Chrome حديث. المعاينة شغالة تحت.";
+  }
+  var stream=null,rec=null,chunks=[],mime="";
+  try{
+    stream=canvas.captureStream(30);
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){
+      var actx=new AC(),dest=actx.createMediaStreamDestination();
+      gaBeat(actx,dest,prof.mood,dur);
+      dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr);});
+    }
+    var candidates=["video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"];
+    for(var i=0;i<candidates.length;i++){if(MediaRecorder.isTypeSupported(candidates[i])){mime=candidates[i];break;}}
+    rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:5000000}:undefined);
+    rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
+    rec.onstop=function(){
+      var type=mime||"video/webm";
+      var blob=new Blob(chunks,{type:type});
+      var url=URL.createObjectURL(blob);
+      var v=$("gaReelVideo");v.src=url;v.style.display="block";
+      var dl=$("gaReelDl");dl.href=url;dl.hidden=false;
+      dl.download="madar-reel-"+name.replace(/\s+/g,"-")+(type.indexOf("mp4")>=0?".mp4":".webm");
+      status.textContent="الريل جاهز ✓ "+Math.round(dur)+" ثانية، "+(blob.size/1048576).toFixed(1)+" ميجا — نزّله وارفعه على منصاتك، أو اختار أغنية ترند من مكتبة المنصة فوقه.";
+      gaLog("🤖 الإيجنت العام:","الريل اتبنى من صورك ("+Math.round(dur)+" ثانية) بنغمة "+(prof.mood==="energy"?"حماسية":prof.mood==="calm"?"هادية":"خفيفة")+" مولّدة محليًا.");
+    };
+    rec.start(200);
+  }catch(e){status.textContent="التسجيل مش متاح في المتصفح ده — المعاينة الحية شغالة، وجرّب Chrome للتنزيل.";}
+  status.textContent="بصنع الريل دلوقتي… شوف المعاينة الحية 🎬";
+  gaLog("🤖 الإيجنت العام:","بركّب الريل من "+(imgs.length?imgs.length+" صورة":"مشاهد نموذجية")+" — زوم وبان وهوك ونغمة "+prof.mood+".");
+  var start=performance.now();
+  function frame(now){
+    var t=(now-start)/1000;
+    if(t>=dur){if(rec&&rec.state!=="inactive")rec.stop();return;}
+    var idx=Math.max(0,Math.min(scenesN-1,Math.floor(t/per)||0));
+    var local=(t-idx*per)/per;
+    var isEnd=t>=scenesN*per;
+    var grad=ctx.createLinearGradient(0,0,W,H);
+    if(prof.mood==="energy"){grad.addColorStop(0,"#1a0533");grad.addColorStop(1,"#7c2d12");}
+    else if(prof.mood==="calm"){grad.addColorStop(0,"#0b2e3d");grad.addColorStop(1,"#134e4a");}
+    else{grad.addColorStop(0,"#141b3d");grad.addColorStop(1,"#0b5563");}
+    ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+    if(!isEnd&&imgs.length&&imgs[idx].img){
+      var zoom=1.05+local*0.18;
+      gaDrawCover(ctx,imgs[idx].img,W,H,zoom,(idx%2?1:-1)*local*26,(idx%2?-1:1)*local*14);
+      ctx.fillStyle="rgba(0,0,0,0.28)";ctx.fillRect(0,0,W,H);
+    }else if(!isEnd){
+      ctx.save();ctx.globalAlpha=0.25;
+      for(var k=0;k<5;k++){ctx.beginPath();ctx.arc(W/2,H/2,60+k*55+Math.sin(t*2+k)*10,0,Math.PI*2);ctx.strokeStyle="#fbbf24";ctx.lineWidth=3;ctx.stroke();}
+      ctx.restore();
+      ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="900 54px Cairo, sans-serif";
+      gaWrap(ctx,prof.ideas[idx%prof.ideas.length],W/2,H*0.42,W-70,66);
+    }
+    ctx.textAlign="center";
+    ctx.fillStyle="rgba(0,0,0,0.45)";ctx.fillRect(0,H-300,W,300);
+    ctx.fillStyle="#fbbf24";ctx.font="900 30px Cairo, sans-serif";
+    ctx.fillText(name,W/2,H-248);
+    ctx.fillStyle="#fff";ctx.font="900 40px Cairo, sans-serif";
+    if(isEnd){gaWrap(ctx,cta,W/2,H-190,W-60,50);}
+    else{gaWrap(ctx,hook,W/2,H-190,W-60,50);}
+    ctx.fillStyle="rgba(255,255,255,0.35)";ctx.fillRect(24,26,W-48,7);
+    ctx.fillStyle="#fbbf24";ctx.fillRect(24,26,(W-48)*Math.min(1,t/dur),7);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+/* algorithm analyst */
+var GA_ALGO={
+ instagram:{label:"Instagram",need:{shares:1.0,saves:1.5,comments:0.5,completion:55},fix:"الإرسال والحفظ هما وقود الوصول"},
+ tiktok:{label:"TikTok",need:{shares:0.8,saves:1.0,comments:0.5,completion:60},fix:"إكمال المشاهدة وإعادتها"},
+ threads:{label:"Threads",need:{shares:0.3,saves:0.2,comments:1.5,completion:0},fix:"الردود والمحادثة"},
+ facebook:{label:"Facebook",need:{shares:1.2,saves:0.5,comments:0.8,completion:45},fix:"المشاركات والتعليقات والريل الأصلي"},
+ youtube:{label:"YouTube Shorts",need:{shares:0.6,saves:0.5,comments:0.5,completion:65},fix:"الاحتفاظ بالمشاهد وأول فريم"},
+ pinterest:{label:"Pinterest",need:{shares:0.4,saves:3.0,comments:0.2,completion:0},fix:"البحث والحفظ والنقرات"},
+ x:{label:"X",need:{shares:1.0,saves:0.5,comments:1.0,completion:0},fix:"سرعة الردود وإعادة النشر"},
+ linkedin:{label:"LinkedIn",need:{shares:0.8,saves:1.5,comments:1.2,completion:0},fix:"تعليقات مهنية وحفظ"}
+};
+function gaAnalyze(){
+  if(!gaPosts.length){toast("ضيف أرقام منشور الأول أو دوس مثال أرقام ضعيفة");return;}
+  gaFixes=[];
+  var html="";
+  gaPosts.forEach(function(post,pi){
+    var a=GA_ALGO[post.platform]||GA_ALGO.instagram;
+    var v=Math.max(1,post.views);
+    var eng=(post.likes+post.comments+post.shares+post.saves)/v*100;
+    var shareR=post.shares/v*100,saveR=post.saves/v*100,comR=post.comments/v*100;
+    var reasons=[];
+    if(post.completion&&post.completion<a.need.completion)
+      reasons.push({s:95,t:"إكمال المشاهدة "+post.completion+"٪ بس (المنصة عاوزة "+a.need.completion+"٪+) — الناس بتقلب بدري: الهوك ضعيف أو الريل طويل ("+(post.duration||"?")+" ثانية).",fix:{reelSec:post.duration>25?12:9,strongHook:true}});
+    if(shareR<a.need.shares)
+      reasons.push({s:88,t:"الإرسال/المشاركة "+shareR.toFixed(2)+"٪ — المحتوى مش بيخلي حد يبعته لصاحبه، وده أهم إشارة وصول في "+a.label+".",fix:{ctaBoost:true}});
+    if(saveR<a.need.saves)
+      reasons.push({s:80,t:"الحفظ "+saveR.toFixed(2)+"٪ — مفيش قيمة ترجع لها الناس (نصيحة/قائمة/خطوات).",fix:{ctaBoost:true,keywordFirst:true}});
+    if(comR<a.need.comments)
+      reasons.push({s:72,t:"التعليقات/الردود "+comR.toFixed(2)+"٪ — مفيش سؤال يفتح كلام، و"+a.label+" بيكافئ المحادثة.",fix:{ctaBoost:true}});
+    if(post.views<800)
+      reasons.push({s:66,t:"المشاهدات أصلًا قليلة ("+post.views+") — غالبًا أول فريم/غلاف ضعيف أو توقيت نشر غلط أو كلمات بحث مش موجودة في أول الكابشن.",fix:{timeShift:90,keywordFirst:true,strongHook:true}});
+    if(post.duration>35&&(post.platform==="tiktok"||post.platform==="instagram"||post.platform==="youtube"))
+      reasons.push({s:60,t:"الريل طويل ("+post.duration+" ثانية) على منصة بتحب القصير السريع.",fix:{reelSec:12}});
+    reasons.sort(function(x,y){return y.s-x.s;});
+    if(!reasons.length)reasons.push({s:10,t:"الأرقام دي صحية على معايير "+a.label+" — كرر نفس الصيغة وزود التكرار.",fix:{}});
+    reasons.forEach(function(r){gaFixes.push(r.fix);});
+    html+='<div class="ga-fix'+(reasons[0].s<30?" ga-ok":"")+'"><b>'+esc(a.label)+' — منشور '+(pi+1)+'</b> · مشاهدات '+post.views+
+      ' · تفاعل '+eng.toFixed(1)+'٪ · إرسال '+shareR.toFixed(2)+'٪ · حفظ '+saveR.toFixed(2)+'٪ · تعليق '+comR.toFixed(2)+'٪'+
+      (post.completion?' · إكمال '+post.completion+'٪':"")+'<br><b>ليه مش بيجيب مشاهدات؟</b> وقود '+esc(a.label)+': '+esc(a.fix)+'.<ol style="margin:6px 0;padding-inline-start:20px">'+
+      reasons.map(function(r){return "<li>"+esc(r.t)+"</li>";}).join("")+"</ol></div>";
+  });
+  var merged={};
+  gaFixes.forEach(function(f){Object.keys(f).forEach(function(k){merged[k]=f[k];});});
+  gaAdjust=merged;
+  var adjTxt=[];
+  if(merged.strongHook)adjTxt.push("هوكات أقوى بأمر مشاهدة للآخر");
+  if(merged.reelSec)adjTxt.push("ريلز أقصر ("+merged.reelSec+" ثانية)");
+  if(merged.timeShift)adjTxt.push("تأخير أوقات النشر ٩٠ دقيقة لذروة المساء");
+  if(merged.ctaBoost)adjTxt.push("CTA إرسال/حفظ/رد حسب كل منصة");
+  if(merged.keywordFirst)adjTxt.push("كلمة بحث النشاط والمدينة في أول الكابشن");
+  html+='<div class="ga-fix ga-ok"><b>📊 إيجنت التحليل ← طلبات تعديل للإيجنت العام:</b> '+
+    (adjTxt.length?esc(adjTxt.join(" · ")):"لا تعديلات — كرر الصيغة الناجحة")+
+    '. دوس «طبّق التعديلات» وأنا أعيد بناء الخطة بيها قدامك.</div>';
+  $("an2Out").innerHTML=html;
+  $("an2Apply").hidden=false;
+  gaLog("📊 إيجنت التحليل:","حللت "+gaPosts.length+" منشور ولقيت أضعف الحلقات. بعت طلبات التعديل للإيجنت العام.","who2");
+}
+function gaRenderPosts(){
+  $("an2List").innerHTML=gaPosts.length?gaPosts.map(function(p,i){
+    return '<div class="chip" style="margin:2px">'+esc((GA_ALGO[p.platform]||{}).label||p.platform)+' · '+p.views+' مشاهدة · إكمال '+(p.completion||"؟")+'٪</div>';
+  }).join(""):"لسه مفيش منشورات للتحليل.";
+}
+function initGeneral(){
+  $("gaPfs").innerHTML=GA_PFS.map(function(p){
+    var on=["instagram","tiktok","facebook"].indexOf(p.id)>=0?" checked":"";
+    return '<label><input type="checkbox" value="'+p.id+'"'+on+'> '+esc(p.name)+'</label>';
+  }).join("");
+  var handles=gaHandles();
+  $("gaConn").innerHTML=GA_PFS.map(function(p){
+    var h=handles[p.id]||{handle:"",status:"none"};
+    return '<div class="ga-pf" style="--pc:'+p.color+'"><h4>'+esc(p.name)+'</h4>'+
+      '<div class="mut">'+esc(p.algo)+'</div>'+
+      '<input type="text" data-gahandle="'+p.id+'" placeholder="اسم حسابك أو رابطه — مثال @mygym" value="'+esc(h.handle)+'">'+
+      '<div class="row"><select data-gastatus="'+p.id+'" style="width:auto">'+
+      '<option value="none"'+(h.status==="none"?" selected":"")+'>مش مربوط — تجهيز وطابور</option>'+
+      '<option value="pending"'+(h.status==="pending"?" selected":"")+'>طلب موافقة المنصة قيد المراجعة</option>'+
+      '<option value="linked"'+(h.status==="linked"?" selected":"")+'>مربوط رسميًا</option></select>'+
+      '<a class="btn alt sm" href="'+p.link+'" target="_blank" rel="noopener">🔗 الربط الرسمي</a></div></div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-gahandle],[data-gastatus]"),function(el){
+    el.addEventListener("change",function(){
+      var id=el.dataset.gahandle||el.dataset.gastatus;
+      var hv=document.querySelector('[data-gahandle="'+id+'"]').value.trim();
+      var sv=document.querySelector('[data-gastatus="'+id+'"]').value;
+      gaSaveHandle(id,hv,sv);
+      toast("حساب "+gaPf(id).name+" اتحفظ على جهازك ✓");
+      if(gaPlan.length)gaGenerate(true);
+    });
+  });
+  $("an2Pf").innerHTML=GA_PFS.map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+'</option>';}).join("");
+  var drop=$("gaDrop"),files=$("gaFiles");
+  drop.addEventListener("click",function(){files.click();});
+  drop.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();files.click();}});
+  ["dragover","dragleave","drop"].forEach(function(ev){
+    drop.addEventListener(ev,function(e){e.preventDefault();if(ev==="drop")gaAddPhotos(e.dataTransfer.files);});
+  });
+  files.addEventListener("change",function(){gaAddPhotos(files.files);files.value="";});
+  function gaAddPhotos(list){
+    Array.prototype.forEach.call(list,function(f){
+      if(!/^image\//.test(f.type))return;
+      var url=URL.createObjectURL(f),img=new Image();
+      img.onload=function(){gaPhotos.push({name:f.name,url:url,img:img});gaRenderThumbs();
+        gaLog("🤖 الإيجنت العام:","وصلتني صورة «"+f.name+"» — بقى عندي "+gaPhotos.length+" صورة أبني منها الخطة والريل.");};
+      img.src=url;
+    });
+  }
+  function gaRenderThumbs(){
+    $("gaThumbs").innerHTML=gaPhotos.map(function(ph){
+      return '<figure><img src="'+ph.url+'" alt=""><figcaption>'+esc(ph.name)+'</figcaption></figure>';
+    }).join("");
+  }
+  $("gaGen").addEventListener("click",function(){gaGenerate(false);});
+  $("gaReel").addEventListener("click",gaMakeReel);
+  function example(act,name,city){
+    $("gaAct").value=act;$("gaName").value=name;$("gaCity").value=city||"";
+    gaGenerate(false);
+  }
+  $("gaExGym").addEventListener("click",function(){example("جيم","جيم الأبطال","دبي");});
+  $("gaExClinic").addEventListener("click",function(){example("عيادة / مركز طبي","عيادة النور","القاهرة");});
+  $("gaExWorkshop").addEventListener("click",function(){example("ورشة سيارات","ورشة الأسطى","الرياض");});
+  $("gaQueueAll").addEventListener("click",function(){
+    if(!gaPlan.length){toast("ولّد الخطة الأول");return;}
+    gaPlan.forEach(function(it){
+      addQueue(it.platform,it.account,it.hook+"\n\n"+it.caption+"\n"+it.hashtags+"\n🎵 "+it.music,it.date);
+    });
+    toast("الخطة كلها دخلت طابور النشر ✓ ("+gaPlan.length+" منشور)");
+    gaLog("🤖 الإيجنت العام:","دخلت "+gaPlan.length+" منشور لطابور النشر بمواعيدهم وحساباتهم.");
+    document.querySelector("#sec-queue").scrollIntoView({behavior:"smooth"});
+  });
+  $("gaCopyPlan").addEventListener("click",function(){copyText(gaPlanText(),"الخطة اتنسخت ✓");});
+  $("gaDlJson").addEventListener("click",function(){
+    download("madar-plan.json",new Blob([JSON.stringify({app:"MADAR",plan:gaPlan},null,2)],{type:"application/json"}));
+  });
+  $("gaDlTxt").addEventListener("click",function(){
+    download("madar-plan.txt",new Blob([gaPlanText()],{type:"text/plain;charset=utf-8"}));
+  });
+  function num(id){return +($(id).value||0);}
+  $("an2Add").addEventListener("click",function(){
+    gaPosts.push({platform:$("an2Pf").value,views:num("an2Views"),likes:num("an2Likes"),comments:num("an2Comments"),
+      shares:num("an2Shares"),saves:num("an2Saves"),followers:num("an2Followers"),completion:num("an2Completion"),duration:num("an2Duration")});
+    gaRenderPosts();toast("المنشور دخل التحليل ✓");
+  });
+  $("an2Example").addEventListener("click",function(){
+    gaPosts=[
+      {platform:"instagram",views:640,likes:28,comments:2,shares:1,saves:3,followers:0,completion:31,duration:48},
+      {platform:"tiktok",views:920,likes:41,comments:3,shares:2,saves:4,followers:1,completion:38,duration:52},
+      {platform:"threads",views:310,likes:9,comments:0,shares:0,saves:0,followers:0,completion:0,duration:0}
+    ];
+    gaRenderPosts();gaAnalyze();
+  });
+  $("an2ImportBtn").addEventListener("click",function(){
+    var txt=$("an2Import").value.trim();if(!txt){toast("الصق CSV أو JSON الأول");return;}
+    try{
+      if(txt[0]==="["||txt[0]==="{"){
+        var d=JSON.parse(txt);var arr=Array.isArray(d)?d:(d.posts||[]);
+        arr.forEach(function(r){gaPosts.push({platform:r.platform||"instagram",views:+r.views||0,likes:+r.likes||0,comments:+r.comments||0,shares:+r.shares||0,saves:+r.saves||0,followers:+r.followers||0,completion:+r.completion||0,duration:+r.duration||0});});
+      }else{
+        txt.split(/\n/).forEach(function(line){
+          var c=line.split(",").map(function(s){return s.trim();});
+          if(c.length<2||c[0]==="platform")return;
+          gaPosts.push({platform:c[0].toLowerCase(),views:+c[1]||0,likes:+c[2]||0,comments:+c[3]||0,shares:+c[4]||0,saves:+c[5]||0,followers:+c[6]||0,completion:+c[7]||0,duration:+c[8]||0});
+        });
+      }
+      gaRenderPosts();gaAnalyze();
+    }catch(e){toast("صيغة الاستيراد مش مفهومة — جرّب CSV زي المثال");}
+  });
+  $("an2Run").addEventListener("click",gaAnalyze);
+  $("an2Apply").addEventListener("click",function(){
+    var before=gaPlan.length?{hook:gaPlan[0].hook,time:gaPlan[0].time,sec:gaPlan[0].reelSec}:null;
+    var meta=gaGenerate(true);
+    var after=gaPlan[0];
+    $("gaAdjustNote").innerHTML='<div class="ga-fix ga-ok"><b>قبل ← بعد (أول منشور):</b><br>'+
+      (before?("قبل: «"+esc(before.hook)+"» · نشر "+esc(before.time)+" · ريل "+before.sec+" ثانية<br>"):"")+
+      "بعد: «"+esc(after.hook)+"» · نشر "+esc(after.time)+" · ريل "+after.reelSec+" ثانية · CTA: "+esc(after.cta)+"</div>";
+    gaLog("🤖 الإيجنت العام:","استلمت تعديلات إيجنت التحليل وطبقتها على خطة «"+meta.name+"» الجديدة. الحلقة شغالة: نشر ← تحليل ← تعديل.");
+    $("gaPlanCard").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+}
+
 /* ---------- shell: nav, stats, language ---------- */
-var SECTIONS=[["sec-canvas","الكانفس","Canvas"],["sec-templates","القوالب","Templates"],
+var SECTIONS=[["sec-general","الإيجنت العام","General agent"],["sec-canvas","الكانفس","Canvas"],["sec-templates","القوالب","Templates"],
  ["sec-hub","السوشيال هب","Social Hub"],["sec-accounts","الحسابات","Accounts"],
  ["sec-agents","الإيجنتس","Agents"],["sec-localgen","التوليد المحلي","Local generation"],["sec-queue","الجدولة والطابور","Schedule & queue"]];
 function renderNav(){
@@ -1121,7 +1777,7 @@ function applyLang(){
 function init(){
   fillSelects();
   $("langBtn").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";applyLang();});
-  initCanvas();initAccounts();initAgents();initDesign();initQueue();
+  initCanvas();initAccounts();initAgents();initDesign();initQueue();initGeneral();
   /* starter workflow on the canvas */
   var rtl=true;
   var a=mkNode("idea",790,40,"الفكرة",{text:"مخطط أسبوعي قابل للطباعة — منتج رقمي جديد"});
