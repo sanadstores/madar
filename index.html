@@ -150,7 +150,29 @@ canvas.poster{width:100%;max-width:340px;border-radius:14px;border:1px solid var
 .ga-pf .row{margin-top:9px}
 .ga-pf input[type=text]{margin-top:7px}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
-#gaReelCanvas{width:100%;max-width:270px;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);display:block;background:#111}
+#gaReelCanvas{width:100%;max-width:270px;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line);display:block;background:#111;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.ga-tpls{display:grid;gap:8px;margin:10px 0}
+.ga-tpls label{border:2px solid var(--line);background:var(--panel2);border-radius:14px;padding:10px 12px;cursor:pointer;display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.6}
+.ga-tpls label:has(input:checked){border-color:var(--brand2);background:var(--panel)}
+.ga-tpls input{width:19px;height:19px;accent-color:var(--brand);flex:0 0 auto;margin-top:2px}
+.ga-aibox{border:2px dashed var(--brand);border-radius:16px;padding:12px;margin-top:14px;background:var(--panel2)}
+.ga-aibox textarea{direction:ltr;text-align:left;font-size:13px}
+@keyframes gaPulse{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,.55)}50%{box-shadow:0 0 0 12px rgba(45,212,191,0)}}
+.ga-pulse{animation:gaPulse 1s ease-in-out 6}
+.ga-idea{border:3px solid var(--brand2);border-radius:20px;padding:16px;margin:14px 0;background:linear-gradient(135deg,var(--panel),var(--panel2))}
+.ga-idea textarea{font-size:19px;line-height:1.7;min-height:86px;border-radius:14px}
+.ga-launch{font-size:19px;padding:14px 30px;border-radius:999px}
+.ga-dirs{display:grid;gap:10px;margin-top:12px}
+@media(min-width:760px){.ga-dirs{grid-template-columns:repeat(3,1fr)}}
+.ga-dir{border:2px solid var(--line);border-radius:16px;padding:13px;background:var(--panel);line-height:1.7;font-size:14px}
+.ga-dir.best{border-color:#f59e0b;box-shadow:0 8px 22px rgba(245,158,11,.22)}
+.ga-dir h4{margin:0 0 6px;font-size:16px}
+details.ga-details>summary{cursor:pointer;font-weight:800;font-family:Cairo,sans-serif;padding:10px 4px;font-size:16px}
+.ga-gbox{border:2px solid #4285f4;border-radius:16px;padding:12px;margin-top:14px;background:var(--panel2)}
+.ga-gbox input[type=password],.ga-gbox input[type=text]{direction:ltr;text-align:left;font-size:13px}
+.ga-scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ga-scenes figure{margin:0}.ga-scenes img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;display:block}
+.ga-scenes figcaption{font-size:12px;margin-top:4px}
 #gaReelVideo{width:100%;max-width:270px;border-radius:16px;display:none;margin-top:10px}
 .ga-numgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 @media(min-width:760px){.ga-numgrid{grid-template-columns:repeat(4,1fr)}}
@@ -201,8 +223,22 @@ input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--li
       </div>
       <div class="ga-log" id="gaAgentLog" aria-live="polite"><p><span class="who">🤖 الإيجنت العام:</span> أنا جاهز. حط صور نشاطك واكتب هو إيه، وأنا أبني الخطة والريل.</p><p><span class="who2">📊 إيجنت التحليل:</span> وأنا هراجع كل منشور، وأقولك ليه المشاهدات ضعيفة، وأعدّل الخطة بنفسي.</p></div>
     </div>
+    <div class="ga-idea">
+      <h3 class="disp" style="margin:0 0 4px">💡 اكتب فكرتك بس… وسيب الباقي عليّا</h3>
+      <p class="mut" style="margin:0 0 10px">جملة واحدة تكفي. الإيجنت يستنتج النشاط والجمهور والهدف والمنصات والأسلوب، ويولّد ٣ اتجاهات إبداعية وخطة نشر وريل موشن وبرومبتات صور وفيديو وصوت جاهزة. الصور اختيارية.</p>
+      <textarea id="gaIdea" placeholder="مثال: عندي جيم وعاوز عملاء جدد في يناير — أو: عيادة أسنان عاوزة حجوزات من سيدات المنطقة بأسلوب هادي وفخم"></textarea>
+      <div class="row" style="margin-top:12px">
+        <button class="btn teal ga-launch" id="gaLaunch" type="button">🚀 انطلق</button>
+        <button class="btn alt" id="gaIdeaPhotos" type="button">📸 ضيف صور (اختياري)</button>
+        <span class="mut" id="gaIdeaHint">جرّب: «عندي جيم وعاوز عملاء في يناير»</span>
+      </div>
+      <div id="gaInfer" style="margin-top:10px"></div>
+      <div class="ga-dirs" id="gaDirs"></div>
+    </div>
 
     <div class="grid g2">
+      <details class="ga-details" id="gaDetails">
+      <summary>⚙️ إعدادات تفصيلية (اختيارية) — النشاط والصور والهدف والمنصات</summary>
       <div class="card">
         <h3 class="disp" style="margin-top:0">١) نشاطك وصورك</h3>
         <div class="ga-drop" id="gaDrop" role="button" tabindex="0">
@@ -241,17 +277,73 @@ input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--li
         </div>
         <p class="mut" style="margin-top:10px">بصدق: الخطة والريل والطابور جاهزين هنا فورًا. النشر الأوتوماتيك الفعلي على حساباتك بيشتغل بعد ربط رسمي وموافقة كل منصة على التطبيق — اربط منصاتك تحت.</p>
       </div>
+      </details>
 
       <div class="card">
-        <h3 class="disp" style="margin-top:0">٢) اصنع ريل من صورك 🎬</h3>
-        <p class="mut">فيديو عمودي 9:16 من صورك بحركة زوم وبان ونص الهوك ونغمة مولّدة محليًا على إيقاع نشاطك (حماسية للجيم، هادية للعيادة). بيتبني كله في متصفحك وينزل جاهز للرفع.</p>
+        <h3 class="disp" style="margin-top:0">٢) ريل موشن جرافيك حقيقي 🎬 — مش صورة ثابتة</h3>
+        <p class="mut">مشاهد متحركة مرسومة لحظة بلحظة: طبقات صور بارالاكس وحركة كاميرا وقصات على الإيقاع، نصوص حركية كلمة كلمة، عدادات وشريط CTA متحرك، وعناصر على مقاس نشاطك (نبضات طاقة للجيم، خط ECG للعيادة، بخار للمطعم، لمعان للمتجر). اختار قالب الموشن واصنع الريل — معاينة حية أثناء التوليد وتنزيل جاهز.</p>
+        <div class="ga-tpls" id="gaTpls" role="radiogroup" aria-label="قالب الموشن">
+          <label><input type="radio" name="gaTpl" value="hype" checked><span><b>🔥 حماسي سريع</b> — قصات إيقاعية سريعة، كلمات تنفجر، كونفيتي ونبضات. للجيم والعروض والترند.</span></label>
+          <label><input type="radio" name="gaTpl" value="cine"><span><b>🎥 سينمائي هادي</b> — حركة كاميرا ناعمة وانتقالات ذوبان وإضاءة دافية. للعيادات والعقارات والبراندات الراقية.</span></label>
+          <label><input type="radio" name="gaTpl" value="ad"><span><b>📣 إعلاني مباشر</b> — عرض واضح وعداد متحرك وشريط CTA نابض ومسحات سريعة. للبيع والحجز.</span></label>
+        </div>
         <canvas id="gaReelCanvas" width="540" height="960"></canvas>
         <video id="gaReelVideo" controls playsinline></video>
         <div class="row" style="margin-top:12px">
-          <button class="btn" id="gaReel" type="button">🎬 اصنع الريل من الصور</button>
+          <button class="btn" id="gaReel" type="button">🎬 اصنع ريل الموشن</button>
           <a class="btn alt" id="gaReelDl" href="#" download="madar-reel.webm" hidden>⬇️ نزّل الريل</a>
         </div>
         <div id="gaReelStatus" class="mut" style="margin-top:8px"></div>
+        <div class="ga-aibox">
+          <h4 class="disp" style="margin:0 0 6px">🤖 فيديو لايف حقيقي بالذكاء — Wan 2.1</h4>
+          <p class="mut" style="margin:0">عاوز مشهد بيتحرك بجد (ناس بتتمرن، كاميرا بتلف في المكان) مش موشن جرافيك؟ الإيجنت يكتبلك برومبت إنجليزي احترافي من نشاطك وهدفك وهوكك، ويعبّيه في قسم التوليد المحلي تحت. بيشتغل على كارت شاشة جهازك في Chrome (WebGPU) من غير دفع — أول مرة بس بينزّل نموذج الفيديو ~6.7 جيجا ويتخزن كاش، وبعدها النتيجة فيديو متحرك حقيقي. بصدق: النموذج ده نص-لفيديو، فالصورة المرفوعة مش بتتدخل كفريم بداية؛ البرومبت بيوصف مشهد نشاطك بالتفصيل.</p>
+          <div class="row" style="margin-top:10px">
+            <button class="btn teal" id="gaAiVideo" type="button">🤖 ولّد فيديو لايف حقيقي بالذكاء</button>
+            <button class="btn alt" id="gaAiCopy" type="button" hidden>انسخ البرومبت</button>
+          </div>
+          <textarea id="gaAiPrompt" rows="4" hidden readonly aria-label="برومبت الفيديو"></textarea>
+          <div id="gaAiStatus" class="mut" style="margin-top:8px"></div>
+        </div>
+        <div class="ga-gbox">
+          <h4 class="disp" style="margin:0 0 6px">🔑 Google API اختياري — صور ومشاهد وفيديو لايف وتعليق صوتي</h4>
+          <p class="mut" style="margin:0">حط مفتاح Google AI Studio بتاعك هنا بنفسك. بيتحفظ في متصفحك المحلي بس (localStorage) ومش بيتبعت لأي مكان غير Google APIs الرسمية (generativelanguage.googleapis.com). مفيش مفتاح مضمّن في الكود، ومتشاركش مفتاحك مع حد. من غير مفتاح كل حاجة محلية شغالة: موشن + Wan. الاستخدام على حسابك وحصتك عند Google.</p>
+          <label class="fl">مفتاح Google AI Studio API</label>
+          <input type="password" id="gaGKey" placeholder="AIza… (بيتحفظ على جهازك بس)" autocomplete="off">
+          <div class="row" style="margin-top:8px">
+            <button class="btn alt sm" id="gaGSave" type="button">💾 احفظ المفتاح محليًا</button>
+            <button class="btn alt sm" id="gaGClear" type="button">🗑️ امسح المفتاح</button>
+            <a class="btn alt sm" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">هات مفتاح من AI Studio</a>
+          </div>
+          <div class="grid g2" style="margin-top:8px">
+            <div><label class="fl">موديل الخطة Gemini</label><input type="text" id="gaGModelText" value="gemini-flash-latest"></div>
+            <div><label class="fl">موديل الصور والمشاهد</label><input type="text" id="gaGModelImg" value="gemini-nano-banana-3"></div>
+            <div><label class="fl">موديل الفيديو اللايف (Omni/Veo)</label><input type="text" id="gaGModelVideo" value="gemini-omni-1.2-flash"></div>
+            <div><label class="fl">موديل التعليق الصوتي TTS</label><input type="text" id="gaGModelTts" value="gemini-3.8-flash-tts"></div>
+          </div>
+          <p class="mut" style="margin:8px 0 0">ملحوظة صادقة: Google أوقفت Veo 3.1 Preview في Gemini API يوم 22 أكتوبر 2026 والبديل الرسمي Gemini Omni Flash — عشان كده الافتراضي Omni. لو حسابك عنده موديل Veo متاح اكتبه في الحقل وهيشتغل بمسار Veo الرسمي.</p>
+          <div class="row" style="margin-top:12px">
+            <button class="btn sm" id="gaGPlan" type="button">🧠 خطة أذكى بـGemini</button>
+            <button class="btn sm" id="gaGScenes" type="button">🖼️ ولّد مشاهد صور</button>
+            <button class="btn sm" id="gaGVideoBtn" type="button">🎥 فيديو لايف Veo/Omni</button>
+            <button class="btn sm" id="gaGVoiceBtn" type="button">🎙️ تعليق صوتي</button>
+          </div>
+          <div class="grid g2" style="margin-top:8px">
+            <div><label class="fl">الصوت</label><select id="gaGVoice">
+              <option value="Kore">Kore — ثابت وواثق</option><option value="Puck">Puck — مرح وحماسي</option>
+              <option value="Fenrir">Fenrir — طاقة عالية</option><option value="Aoede">Aoede — ناعم</option>
+              <option value="Charon">Charon — معلوماتي</option><option value="Zephyr">Zephyr — مشرق</option>
+              <option value="Leda">Leda — شبابي</option><option value="Orus">Orus — حازم</option>
+            </select></div>
+            <div><label class="fl">نص التعليق (فاضي = الهوك + الدعوة)</label><input type="text" id="gaGVoiceText" placeholder="اكتب جملة التعليق أو سيبه فاضي"></div>
+          </div>
+          <div id="gaGStatus" class="mut" style="margin-top:10px" aria-live="polite"></div>
+          <div class="ga-scenes" id="gaGScenesOut"></div>
+          <video id="gaGVideo" controls playsinline style="width:100%;max-width:270px;aspect-ratio:9/16;border-radius:16px;margin-top:12px;display:none;background:#111"></video>
+          <div class="row" style="margin-top:8px"><a class="btn alt sm" id="gaGVideoDl" href="#" download="madar-google-live.mp4" hidden>⬇️ نزّل الفيديو اللايف</a></div>
+          <audio id="gaGAudio" controls style="width:100%;margin-top:12px;display:none"></audio>
+          <div class="row" style="margin-top:8px"><a class="btn alt sm" id="gaGAudioDl" href="#" download="madar-voiceover.wav" hidden>⬇️ نزّل التعليق الصوتي</a></div>
+          <p class="mut" style="margin-top:8px">التعليق الصوتي بيندمج تلقائيًا في ريل الموشن الجاي لو ولّدته قبل ما تصنع الريل.</p>
+        </div>
       </div>
     </div>
 
@@ -1345,16 +1437,17 @@ function gaBuildPlan(){
     if(week>0)idea=idea+(lang2==="ar"?" (زاوية جديدة — أسبوع "+(week+1)+")":" (fresh angle — week "+(week+1)+")");
     var photos=gaPhotos.length?gaPhotos.map(function(ph,j){return ph.name;}):[];
     var sceneIdx=i%Math.max(1,photos.length||3);
+    var fxAr=prof.key==="gym"?"نبضات طاقة وخط نبض":prof.key==="clinic"?"خط ECG نابض وعلامات + هادية":prof.key==="food"?"بخار صاعد ولمعة طبق":prof.key==="shop"?"لمعان منتج وكونفيتي":prof.key==="salon"?"لمعان ناعم وبتلات":"جسيمات وأشكال متحركة";
     var scenes;
     if(photos.length){
       var seq=[photos[sceneIdx%photos.length],photos[(sceneIdx+1)%photos.length],photos[(sceneIdx+2)%photos.length]];
       scenes=(lang2==="ar"
-        ?"٠-٢ث: صورة «"+seq[0]+"» بزوم سريع ونص الهوك كبير. ٢-٦ث: «"+seq[1]+"» بان بطيء. ٦ث-النهاية: «"+seq[2]+"» + اسم النشاط والدعوة."
-        :"0-2s: '"+seq[0]+"' fast zoom, big hook text. 2-6s: '"+seq[1]+"' slow pan. 6s-end: '"+seq[2]+"' + brand & CTA.");
+        ?"ستوري بورد موشن (قالب تختاره تحت: حماسي/سينمائي/إعلاني): ٠-٢ث هوك حركي كلمة كلمة فوق «"+seq[0]+"» ببارالاكس وقصة على النغمة + "+fxAr+". ٢-٥ث «"+seq[1]+"» حركة كاميرا (دخول/دوران خفيف) وبطاقة صورة عائمة. ٥-٨ث «"+seq[2]+"» + عداد متحرك «٣ أسباب تختارنا». ٨-١٠ث اسم النشاط وشريط CTA نابض. أو دوس «فيديو لايف بالذكاء» لمشهد متحرك حقيقي Wan 2.1."
+        :"Motion storyboard (pick template below: hype/cinematic/ad): 0-2s kinetic hook word-by-word over '"+seq[0]+"' with parallax + beat cut. 2-5s '"+seq[1]+"' camera move + floating photo card. 5-8s '"+seq[2]+"' + animated counter. 8-10s brand + pulsing CTA bar. Or use AI live video (Wan 2.1) for a truly moving scene.");
     }else{
       scenes=(lang2==="ar"
-        ?"صوّر: لقطة واسعة للمكان (٠-٢ث بهوك مكتوب)، لقطة قريبة للشغل/المنتج، لقطة أخيرة للواجهة أو الفريق مع الدعوة. ارفع الصور هنا والإيجنت يركبها ريل."
-        :"Shoot: wide shot (0-2s with hook text), close-up of the work/product, final shot of storefront/team with CTA. Upload photos here and the agent builds the reel.");
+        ?"ستوري بورد موشن: ٠-٢ث هوك حركي كلمة كلمة + "+fxAr+". ٢-٥ث مشهد المكان/الشغل بحركة كاميرا. ٥-٨ث فائدة وعداد متحرك. ٨-١٠ث اسم النشاط وشريط CTA نابض. ارفع صورك هنا والإيجنت يركبها موشن فورًا، أو صوّر لقطات حقيقية وارفعها."
+        :"Motion storyboard: 0-2s kinetic hook, 2-5s place/work camera move, 5-8s benefit + animated counter, 8-10s brand + pulsing CTA. Upload photos and the agent builds the motion reel instantly.");
     }
     var cta=lang2==="ar"?prof.ctaAr:prof.ctaEn;
     if(adj.ctaBoost){
@@ -1380,7 +1473,7 @@ function gaBuildPlan(){
     if(score>98)score=98;
     gaPlan.push({day:i+1,date:d.toISOString(),platform:pfId,platformName:p.name,
       account:(handles[pfId]&&handles[pfId].handle)||"",format:(pfId==="threads"||pfId==="x"||pfId==="linkedin")?(lang2==="ar"?"منشور + صورة":"Post + photo"):(pfId==="pinterest"?"Pin 2:3":(lang2==="ar"?"ريل 9:16":"Reel 9:16")),
-      reelSec:adj.reelSec||15,hook:hook,idea:idea,scenes:scenes,caption:caption,hashtags:tags,cta:cta,
+      reelSec:adj.reelSec||12,hook:hook,idea:idea,scenes:scenes,caption:caption,hashtags:tags,cta:cta,
       time:time,music:prof.music[i%prof.music.length],trend:prof.trend,score:score,algo:p.algo});
   }
   return {act:act,name:name,goal:goalAr,prof:prof,lang:lang2};
@@ -1409,7 +1502,7 @@ function gaRenderPlan(meta){
       '<span class="chip">⏱️ '+it.reelSec+' ثانية</span></div>'+
       '<p><span class="k">الهوك (أول ثانيتين):</span> '+esc(it.hook)+'</p>'+
       '<p><span class="k">الفكرة:</span> '+esc(it.idea)+'</p>'+
-      '<p><span class="k">المشاهد من صورك:</span> '+esc(it.scenes)+'</p>'+
+      '<p><span class="k">🎬 ستوري بورد الموشن:</span> '+esc(it.scenes)+'</p>'+
       '<p><span class="k">الكابشن:</span>\n'+esc(it.caption)+'\n'+esc(it.hashtags)+'</p>'+
       '<p><span class="k">🎵 الموسيقى:</span> '+esc(it.music)+' — من مكتبة المنصة المرخصة</p>'+
       '<p><span class="k">CTA:</span> '+esc(it.cta)+'</p>'+
@@ -1440,110 +1533,643 @@ function gaWrap(ctx,text,x,y,maxW,lh){
   if(line)ctx.fillText(line,x,yy);
   return yy;
 }
-function gaBeat(actx,dest,mood,dur){
-  var bpm=mood==="energy"?132:(mood==="fun"?112:76);
-  var spb=60/bpm,t0=actx.currentTime+0.05;
-  var master=actx.createGain();master.gain.value=0.5;master.connect(dest);
-  for(var t=0;t<dur;t+=spb){
-    var o=actx.createOscillator(),g=actx.createGain();
-    o.type=mood==="calm"?"sine":"triangle";
-    o.frequency.setValueAtTime(mood==="calm"?220:150,t0+t);
-    o.frequency.exponentialRampToValueAtTime(mood==="calm"?196:55,t0+t+0.18);
-    g.gain.setValueAtTime(mood==="calm"?0.25:0.7,t0+t);
-    g.gain.exponentialRampToValueAtTime(0.001,t0+t+0.22);
-    o.connect(g);g.connect(master);o.start(t0+t);o.stop(t0+t+0.25);
-    if(mood!=="calm"){
-      var o2=actx.createOscillator(),g2=actx.createGain();
-      o2.type="square";o2.frequency.value=[220,220,261.6,329.6][Math.floor(t/spb)%4];
-      g2.gain.setValueAtTime(0.08,t0+t+spb/2);g2.gain.exponentialRampToValueAtTime(0.001,t0+t+spb/2+0.12);
-      o2.connect(g2);g2.connect(master);o2.start(t0+t+spb/2);o2.stop(t0+t+spb/2+0.14);
-    }else{
-      var o3=actx.createOscillator(),g3=actx.createGain();
-      o3.type="sine";o3.frequency.value=[329.6,392,440,392][Math.floor(t/spb)%4];
-      g3.gain.setValueAtTime(0.12,t0+t);g3.gain.exponentialRampToValueAtTime(0.001,t0+t+spb*0.95);
-      o3.connect(g3);g3.connect(master);o3.start(t0+t);o3.stop(t0+t+spb);
-    }
+/* ===== motion-graphics reel engine + AI live prompt + Google API (user key, local only) ===== */
+var gaVoiceBuf=null, gaVoiceUrl="", gaDirs=[], gaIdeaMeta=null;
+function gaTpl(){
+  var r=document.querySelector('input[name="gaTpl"]:checked');
+  return r?r.value:"hype";
+}
+function gaPalette(prof){
+  var map={gym:["#12041f","#7c2d12","#fbbf24","#fb7185"],clinic:["#06222e","#0f766e","#2dd4bf","#a7f3d0"],
+    food:["#2a0e02","#9a3412","#fbbf24","#f97316"],shop:["#1e1033","#6d28d9","#f472b6","#fbbf24"],
+    salon:["#2b0a1e","#9d174d","#f9a8d4","#fbbf24"],realestate:["#0a1628","#1e40af","#38bdf8","#fbbf24"],
+    workshop:["#111827","#374151","#f59e0b","#38bdf8"],law:["#0f172a","#334155","#d4af37","#e2e8f0"],
+    education:["#082f2e","#0d9488","#facc15","#fb7185"],shipping:["#0b1e3a","#0369a1","#38bdf8","#fbbf24"]};
+  return map[prof.key]||["#141b3d","#0b5563","#2dd4bf","#fbbf24"];
+}
+function gaEmoji(prof){return {gym:"🏋️",clinic:"🏥",food:"🍽️",shop:"🛍️",salon:"✨",realestate:"🏠",workshop:"🔧",law:"⚖️",education:"🎒",shipping:"🚚"}[prof.key]||"🚀";}
+function gaReasons(prof){
+  return {gym:["طاقة","التزام","نتيجة"],clinic:["ثقة","اهتمام","موعد سهل"],food:["طعم","سرعة","أجواء"],
+    shop:["جودة","سعر","جديد دايمًا"],salon:["لمعة","دلع","حجز سهل"],realestate:["موقع","مساحة","فرصة"],
+    workshop:["خبرة","أمانة","سرعة"],law:["سرية","خبرة","وضوح"],education:["اهتمام","لعب وتعلم","أمان"],
+    shipping:["سرعة","تتبع","أمان"]}[prof.key]||["جودة","ثقة","سرعة رد"];
+}
+function gaEase(x){return 1-Math.pow(1-Math.max(0,Math.min(1,x)),3);}
+function gaBack(x){x=Math.max(0,Math.min(1,x));var c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);}
+function gaRR(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function gaPhotoLayer(ctx,img,W,H,zoom,panX,panY,rot,alpha){
+  if(!img)return;
+  ctx.save();ctx.globalAlpha=alpha;
+  ctx.translate(W/2+panX,H/2+panY);ctx.rotate(rot);
+  var s=Math.max(W/img.width,H/img.height)*zoom;
+  ctx.drawImage(img,-img.width*s/2,-img.height*s/2,img.width*s,img.height*s);
+  ctx.restore();
+}
+function gaFx(ctx,W,H,t,prof,pal,parts,tpl){
+  var i,x,y;
+  /* rotating rings + diagonal stripes */
+  ctx.save();ctx.globalAlpha=0.20;ctx.strokeStyle=pal[2];ctx.lineWidth=3;
+  for(i=0;i<3;i++){ctx.beginPath();ctx.setLineDash([26,18]);ctx.lineDashOffset=-t*(30+i*22);
+    ctx.arc(W*0.86,H*0.16,54+i*42,0,Math.PI*2);ctx.stroke();}
+  ctx.setLineDash([]);
+  ctx.globalAlpha=0.10;ctx.fillStyle=pal[3];
+  for(i=-2;i<7;i++){var sx=((i*150+t*90)%(W+300))-150;
+    ctx.save();ctx.translate(sx,0);ctx.rotate(0.5);ctx.fillRect(0,-200,34,H+400);ctx.restore();}
+  ctx.restore();
+  /* particles / confetti */
+  for(i=0;i<parts.length;i++){var pt=parts[i];
+    var py=((pt.y - t*pt.sp)%1+1)%1, px=(pt.x+Math.sin(t*1.7+pt.ph)*0.03+1)%1;
+    ctx.save();ctx.translate(px*W,py*H);ctx.rotate(t*pt.rot+pt.ph);
+    ctx.globalAlpha=0.55+0.45*Math.sin(t*3+pt.ph);
+    ctx.fillStyle=i%3?pal[2]:pal[3];
+    if(tpl==="hype")ctx.fillRect(-pt.s/2,-pt.s/4,pt.s,pt.s/2);
+    else{ctx.beginPath();ctx.arc(0,0,pt.s/2.4,0,Math.PI*2);ctx.fill();}
+    ctx.restore();}
+  /* activity signature */
+  ctx.save();ctx.lineCap="round";
+  if(prof.key==="gym"||prof.key==="clinic"){
+    var baseY=H*0.30,amp=prof.key==="gym"?46:34;
+    ctx.strokeStyle=pal[2];ctx.lineWidth=5;ctx.shadowColor=pal[2];ctx.shadowBlur=16;
+    ctx.beginPath();
+    for(x=0;x<=W;x+=6){var ph=((x/W)*3 - t*1.4)%1; if(ph<0)ph+=1;
+      var v=ph<0.12?Math.sin(ph/0.12*Math.PI)*amp:(ph<0.2?-Math.sin((ph-0.12)/0.08*Math.PI)*amp*0.55:Math.sin(x*0.02+t*4)*4);
+      y=baseY-v; x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.stroke();
+    if(prof.key==="clinic"){ctx.shadowBlur=0;ctx.fillStyle=pal[3];
+      for(i=0;i<5;i++){var cx=(i*0.21+0.08)*W,cy=H*0.14+Math.sin(t*1.6+i*1.7)*16,s2=11+3*Math.sin(t*3+i);
+        ctx.fillRect(cx-s2/3,cy-s2,s2*2/3,s2*2);ctx.fillRect(cx-s2,cy-s2/3,s2*2,s2*2/3);}}
+  }else if(prof.key==="food"){
+    ctx.strokeStyle="rgba(255,255,255,.75)";ctx.lineWidth=6;
+    for(i=0;i<4;i++){ctx.beginPath();var bx=W*(0.24+i*0.17);
+      for(y=0;y<=90;y+=8){var xx=bx+Math.sin(y*0.07+t*3.2+i*1.9)*15;
+        y===0?ctx.moveTo(xx,H*0.40-y-((t*36+i*28)%46)):ctx.lineTo(xx,H*0.40-y-((t*36+i*28)%46));}
+      ctx.globalAlpha=0.5;ctx.stroke();}
+  }else if(prof.key==="shop"||prof.key==="salon"){
+    ctx.fillStyle="#fff";
+    for(i=0;i<14;i++){var gx=((i*0.173+t*0.05)%1)*W,gy=((i*0.291+t*0.03)%0.75+0.06)*H,gs=4+7*Math.abs(Math.sin(t*2.6+i*2.1));
+      ctx.save();ctx.translate(gx,gy);ctx.globalAlpha=0.9;
+      ctx.beginPath();ctx.moveTo(0,-gs);ctx.lineTo(gs*0.28,-gs*0.28);ctx.lineTo(gs,0);ctx.lineTo(gs*0.28,gs*0.28);
+      ctx.lineTo(0,gs);ctx.lineTo(-gs*0.28,gs*0.28);ctx.lineTo(-gs,0);ctx.lineTo(-gs*0.28,-gs*0.28);ctx.closePath();ctx.fill();ctx.restore();}
   }
+  ctx.restore();
+}
+function gaKinetic(ctx,text,t0,t,W,y,pal,size){
+  var words=String(text||"").replace(/[✋🔥💪✨🌿😋🏠🔧⚖️🎒🚚]/g,"").trim().split(/\s+/).filter(Boolean);
+  if(!words.length)return;
+  var per=Math.max(0.22,t0/words.length),idx=Math.min(words.length-1,Math.floor(t/per));
+  var lt=(t-idx*per)/per,sc=0.55+0.45*gaBack(Math.min(1,lt*2.4));
+  ctx.save();ctx.textAlign="center";ctx.translate(W/2,y);ctx.scale(sc,sc);
+  ctx.font="900 "+size+"px Cairo, sans-serif";
+  ctx.lineWidth=10;ctx.strokeStyle="rgba(0,0,0,.55)";ctx.strokeText(words[idx],0,0);
+  ctx.fillStyle="#fff";ctx.shadowColor=pal[2];ctx.shadowBlur=22;ctx.fillText(words[idx],0,0);
+  ctx.restore();
+  ctx.save();ctx.textAlign="center";ctx.font="700 25px Cairo, sans-serif";ctx.fillStyle="rgba(255,255,255,.92)";
+  var shown=words.slice(0,idx+1).join(" ");
+  ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=8;
+  gaWrap(ctx,shown,W/2,y+58,W-70,34);ctx.restore();
+}
+function gaCaptionPill(ctx,text,local,W,H,pal){
+  var slide=gaEase(Math.min(1,local*3.2));
+  var y=H-272+(1-slide)*140;
+  ctx.save();ctx.globalAlpha=slide;
+  ctx.fillStyle="rgba(5,8,20,.68)";gaRR(ctx,26,y,W-52,156,26);ctx.fill();
+  ctx.strokeStyle=pal[2];ctx.lineWidth=3;gaRR(ctx,26,y,W-52,156,26);ctx.stroke();
+  ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="900 32px Cairo, sans-serif";
+  gaWrap(ctx,text,W/2,y+50,W-90,42);ctx.restore();
+}
+function gaAudio(actx,dest,mood,tpl,dur,cuts,voiceBuf){
+  var bpm=tpl==="hype"?140:(tpl==="ad"?112:76),spb=60/bpm,t0=actx.currentTime+0.06;
+  var master=actx.createGain();master.gain.value=voiceBuf?0.20:0.5;master.connect(dest);
+  var noise=actx.createBuffer(1,actx.sampleRate*0.5,actx.sampleRate),nd=noise.getChannelData(0);
+  for(var i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  function kick(at,vol){var o=actx.createOscillator(),g=actx.createGain();o.type="sine";
+    o.frequency.setValueAtTime(mood==="calm"?190:160,at);o.frequency.exponentialRampToValueAtTime(52,at+0.16);
+    g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(0.001,at+0.22);
+    o.connect(g);g.connect(master);o.start(at);o.stop(at+0.25);}
+  function hat(at,vol){var src=actx.createBufferSource();src.buffer=noise;
+    var f=actx.createBiquadFilter();f.type="highpass";f.frequency.value=6500;
+    var g=actx.createGain();g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(0.001,at+0.05);
+    src.connect(f);f.connect(g);g.connect(master);src.start(at);src.stop(at+0.07);}
+  function note(at,freq,vol,len,type){var o=actx.createOscillator(),g=actx.createGain();o.type=type||"triangle";
+    o.frequency.value=freq;g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(0.001,at+len);
+    o.connect(g);g.connect(master);o.start(at);o.stop(at+len+0.03);}
+  function whoosh(at){var src=actx.createBufferSource();src.buffer=noise;
+    var f=actx.createBiquadFilter();f.type="bandpass";f.Q.value=1.4;
+    f.frequency.setValueAtTime(350,at);f.frequency.exponentialRampToValueAtTime(3400,at+0.24);
+    var g=actx.createGain();g.gain.setValueAtTime(0.0001,at);
+    g.gain.exponentialRampToValueAtTime(0.34,at+0.14);g.gain.exponentialRampToValueAtTime(0.001,at+0.30);
+    src.connect(f);f.connect(g);g.connect(master);src.start(at);src.stop(at+0.34);}
+  function pop(at){note(at,880,0.16,0.09,"sine");note(at+0.02,1320,0.10,0.08,"sine");}
+  var bass=[110,110,130.8,98],mel=[440,523.3,659.3,587.3];
+  for(var t=0,beat=0;t<dur;t+=spb,beat++){
+    kick(t0+t,mood==="calm"?0.32:0.75);
+    if(tpl!=="cine"){hat(t0+t+spb/2,0.14);hat(t0+t+spb*0.75,0.07);}
+    note(t0+t,bass[beat%4],mood==="calm"?0.10:0.20,spb*0.92,"triangle");
+    if(beat%2===0)note(t0+t+spb/2,mel[beat%4],mood==="calm"?0.10:0.07,spb*0.8,"sine");
+  }
+  (cuts||[]).forEach(function(c){if(c>0.15&&c<dur-0.2){whoosh(t0+c-0.12);pop(t0+c);}});
+  if(voiceBuf){
+    var vs=actx.createBufferSource();vs.buffer=voiceBuf;
+    var vg=actx.createGain();vg.gain.value=1.0;vs.connect(vg);vg.connect(dest);
+    vs.start(t0+0.25);
+  }
+  return bpm;
 }
 function gaMakeReel(){
   var act=($("gaAct").value||"").trim()||"نشاط عام";
   var name=($("gaName").value||"").trim()||act;
-  var prof=gaProfile(act);
-  var hook=gaPlan.length?gaPlan[0].hook:prof.hooks[0];
+  var prof=gaProfile(act),pal=gaPalette(prof),tpl=gaTpl();
+  var hook=(gaDirs.length&&gaDirs[0].chosenHook)||(gaPlan.length?gaPlan[0].hook:prof.hooks[0]);
   var cta=prof.ctaAr;
   var canvas=$("gaReelCanvas"),ctx=canvas.getContext("2d");
   var W=canvas.width,H=canvas.height;
-  var imgs=gaPhotos.slice(0,8);
-  var per=2.2,endCard=1.6;
-  var scenesN=imgs.length?imgs.length:3;
-  var dur=scenesN*per+endCard;
-  var status=$("gaReelStatus");
-  if(!canvas.captureStream||typeof MediaRecorder==="undefined"){
-    status.textContent="متصفحك مش بيدعم تسجيل الفيديو هنا — جرّب Chrome حديث. المعاينة شغالة تحت.";
-  }
-  var stream=null,rec=null,chunks=[],mime="";
-  try{
-    stream=canvas.captureStream(30);
-    var AC=window.AudioContext||window.webkitAudioContext;
-    if(AC){
-      var actx=new AC(),dest=actx.createMediaStreamDestination();
-      gaBeat(actx,dest,prof.mood,dur);
-      dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr);});
-    }
-    var candidates=["video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"];
-    for(var i=0;i<candidates.length;i++){if(MediaRecorder.isTypeSupported(candidates[i])){mime=candidates[i];break;}}
-    rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:5000000}:undefined);
-    rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
-    rec.onstop=function(){
-      var type=mime||"video/webm";
-      var blob=new Blob(chunks,{type:type});
-      var url=URL.createObjectURL(blob);
-      var v=$("gaReelVideo");v.src=url;v.style.display="block";
-      var dl=$("gaReelDl");dl.href=url;dl.hidden=false;
-      dl.download="madar-reel-"+name.replace(/\s+/g,"-")+(type.indexOf("mp4")>=0?".mp4":".webm");
-      status.textContent="الريل جاهز ✓ "+Math.round(dur)+" ثانية، "+(blob.size/1048576).toFixed(1)+" ميجا — نزّله وارفعه على منصاتك، أو اختار أغنية ترند من مكتبة المنصة فوقه.";
-      gaLog("🤖 الإيجنت العام:","الريل اتبنى من صورك ("+Math.round(dur)+" ثانية) بنغمة "+(prof.mood==="energy"?"حماسية":prof.mood==="calm"?"هادية":"خفيفة")+" مولّدة محليًا.");
-    };
-    rec.start(200);
-  }catch(e){status.textContent="التسجيل مش متاح في المتصفح ده — المعاينة الحية شغالة، وجرّب Chrome للتنزيل.";}
-  status.textContent="بصنع الريل دلوقتي… شوف المعاينة الحية 🎬";
-  gaLog("🤖 الإيجنت العام:","بركّب الريل من "+(imgs.length?imgs.length+" صورة":"مشاهد نموذجية")+" — زوم وبان وهوك ونغمة "+prof.mood+".");
-  var start=performance.now();
-  function frame(now){
-    var t=(now-start)/1000;
-    if(t>=dur){if(rec&&rec.state!=="inactive")rec.stop();return;}
-    var idx=Math.max(0,Math.min(scenesN-1,Math.floor(t/per)||0));
-    var local=(t-idx*per)/per;
-    var isEnd=t>=scenesN*per;
-    var grad=ctx.createLinearGradient(0,0,W,H);
-    if(prof.mood==="energy"){grad.addColorStop(0,"#1a0533");grad.addColorStop(1,"#7c2d12");}
-    else if(prof.mood==="calm"){grad.addColorStop(0,"#0b2e3d");grad.addColorStop(1,"#134e4a");}
-    else{grad.addColorStop(0,"#141b3d");grad.addColorStop(1,"#0b5563");}
-    ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
-    if(!isEnd&&imgs.length&&imgs[idx].img){
-      var zoom=1.05+local*0.18;
-      gaDrawCover(ctx,imgs[idx].img,W,H,zoom,(idx%2?1:-1)*local*26,(idx%2?-1:1)*local*14);
-      ctx.fillStyle="rgba(0,0,0,0.28)";ctx.fillRect(0,0,W,H);
-    }else if(!isEnd){
-      ctx.save();ctx.globalAlpha=0.25;
-      for(var k=0;k<5;k++){ctx.beginPath();ctx.arc(W/2,H/2,60+k*55+Math.sin(t*2+k)*10,0,Math.PI*2);ctx.strokeStyle="#fbbf24";ctx.lineWidth=3;ctx.stroke();}
+  var imgs=gaPhotos.slice(0,6);
+  var sd={hype:1.7,cine:2.7,ad:2.0}[tpl];
+  var ideas=prof.ideas;
+  var segs=[
+    {type:"hook",dur:sd+0.5,img:0},
+    {type:"scene",dur:sd,img:1,text:ideas[0]},
+    {type:"scene",dur:sd,img:2,text:ideas[1]},
+    {type:"counter",dur:sd+0.3,img:3},
+    {type:"cta",dur:sd+0.6,img:4}
+  ];
+  var starts=[],dur=0;
+  segs.forEach(function(sg){starts.push(dur);dur+=sg.dur;});
+  var cuts=starts.slice(1);
+  var parts=[];for(var i=0;i<42;i++)parts.push({x:Math.random(),y:Math.random(),sp:0.05+Math.random()*0.16,s:6+Math.random()*13,ph:Math.random()*6.28,rot:(Math.random()-0.5)*5});
+  var status=$("gaReelStatus"),rec=null,chunks=[],mime="";
+  function startRec(voiceBuf){
+    try{
+      var stream=canvas.captureStream(30);
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(AC){var actx=new AC(),dest=actx.createMediaStreamDestination();
+        gaAudio(actx,dest,prof.mood,tpl,dur,cuts,voiceBuf);
+        dest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr);});}
+      var cand=["video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"];
+      for(var j=0;j<cand.length;j++)if(window.MediaRecorder&&MediaRecorder.isTypeSupported(cand[j])){mime=cand[j];break;}
+      rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);
+      rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
+      rec.onstop=function(){
+        var type=mime||"video/webm",blob=new Blob(chunks,{type:type}),url=URL.createObjectURL(blob);
+        var v=$("gaReelVideo");v.src=url;v.style.display="block";
+        var dl=$("gaReelDl");dl.href=url;dl.hidden=false;
+        dl.download="madar-motion-"+name.replace(/\s+/g,"-")+(type.indexOf("mp4")>=0?".mp4":".webm");
+        status.textContent="ريل الموشن جاهز ✓ "+dur.toFixed(0)+" ثانية · قالب "+({hype:"حماسي سريع",cine:"سينمائي هادي",ad:"إعلاني مباشر"})[tpl]+" · "+(blob.size/1048576).toFixed(1)+" ميجا"+(voiceBuf?" · بالتعليق الصوتي مدمج 🎙️":"")+" — نزّله وارفعه، أو حط أغنية ترند من مكتبة المنصة فوقه.";
+        gaLog("🤖 الإيجنت العام:","ريل موشن جرافيك اتبنى: مشاهد بارالاكس وقصات إيقاعية ونص حركي وعداد وCTA"+(voiceBuf?" وتعليق صوتي مدمج":"")+".");
+      };
+      rec.start(200);
+    }catch(e){status.textContent="التسجيل مش متاح في المتصفح ده — المعاينة الحية شغالة، وجرّب Chrome حديث للتنزيل.";}
+    status.textContent="بصنع ريل الموشن دلوقتي… شوف الحركة الحية 🎬";
+    gaLog("🤖 الإيجنت العام:","بركّب موشن جرافيك ("+({hype:"حماسي",cine:"سينمائي",ad:"إعلاني"})[tpl]+") من "+(imgs.length?imgs.length+" صورة":"مشاهد مرسومة")+" — بارالاكس وقصات على النغمة ونص كلمة كلمة.");
+    var start=performance.now();
+    function frame(now){
+      var t=(now-start)/1000;
+      if(t>=dur){if(rec&&rec.state!=="inactive")rec.stop();return;}
+      var si=0;while(si<segs.length-1&&t>=starts[si+1])si++;
+      var seg=segs[si],local=(t-starts[si])/seg.dur;
+      var grad=ctx.createLinearGradient(0,0,W*(0.6+0.4*Math.sin(t*0.7)),H);
+      grad.addColorStop(0,pal[0]);grad.addColorStop(1,pal[1]);
+      ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+      var imgObj=imgs.length?imgs[seg.img%imgs.length].img:null;
+      var prevObj=(si>0&&imgs.length)?imgs[segs[si-1].img%imgs.length].img:null;
+      var dir=si%2?1:-1;
+      var zoom=tpl==="cine"?1.06+local*0.10:(local<0.5?1.22-local*0.24:1.10+(local-0.5)*0.30);
+      var panX=dir*(local-0.5)*(tpl==="cine"?36:74),panY=(si%3-1)*(local-0.5)*44;
+      var rot=Math.sin(local*Math.PI)*0.022*dir;
+      if(imgObj){
+        if(prevObj&&local<0.30&&tpl==="cine")
+          gaPhotoLayer(ctx,prevObj,W,H,1.14,0,0,0,1-local/0.30);
+        if(tpl==="ad"&&prevObj&&local<0.26){
+          gaPhotoLayer(ctx,prevObj,W,H,1.12,0,0,0,1);
+          ctx.save();ctx.beginPath();ctx.rect(0,0,W*gaEase(local/0.26),H);ctx.clip();
+          gaPhotoLayer(ctx,imgObj,W,H,zoom,panX,panY,rot,1);ctx.restore();
+        }else{
+          gaPhotoLayer(ctx,imgObj,W,H,zoom,panX,panY,rot,tpl==="cine"&&prevObj?Math.min(1,local/0.30+0.25):1);
+        }
+        var shade=ctx.createLinearGradient(0,H*0.35,0,H);
+        shade.addColorStop(0,"rgba(0,0,0,0)");shade.addColorStop(1,"rgba(0,0,0,.62)");
+        ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+        /* floating parallax card of next photo */
+        if(imgs.length>1&&seg.type!=="cta"){
+          var nxt=imgs[(seg.img+1)%imgs.length].img;
+          var cw=196,ch=262,cx=W-cw-30-Math.sin(local*Math.PI)*22,cy=H*0.20+(local-0.5)*70;
+          ctx.save();ctx.translate(cx+cw/2,cy+ch/2);ctx.rotate(-0.06+local*0.10);
+          ctx.shadowColor="rgba(0,0,0,.5)";ctx.shadowBlur=24;
+          gaRR(ctx,-cw/2,-ch/2,cw,ch,22);ctx.clip();
+          var s2=Math.max(cw/nxt.width,ch/nxt.height)*1.12;
+          ctx.drawImage(nxt,-nxt.width*s2/2,-nxt.height*s2/2,nxt.width*s2,nxt.height*s2);
+          ctx.restore();
+          ctx.save();ctx.translate(cx+cw/2,cy+ch/2);ctx.rotate(-0.06+local*0.10);
+          ctx.strokeStyle=pal[2];ctx.lineWidth=4;gaRR(ctx,-cw/2,-ch/2,cw,ch,22);ctx.stroke();ctx.restore();
+        }
+      }else{
+        ctx.save();ctx.textAlign="center";
+        var bob=Math.sin(t*2.4)*16,esc2=1+0.08*Math.sin(t*3.1);
+        ctx.translate(W/2,H*0.36+bob);ctx.scale(esc2,esc2);
+        ctx.font="170px sans-serif";ctx.fillText(gaEmoji(prof),0,60);ctx.restore();
+      }
+      gaFx(ctx,W,H,t,prof,pal,parts,tpl);
+      /* beat flash */
+      var bpm=tpl==="hype"?140:(tpl==="ad"?112:76),phase=(t*bpm/60)%1;
+      if(tpl==="hype"&&phase<0.16){ctx.fillStyle="rgba(255,255,255,"+(0.13*(1-phase/0.16))+")";ctx.fillRect(0,0,W,H);}
+      if(local<0.10&&si>0&&tpl==="hype"){ctx.fillStyle="rgba(255,255,255,"+(0.35*(1-local/0.10))+")";ctx.fillRect(0,0,W,H);}
+      /* name badge */
+      ctx.save();ctx.textAlign="center";
+      var bw=Math.min(W-60,ctx.measureText(name).width+190);
+      ctx.fillStyle="rgba(5,8,20,.62)";gaRR(ctx,(W-bw)/2,52,bw,54,27);ctx.fill();
+      ctx.strokeStyle=pal[2];ctx.lineWidth=2.5;gaRR(ctx,(W-bw)/2,52,bw,54,27);ctx.stroke();
+      ctx.fillStyle="#fff";ctx.font="900 29px Cairo, sans-serif";ctx.fillText(gaEmoji(prof)+" "+name,W/2,90);
       ctx.restore();
-      ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="900 54px Cairo, sans-serif";
-      gaWrap(ctx,prof.ideas[idx%prof.ideas.length],W/2,H*0.42,W-70,66);
+      if(seg.type==="hook"){
+        gaKinetic(ctx,hook,seg.dur,t-starts[si],W,H*0.66,pal,74);
+      }else if(seg.type==="scene"){
+        gaKinetic(ctx,seg.text,seg.dur,t-starts[si],W,H*0.60,pal,58);
+        gaCaptionPill(ctx,seg.text+" عند "+name,local,W,H,pal);
+      }else if(seg.type==="counter"){
+        var n=Math.round(3*gaEase(Math.min(1,local*1.5)));
+        ctx.save();ctx.textAlign="center";
+        var cs=0.7+0.3*gaBack(Math.min(1,local*2));
+        ctx.translate(W/2,H*0.52);ctx.scale(cs,cs);
+        ctx.font="900 210px Cairo, sans-serif";ctx.fillStyle=pal[2];
+        ctx.shadowColor=pal[2];ctx.shadowBlur=34;ctx.fillText(String(n),0,40);ctx.restore();
+        ctx.save();ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="900 46px Cairo, sans-serif";
+        ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=10;
+        ctx.fillText("أسباب تختارنا",W/2,H*0.52+118);ctx.restore();
+        gaReasons(prof).forEach(function(r,ri){
+          if(local>0.25+ri*0.2){
+            var cx2=W*(0.24+ri*0.26),cy2=H*0.52+196+Math.sin(t*3+ri)*7;
+            ctx.save();ctx.translate(cx2,cy2);
+            var pop=gaBack(Math.min(1,(local-0.25-ri*0.2)*4));ctx.scale(pop,pop);
+            ctx.fillStyle=pal[2];gaRR(ctx,-64,-30,128,60,30);ctx.fill();
+            ctx.fillStyle="#08111f";ctx.textAlign="center";ctx.font="900 27px Cairo, sans-serif";
+            ctx.fillText(r,0,10);ctx.restore();
+          }});
+      }else if(seg.type==="cta"){
+        gaKinetic(ctx,name,seg.dur*0.55,t-starts[si],W,H*0.50,pal,66);
+        var pulse=1+0.045*Math.sin(t*7);
+        ctx.save();ctx.translate(W/2,H*0.76);ctx.scale(pulse,pulse);
+        var grd=ctx.createLinearGradient(-230,0,230,0);grd.addColorStop(0,pal[2]);grd.addColorStop(1,pal[3]);
+        ctx.fillStyle=grd;ctx.shadowColor=pal[2];ctx.shadowBlur=28;
+        gaRR(ctx,-238,-62,476,124,34);ctx.fill();
+        ctx.shadowBlur=0;ctx.fillStyle="#08111f";ctx.textAlign="center";ctx.font="900 27px Cairo, sans-serif";
+        gaWrap(ctx,cta,0,-16,430,36);ctx.restore();
+        ctx.save();ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="900 40px Cairo, sans-serif";
+        ctx.fillText("⬇️",W/2,H*0.76+118+Math.abs(Math.sin(t*5))*16);ctx.restore();
+      }
+      /* segmented progress */
+      segs.forEach(function(sg,gi){
+        var x0=24+gi*((W-48)/segs.length),w0=(W-48)/segs.length-8;
+        ctx.fillStyle="rgba(255,255,255,.32)";gaRR(ctx,x0,24,w0,8,4);ctx.fill();
+        var fill=gi<si?1:(gi===si?local:0);
+        if(fill>0){ctx.fillStyle=pal[2];gaRR(ctx,x0,24,w0*fill,8,4);ctx.fill();}
+      });
+      requestAnimationFrame(frame);
     }
-    ctx.textAlign="center";
-    ctx.fillStyle="rgba(0,0,0,0.45)";ctx.fillRect(0,H-300,W,300);
-    ctx.fillStyle="#fbbf24";ctx.font="900 30px Cairo, sans-serif";
-    ctx.fillText(name,W/2,H-248);
-    ctx.fillStyle="#fff";ctx.font="900 40px Cairo, sans-serif";
-    if(isEnd){gaWrap(ctx,cta,W/2,H-190,W-60,50);}
-    else{gaWrap(ctx,hook,W/2,H-190,W-60,50);}
-    ctx.fillStyle="rgba(255,255,255,0.35)";ctx.fillRect(24,26,W-48,7);
-    ctx.fillStyle="#fbbf24";ctx.fillRect(24,26,(W-48)*Math.min(1,t/dur),7);
     requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+  if(gaVoiceBuf&&window.AudioContext){
+    var tmp=new (window.AudioContext||window.webkitAudioContext)();
+    tmp.decodeAudioData(gaVoiceBuf.slice(0)).then(function(buf){startRec(buf);},function(){startRec(null);});
+  }else startRec(null);
 }
+/* ---- AI live prompt (Wan local + Google video share it) ---- */
+function gaSceneEn(prof,act){
+  return {gym:"a modern gym interior with athletes training with energy, dumbbells and machines, dynamic workout movement",
+    clinic:"a calm bright medical clinic reception and treatment rooms, friendly staff welcoming patients, clean and trustworthy",
+    food:"a delicious dish being prepared and served in a warm restaurant, steam rising, chef plating with care",
+    shop:"an attractive retail store display with products being picked up and shown to camera, bright shopping atmosphere",
+    salon:"an elegant beauty salon, stylist working, hair shining, relaxing premium atmosphere",
+    realestate:"a bright modern apartment interior tour, sunlight through large windows, smooth walkthrough",
+    workshop:"a professional car workshop, mechanic inspecting a car, tools and lift in motion",
+    law:"a professional law office, confident lawyer consulting a client, documents on a desk, trustworthy mood",
+    education:"a joyful classroom with students learning and playing, teacher guiding activities",
+    shipping:"a logistics warehouse and delivery van loading packages, fast organized movement"}[prof.key]
+    ||("a real working scene of a "+act+" business, people doing the work with pride");
+}
+function gaAiPromptText(){
+  var act=($("gaAct").value||"").trim()||"local business";
+  var name=($("gaName").value||"").trim()||act;
+  var city=($("gaCity").value||"").trim();
+  var prof=gaProfile(act);
+  var hook=gaPlan.length?gaPlan[0].hook:prof.hooks[0];
+  var tpl=gaTpl();
+  var cam=tpl==="hype"?"fast energetic camera push-ins and whip pans, rhythmic cuts on the beat, dynamic low angles"
+    :tpl==="cine"?"slow cinematic dolly and gimbal glide, shallow depth of field, elegant smooth movement"
+    :"clear advertising camera moves, product hero shots, confident push-in to the call to action";
+  var light=prof.mood==="calm"?"soft natural daylight, calm trustworthy color grade"
+    :prof.mood==="energy"?"dramatic warm lighting with high contrast, vibrant energetic grade"
+    :"bright warm commercial lighting, inviting colors";
+  return "Vertical 9:16 photorealistic live-action video advertisement for \""+name+"\" ("+act+(city?", "+city:"")+"). "+
+    "Scene: "+gaSceneEn(prof,act)+". Real people moving naturally, nothing static. "+
+    "Camera: "+cam+". Lighting: "+light+". "+
+    "Opening hook moment inspired by: \""+hook.replace(/[✋🔥💪✨🌿😋🏠🔧⚖️🎒🚚]/g,"").trim()+"\". "+
+    "End on a confident hero shot of the place with space at the bottom for a call-to-action caption. "+
+    "Native ambient sound and upbeat background music. No text overlays, no watermark, no distorted faces or hands.";
+}
+function gaAiToWan(){
+  var prompt=gaAiPromptText();
+  var box=$("gaAiPrompt");box.hidden=false;box.value=prompt;
+  $("gaAiCopy").hidden=false;
+  var lg=$("lgPrompt");if(lg)lg.value=prompt;
+  var vbtn=document.querySelector('[data-lg="video"]');if(vbtn)vbtn.click();
+  $("gaAiStatus").textContent="البرومبت جاهز واتعبّى في قسم التوليد المحلي تحت (Wan 2.1 فيديو). دوس «ولّد على جهازي» هناك — أول مرة هينزّل النموذج ~6.7 جيجا على جهازك وبعدها يولّد فيديو متحرك حقيقي. أو استخدم Google تحت لو معاك مفتاح.";
+  gaLog("🤖 الإيجنت العام:","كتبت برومبت فيديو لايف احترافي من نشاطك وهوكك وجهزته في قسم Wan 2.1.");
+  var sec=$("sec-localgen");if(sec)sec.scrollIntoView({behavior:"smooth"});
+  var go=$("lgGo");if(go){go.classList.remove("ga-pulse");void go.offsetWidth;go.classList.add("ga-pulse");}
+}
+/* ---- Google API: user's own key, localStorage only, official endpoints only ---- */
+var GA_GBASE="https://generativelanguage.googleapis.com/v1beta";
+function gaGKey(){try{return localStorage.getItem("madar_google_key")||"";}catch(e){return "";}}
+function gaGStatus(m){var el=$("gaGStatus");if(el)el.textContent=m;}
+function gaGModels(){
+  return {text:($("gaGModelText").value||"gemini-flash-latest").trim(),
+    img:($("gaGModelImg").value||"gemini-nano-banana-3").trim(),
+    video:($("gaGModelVideo").value||"gemini-omni-1.2-flash").trim(),
+    tts:($("gaGModelTts").value||"gemini-3.8-flash-tts").trim()};
+}
+function gaGNeedKey(){
+  if(gaGKey())return true;
+  gaGStatus("⚠️ حط مفتاح Google AI Studio بتاعك في الحقل فوق الأول (بيتحفظ على جهازك بس) — أو كمّل محليًا بالموشن وWan من غير مفتاح.");
+  $("gaGKey").focus();return false;
+}
+function gaGErr(status,data){
+  var msg=(data&&data.error&&data.error.message)||"";
+  var ar={400:"طلب غير صالح — راجع اسم الموديل أو البرومبت",401:"المفتاح غير صالح",403:"المفتاح مش مسموح له بالموديل ده أو الحصة/الفوترة مش مفعّلة لحسابك",
+    404:"الموديل مش موجود لحسابك — جرّب اسم موديل تاني في الحقل",429:"الحصة خلصت أو الطلبات كتير — استنى أو راجع حدود حسابك عند Google",
+    500:"خطأ مؤقت عند Google — جرّب تاني",503:"خدمة Google مش متاحة لحظيًا — جرّب تاني"}[status]||"خطأ من Google";
+  return "❌ "+ar+" ("+status+")"+(msg?" — "+msg:"");
+}
+function gaGFetch(path,body,extraHeaders){
+  var headers={"Content-Type":"application/json","x-goog-api-key":gaGKey()};
+  if(extraHeaders)Object.keys(extraHeaders).forEach(function(k){headers[k]=extraHeaders[k];});
+  return fetch(GA_GBASE+path,{method:"POST",headers:headers,body:JSON.stringify(body)})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(d){
+      if(!r.ok)throw new Error(gaGErr(r.status,d));return d;});});
+}
+function gaGStepData(data,type){
+  var steps=(data&&data.steps)||[],found=null;
+  steps.forEach(function(st){(st.content||[]).forEach(function(c){if(c.type===type&&c.data)found=c;});});
+  return found;
+}
+function gaB64Blob(b64,mime){
+  var bin=atob(b64),arr=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+  return new Blob([arr],{type:mime||"application/octet-stream"});
+}
+function gaThumbB64(img){
+  var c=document.createElement("canvas"),sc=Math.min(1,512/Math.max(img.width,img.height));
+  c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",0.82).split(",")[1];
+}
+function gaGPlan(){
+  if(!gaGNeedKey())return;
+  var act=($("gaAct").value||"").trim()||"نشاط عام",name=($("gaName").value||"").trim()||act;
+  var goal=$("gaGoal").value,city=($("gaCity").value||"").trim(),days=$("gaDays").value;
+  var pfs=gaSelectedPfs().map(function(id){return gaPf(id).name;}).join(", ");
+  var idea=($("gaIdea")&&$("gaIdea").value.trim())||"";
+  gaGStatus("🧠 Gemini بيبني خطة أذكى من نشاطك"+(gaPhotos.length?" وصورك":"")+"…");
+  var parts=[{text:"أنت مخطط سوشيال ميديا محترف. النشاط: "+act+"، الاسم: "+name+(city?"، المدينة: "+city:"")+
+    "، الهدف: "+goal+"، المنصات: "+pfs+"، خطة "+days+" يوم."+(idea?" فكرة صاحب النشاط: "+idea:"")+
+    (gaPhotos.length?" الصور المرفقة من المكان نفسه، ابنِ عليها.":"")+
+    " ارجع JSON فقط بالشكل: {\"hooks\":[7 هوكات عربية قصيرة قوية لأول ثانيتين],\"ideas\":[7 أفكار ريلز],\"captions\":[7 كابشنات جاهزة مع CTA]} بدون أي نص خارج JSON. محتوى صادق بدون وعود مبالغ فيها."}];
+  gaPhotos.slice(0,3).forEach(function(ph){try{parts.push({inline_data:{mime_type:"image/jpeg",data:gaThumbB64(ph.img)}});}catch(e){}});
+  gaGFetch("/models/"+encodeURIComponent(gaGModels().text)+":generateContent",
+    {contents:[{parts:parts}],generationConfig:{responseMimeType:"application/json"}})
+  .then(function(d){
+    var txt="";try{txt=d.candidates[0].content.parts.map(function(x){return x.text||"";}).join("");}catch(e){}
+    var parsed=null;try{parsed=JSON.parse(txt);}catch(e){}
+    if(!parsed||!parsed.hooks){gaGStatus("⚠️ Gemini رد بس بصيغة مش مفهومة للخطة. الرد: "+txt.slice(0,300));return;}
+    var meta=gaGenerate(true);
+    gaPlan.forEach(function(it,i){
+      if(parsed.hooks[i%parsed.hooks.length])it.hook=parsed.hooks[i%parsed.hooks.length];
+      if(parsed.ideas&&parsed.ideas[i%parsed.ideas.length])it.idea=parsed.ideas[i%parsed.ideas.length];
+      if(parsed.captions&&parsed.captions[i%parsed.captions.length])it.caption=parsed.captions[i%parsed.captions.length];
+      it.score=Math.min(98,it.score+5);
+    });
+    gaRenderPlan(meta);
+    gaGStatus("✅ خطة Gemini اتطبقت: هوكات وأفكار وكابشنات جديدة في الخطة تحت. دوس «اصنع ريل الموشن» يركبها.");
+    gaLog("🤖 الإيجنت العام:","Gemini كتب هوكات وكابشنات أذكى وطبقتها على خطة «"+name+"».");
+    $("gaPlanCard").scrollIntoView({behavior:"smooth"});
+  }).catch(function(e){gaGStatus(e.message||String(e));});
+}
+function gaGScenes(){
+  if(!gaGNeedKey())return;
+  var act=($("gaAct").value||"").trim()||"local business",name=($("gaName").value||"").trim()||act;
+  var prof=gaProfile(act),out=$("gaGScenesOut");out.innerHTML="";
+  var shots=["wide establishing hero shot of the place, inviting and bright",
+    "close-up action shot of the work happening, hands and details, dynamic angle",
+    "happy customer moment enjoying the service, warm genuine smiles, golden light"];
+  gaGStatus("🖼️ بنولّد ٣ مشاهد صور لـ«"+name+"»… كل مشهد طلب لوحده على حسابك.");
+  var chain=Promise.resolve(),done=0;
+  shots.forEach(function(shot,idx){
+    chain=chain.then(function(){
+      var prompt="Vertical 9:16 photorealistic advertising photo for \""+name+"\" ("+act+"): "+
+        gaSceneEn(prof,act)+". This shot: "+shot+". Professional commercial photography, rich color, no text, no watermark.";
+      return gaGFetch("/interactions",
+        {model:gaGModels().img,input:[{type:"text",text:prompt}],response_format:{type:"image",aspect_ratio:"9:16"}},
+        {"Api-Revision":"2026-05-20"})
+      .then(function(d){
+        var c=gaGStepData(d,"image");
+        if(!c)throw new Error("⚠️ الموديل ما رجعش صورة في المشهد "+(idx+1));
+        var blob=gaB64Blob(c.data,c.mime_type||"image/png"),url=URL.createObjectURL(blob);
+        var fig=document.createElement("figure");
+        fig.innerHTML='<img src="'+url+'" alt=""><figcaption>مشهد '+(idx+1)+' · <a href="'+url+'" download="madar-scene-'+(idx+1)+'.png">⬇️ نزّل</a></figcaption>';
+        out.appendChild(fig);
+        var img=new Image();
+        img.onload=function(){
+          gaPhotos.push({name:"google-scene-"+(idx+1)+".png",url:url,img:img});
+          var th=$("gaThumbs");
+          if(th){var f2=document.createElement("figure");
+            f2.innerHTML='<img src="'+url+'" alt=""><figcaption>google-scene-'+(idx+1)+'.png</figcaption>';th.appendChild(f2);}
+          done++;
+          gaGStatus("✅ اتولد "+done+" من ٣ مشاهد ودخلوا صور الريل. دوس «اصنع ريل الموشن» يركبهم بحركة.");
+        };
+        img.src=url;
+      });
+    });
+  });
+  chain.catch(function(e){gaGStatus(e.message||String(e));});
+}
+function gaGShowVideo(blob){
+  var url=URL.createObjectURL(blob),v=$("gaGVideo");
+  v.src=url;v.style.display="block";
+  var dl=$("gaGVideoDl");dl.href=url;dl.hidden=false;
+  gaGStatus("✅ الفيديو اللايف جاهز — شغّله ونزّله. ده مشهد متحرك حقيقي من Google.");
+  gaLog("🤖 الإيجنت العام:","فيديو لايف حقيقي اتولد من Google وجاهز للتنزيل.");
+}
+function gaGVideo(){
+  if(!gaGNeedKey())return;
+  var model=gaGModels().video,prompt=gaAiPromptText();
+  var box=$("gaAiPrompt");box.hidden=false;box.value=prompt;$("gaAiCopy").hidden=false;
+  if(/^veo-/i.test(model)){
+    gaGStatus("🎥 بدأنا توليد Veo ("+model+")… بياخد دقايق، هنسأل عن حالته كل ١٠ ثواني.");
+    gaGFetch("/models/"+encodeURIComponent(model)+":predictLongRunning",
+      {instances:[{prompt:prompt}],parameters:{aspectRatio:"9:16",durationSeconds:8}})
+    .then(function(op){
+      if(!op.name)throw new Error("⚠️ Google ما رجعش رقم عملية التوليد.");
+      var tries=0;
+      (function poll(){
+        tries++;
+        fetch(GA_GBASE+"/"+op.name,{headers:{"x-goog-api-key":gaGKey()}})
+        .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(gaGErr(r.status,d));return d;});})
+        .then(function(d){
+          if(d.done){
+            var uri="";try{uri=d.response.generateVideoResponse.generatedSamples[0].video.uri;}catch(e){}
+            if(!uri)throw new Error("⚠️ التوليد خلص بس مفيش رابط فيديو — ممكن فلتر أمان أو حصة. جرّب برومبت أبسط.");
+            gaGStatus("⬇️ الفيديو خلص، بننزّله من Google…");
+            return fetch(uri,{headers:{"x-goog-api-key":gaGKey()}})
+              .then(function(r){if(!r.ok)throw new Error(gaGErr(r.status,{}));return r.blob();})
+              .then(gaGShowVideo);
+          }
+          if(tries>36)throw new Error("⚠️ التوليد طول عن ٦ دقايق — جرّب تاني أو موديل أسرع.");
+          gaGStatus("🎥 Veo لسه بيولّد… ("+(tries*10)+" ثانية)");
+          setTimeout(poll,10000);
+        }).catch(function(e){gaGStatus(e.message||String(e));});
+      })();
+    }).catch(function(e){gaGStatus(e.message||String(e));});
+  }else{
+    gaGStatus("🎥 بنولّد فيديو لايف بـ"+model+"… ممكن ياخد دقيقة أو أكتر.");
+    gaGFetch("/interactions",
+      {model:model,input:prompt,response_format:{type:"video",aspect_ratio:"9:16"}})
+    .then(function(d){
+      var c=gaGStepData(d,"video");
+      if(!c)throw new Error("⚠️ الموديل ما رجعش فيديو — ممكن الحصة أو توفر الموديل لحسابك. جرّب تعديل اسم الموديل أو راجع AI Studio.");
+      gaGShowVideo(gaB64Blob(c.data,c.mime_type||"video/mp4"));
+    }).catch(function(e){gaGStatus(e.message||String(e));});
+  }
+}
+function gaGVoice(){
+  if(!gaGNeedKey())return;
+  var act=($("gaAct").value||"").trim()||"نشاط عام",name=($("gaName").value||"").trim()||act;
+  var prof=gaProfile(act);
+  var text=($("gaGVoiceText").value||"").trim()||
+    ((gaPlan.length?gaPlan[0].hook:prof.hooks[0]).replace(/[✋🔥💪✨🌿😋🏠🔧⚖️🎒🚚]/g,"").trim()+" "+prof.ctaAr);
+  var style=prof.mood==="energy"?"energetic, excited, fast-paced advertising voice, Arabic"
+    :prof.mood==="calm"?"calm, warm, trustworthy, gentle pace, Arabic"
+    :"friendly, upbeat, clear advertising voice, Arabic";
+  gaGStatus("🎙️ بنولّد تعليق صوتي بصوت "+$("gaGVoice").value+" وأسلوب "+(prof.mood==="energy"?"حماسي":prof.mood==="calm"?"هادي":"ودود")+"…");
+  gaGFetch("/interactions",{
+    model:gaGModels().tts,
+    input:[{type:"user_input",content:[{type:"text",text:text,
+      annotations:[{type:"speech_metadata",style:style}]}]}],
+    response_format:{type:"audio"},
+    generation_config:{speech_config:[{voice:$("gaGVoice").value}]}
+  }).then(function(d){
+    var c=gaGStepData(d,"audio");
+    if(!c)throw new Error("⚠️ الموديل ما رجعش صوت — راجع اسم موديل TTS أو حصة حسابك.");
+    var blob=gaB64Blob(c.data,c.mime_type||"audio/wav");
+    gaVoiceUrl=URL.createObjectURL(blob);
+    var au=$("gaGAudio");au.src=gaVoiceUrl;au.style.display="block";
+    var dl=$("gaGAudioDl");dl.href=gaVoiceUrl;dl.hidden=false;
+    return blob.arrayBuffer().then(function(ab){
+      gaVoiceBuf=ab;
+      gaGStatus("✅ التعليق الصوتي جاهز — اسمعه ونزّله، وهيندمج تلقائيًا في ريل الموشن الجاي.");
+      gaLog("🤖 الإيجنت العام:","تعليق صوتي اتولد لـ«"+name+"» وهيتركب على الريل الجاي.");
+    });
+  }).catch(function(e){gaGStatus(e.message||String(e));});
+}
+/* ---- idea-first launch: one sentence -> everything ---- */
+function gaInfer(idea){
+  var t=idea||"";
+  var acts=[["جيم",/جيم|gym|لياقة|تمرين|كروس/i],["عيادة / مركز طبي",/عيادة|أسنان|طبي|دكتور|clinic/i],
+    ["مطعم / كافيه",/مطعم|كافيه|قهوة|أكل|مخبز|حلويات/i],["محل / متجر",/محل|متجر|بيع|منتجات/i],
+    ["صالون / كوافير / تجميل",/صالون|كوافير|تجميل|سبا|شعر/i],["عقارات",/عقار|شقة|شقق|فيلا/i],
+    ["ورشة سيارات",/ورشة|سيارات|عربيات|صيانة/i],["مكتب محاماة",/محاماة|محامي|قانون/i],
+    ["مدرسة / مركز تعليمي",/مدرسة|حضانة|تعليم|كورسات|أطفال/i],["شركة شحن ونقل",/شحن|نقل|توصيل|لوجست/i]];
+  var act="نشاط عام";
+  for(var i=0;i<acts.length;i++)if(acts[i][1].test(t)){act=acts[i][0];break;}
+  var goal=/عرض|خصم|مبيعات|بيع|أوردر|طلبات/i.test(t)?"offers"
+    :/متابعين|انتشار|شهرة|مشاهدات|ترند/i.test(t)?"followers":"clients";
+  var cities=["دبي","أبوظبي","الشارقة","القاهرة","الجيزة","الإسكندرية","الرياض","جدة","الدمام","الكويت","الدوحة","مسقط","المنامة","عمّان","بيروت","بغداد","الدار البيضاء","الرباط","تونس","الجزائر"];
+  var city="";cities.forEach(function(c){if(t.indexOf(c)>=0)city=c;});
+  var audience=/سيدات|بنات|نساء/i.test(t)?"سيدات":/شباب/i.test(t)?"شباب":/أهالي|أمهات|أطفال/i.test(t)?"أهالي وأطفال"
+    :/رجال/i.test(t)?"رجال":/شركات|أصحاب مشاريع/i.test(t)?"أصحاب مشاريع":"جمهور المنطقة";
+  var style=/هادي|فخم|راقي|ثقة/i.test(t)?"cine":/مضحك|خفيف|مرح/i.test(t)?"hype"
+    :/عرض|خصم|بيع|حجز/i.test(t)?"ad":null;
+  var prof=gaProfile(act);
+  if(!style)style=prof.mood==="energy"?"hype":prof.mood==="calm"?"cine":"ad";
+  var pfs=[];
+  if(/انستجرام|إنستجرام|instagram/i.test(t))pfs.push("instagram");
+  if(/تيك توك|tiktok/i.test(t))pfs.push("tiktok");
+  if(/فيسبوك|facebook/i.test(t))pfs.push("facebook");
+  if(/يوتيوب|youtube|شورتس/i.test(t))pfs.push("youtube");
+  if(/ثريدز|threads/i.test(t))pfs.push("threads");
+  if(!pfs.length)pfs=["instagram","tiktok","facebook"];
+  var season=/يناير/i.test(t)?"يناير — بداية سنة وقرارات جديدة":/رمضان/i.test(t)?"رمضان"
+    :/صيف/i.test(t)?"الصيف":/كريسماس|رأس السنة/i.test(t)?"موسم الأعياد ورأس السنة":"الموسم الحالي";
+  var nameM=t.match(/(?:اسمه|اسمها|اسم النشاط)\s+([^\s،,.]+(?:\s+[^\s،,.]+)?)/);
+  return {act:act,goal:goal,city:city,audience:audience,style:style,pfs:pfs,season:season,
+    name:nameM?nameM[1].trim():"",prof:prof};
+}
+function gaDirections(meta){
+  var p=meta.prof;
+  var concepts={
+    gym:[["🔥 تحدي البداية","تحدي ٧ أيام بهوك صدمة وعداد أيام وريلز تمرين سريعة","hype"],
+         ["💪 التحول الحقيقي","قصص قبل/بعد وكواليس التزام بهدوء سينمائي يبني ثقة","cine"],
+         ["📣 عرض الاشتراك","عرض واضح وCTA حجز تجريبي وشريط نابض","ad"]],
+    clinic:[["🌿 جولة الثقة","جولة هادية في العيادة وخط ECG ونصائح عامة قابلة للحفظ","cine"],
+         ["❓ سؤال اليوم","سؤال شائع كل يوم وإجابة مبسطة تفتح تعليقات وحجوزات","ad"],
+         ["✨ تعرف على الفريق","وجوه الفريق وخدماتهم بأسلوب دافي سريع","hype"]],
+    food:[["😋 أول قضمة","تحضير ASMR وبخار صاعد ولقطة أول قضمة","hype"],
+         ["🍽️ أجواء المكان","جولة سينمائية دافية في المطعم والطبق الأشهر","cine"],
+         ["📣 عرض اليوم","طبق اليوم بسعر واضح وCTA طلب فوري","ad"]]
+  };
+  var list=concepts[p.key]||[
+    ["🚀 الانطلاقة الصادمة","هوك قوي وكواليس حقيقية وقصات إيقاعية سريعة","hype"],
+    ["🎥 قصة الثقة","حكاية المكان والشغل بحركة كاميرا سينمائية هادية","cine"],
+    ["📣 العرض المباشر","فائدة واضحة وعداد أسباب وشريط CTA نابض للحجز/الطلب","ad"]];
+  return list.map(function(c,i){
+    return {title:c[0],angle:c[1],tpl:c[2],hook:p.hooks[i%p.hooks.length],
+      score:88+((i*5)%9)+(c[2]===meta.style?4:0),chosenHook:null};
+  }).sort(function(a,b){return b.score-a.score;});
+}
+function gaLaunch(){
+  var idea=($("gaIdea").value||"").trim();
+  if(!idea){toast("اكتب فكرتك في جملة واحدة الأول 💡");$("gaIdea").focus();return;}
+  var meta=gaInfer(idea);gaIdeaMeta=meta;
+  $("gaAct").value=meta.act;
+  if(meta.name)$("gaName").value=meta.name;
+  else if(!$("gaName").value.trim())$("gaName").value=meta.act.split("/")[0].trim();
+  $("gaGoal").value=meta.goal;$("gaCity").value=meta.city;
+  Array.prototype.forEach.call(document.querySelectorAll("#gaPfs input"),function(c){
+    c.checked=meta.pfs.indexOf(c.value)>=0;});
+  var radio=document.querySelector('input[name="gaTpl"][value="'+meta.style+'"]');
+  if(radio)radio.checked=true;
+  var goalAr={clients:"عملاء جدد",offers:"عروض ومبيعات",followers:"متابعين وانتشار"}[meta.goal];
+  var tplAr={hype:"حماسي سريع",cine:"سينمائي هادي",ad:"إعلاني مباشر"}[meta.style];
+  $("gaInfer").innerHTML='<div class="ga-fix ga-ok"><b>🧠 فهمت من فكرتك:</b> النشاط «'+esc(meta.act)+
+    '» · الجمهور: '+esc(meta.audience)+' · الهدف: '+esc(goalAr)+' · الموسم: '+esc(meta.season)+
+    (meta.city?' · المدينة: '+esc(meta.city):"")+' · المنصات: '+esc(meta.pfs.map(function(id){return gaPf(id).name;}).join("، "))+
+    ' · الأسلوب: '+esc(tplAr)+'. <b>درجة الإبداع والجاهزية: '+(90+(gaPhotos.length?5:0))+'٪</b> — اختار اتجاه أو امشِ بالأقوى.</div>';
+  gaDirs=gaDirections(meta);
+  $("gaDirs").innerHTML=gaDirs.map(function(d,i){
+    return '<div class="ga-dir'+(i===0?" best":"")+'"><h4>'+esc(d.title)+(i===0?' <span class="ga-score">الأقوى ⭐</span>':"")+'</h4>'+
+      '<p>'+esc(d.angle)+'</p><p><b>الهوك:</b> '+esc(d.hook)+'</p>'+
+      '<p class="mut">قالب موشن: '+esc({hype:"حماسي سريع",cine:"سينمائي هادي",ad:"إعلاني مباشر"}[d.tpl])+' · درجة إبداع '+d.score+'٪</p>'+
+      '<button class="btn sm" type="button" data-gadir="'+i+'">امشِ بالاتجاه ده</button></div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-gadir]"),function(b){
+    b.addEventListener("click",function(){
+      var d=gaDirs[+b.dataset.gadir];
+      var r=document.querySelector('input[name="gaTpl"][value="'+d.tpl+'"]');if(r)r.checked=true;
+      gaDirs.forEach(function(x){x.chosenHook=null;});d.chosenHook=d.hook;
+      var m=gaGenerate(true);
+      if(gaPlan.length){gaPlan[0].hook=d.hook;gaRenderPlan(m);}
+      gaLog("🤖 الإيجنت العام:","اخترنا اتجاه «"+d.title+"» — حدثت الخطة والريل على مقاسه.");
+      gaMakeReel();
+      document.querySelector("#sec-general .grid.g2").scrollIntoView({behavior:"smooth"});
+    });
+  });
+  var planMeta=gaGenerate(true);
+  if(gaPlan.length&&gaDirs.length){gaPlan[0].hook=gaDirs[0].hook;gaRenderPlan(planMeta);}
+  var prompt=gaAiPromptText();
+  var box=$("gaAiPrompt");box.hidden=false;box.value=prompt;$("gaAiCopy").hidden=false;
+  $("gaAiStatus").textContent="برومبت الفيديو اللايف جاهز فوق — Wan محليًا أو Google بمفتاحك. وبرومبتات المشاهد والصوت بتتولد من أزرار Google تحت.";
+  gaLog("🤖 الإيجنت العام:","انطلقت من فكرتك: ٣ اتجاهات إبداعية وخطة "+gaPlan.length+" يوم وبرومبت فيديو لايف، وبصنع ريل الموشن دلوقتي.");
+  gaMakeReel();
+}
+
 /* algorithm analyst */
 var GA_ALGO={
  instagram:{label:"Instagram",need:{shares:1.0,saves:1.5,comments:0.5,completion:55},fix:"الإرسال والحفظ هما وقود الوصول"},
@@ -1657,6 +2283,37 @@ function initGeneral(){
   }
   $("gaGen").addEventListener("click",function(){gaGenerate(false);});
   $("gaReel").addEventListener("click",gaMakeReel);
+  $("gaLaunch").addEventListener("click",gaLaunch);
+  $("gaIdea").addEventListener("keydown",function(e){if(e.key==="Enter"&&(e.metaKey||e.ctrlKey))gaLaunch();});
+  $("gaIdeaPhotos").addEventListener("click",function(){files.click();});
+  $("gaAiVideo").addEventListener("click",gaAiToWan);
+  $("gaAiCopy").addEventListener("click",function(){copyText($("gaAiPrompt").value,"البرومبت اتنسخ ✓");});
+  /* Google key: local only */
+  (function(){
+    var saved=gaGKey();
+    if(saved){$("gaGKey").value=saved;gaGStatus("🔑 مفتاحك محفوظ على جهازك — أزرار Google جاهزة. الاستخدام على حسابك وحصتك.");}
+    try{var ms=JSON.parse(localStorage.getItem("madar_google_models")||"{}");
+      if(ms.text)$("gaGModelText").value=ms.text;if(ms.img)$("gaGModelImg").value=ms.img;
+      if(ms.video)$("gaGModelVideo").value=ms.video;if(ms.tts)$("gaGModelTts").value=ms.tts;}catch(e){}
+    ["gaGModelText","gaGModelImg","gaGModelVideo","gaGModelTts"].forEach(function(id){
+      $(id).addEventListener("change",function(){
+        try{localStorage.setItem("madar_google_models",JSON.stringify(gaGModels()));}catch(e){}});
+    });
+  })();
+  $("gaGSave").addEventListener("click",function(){
+    var k=$("gaGKey").value.trim();
+    if(!k){gaGStatus("⚠️ الصق مفتاحك الأول.");return;}
+    try{localStorage.setItem("madar_google_key",k);}catch(e){}
+    gaGStatus("✅ المفتاح اتحفظ في متصفحك المحلي بس، ومش هيتبعت غير لـGoogle APIs الرسمية.");
+  });
+  $("gaGClear").addEventListener("click",function(){
+    try{localStorage.removeItem("madar_google_key");}catch(e){}
+    $("gaGKey").value="";gaGStatus("🗑️ المفتاح اتمسح من جهازك. البدائل المحلية (موشن + Wan) شغالة.");
+  });
+  $("gaGPlan").addEventListener("click",gaGPlan);
+  $("gaGScenes").addEventListener("click",gaGScenes);
+  $("gaGVideoBtn").addEventListener("click",gaGVideo);
+  $("gaGVoiceBtn").addEventListener("click",gaGVoice);
   function example(act,name,city){
     $("gaAct").value=act;$("gaName").value=name;$("gaCity").value=city||"";
     gaGenerate(false);
